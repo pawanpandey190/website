@@ -1,15 +1,17 @@
 import { motion } from 'framer-motion'
 import { AlertTriangle, Clock, Layers } from 'lucide-react'
 import { problem } from '../lib/content'
+import { useTheme } from '../context/ThemeContext'
 
 const icons = [AlertTriangle, Clock, Layers]
 const colors = {
-  red:    { border: '#EF4444', bg: 'rgba(239,68,68,0.08)', text: '#EF4444' },
-  orange: { border: '#F97316', bg: 'rgba(249,115,22,0.08)', text: '#F97316' },
-  yellow: { border: '#F59E0B', bg: 'rgba(245,158,11,0.08)', text: '#F59E0B' },
+  red:    { border: '#EF4444', darkBg: 'rgba(239,68,68,0.08)',  lightBg: 'rgba(239,68,68,0.07)',  text: '#EF4444' },
+  orange: { border: '#F97316', darkBg: 'rgba(249,115,22,0.08)', lightBg: 'rgba(249,115,22,0.07)', text: '#F97316' },
+  yellow: { border: '#F59E0B', darkBg: 'rgba(245,158,11,0.08)', lightBg: 'rgba(245,158,11,0.07)', text: '#B45309' },
 }
 
 export default function Problem() {
+  const { isDark } = useTheme()
   return (
     <section className="py-24 relative">
       <div className="max-w-7xl mx-auto px-6">
@@ -34,9 +36,11 @@ export default function Problem() {
                 key={i}
                 className="rounded-xl p-6 border relative overflow-hidden"
                 style={{
-                  borderColor: `${c.border}33`,
-                  background: c.bg,
-                  boxShadow: `0 4px 24px rgba(0,0,0,0.3), 0 0 40px ${c.border}12`,
+                  borderColor: isDark ? `${c.border}33` : `${c.border}55`,
+                  background: isDark ? c.darkBg : c.lightBg,
+                  boxShadow: isDark
+                    ? `0 4px 24px rgba(0,0,0,0.3), 0 0 40px ${c.border}12`
+                    : `0 2px 16px rgba(0,0,0,0.06), 0 0 24px ${c.border}18`,
                 }}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -54,11 +58,11 @@ export default function Problem() {
                   <Icon size={20} style={{ color: c.border }} />
                 </div>
 
-                <h3 className="text-lg font-bold text-white mb-2">{pain.title}</h3>
+                <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--color-text)' }}>{pain.title}</h3>
                 <p className="text-g400 text-sm leading-relaxed mb-6">{pain.body}</p>
 
                 {/* Stat */}
-                <div className="border-t border-white/8 pt-4">
+                <div className="border-t pt-4" style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)' }}>
                   <div className="text-3xl font-black mb-1" style={{ color: c.text }}>
                     {pain.stat}
                   </div>

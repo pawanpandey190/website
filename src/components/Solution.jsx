@@ -11,7 +11,7 @@ export default function Solution() {
       <div
         className="absolute inset-0 opacity-40"
         style={{
-          backgroundImage: 'radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(var(--dot-grid-color, rgba(255,255,255,0.025)) 1px, transparent 1px)',
           backgroundSize: '24px 24px',
         }}
       />
@@ -44,8 +44,12 @@ export default function Solution() {
               transition={{ duration: 0.5, delay: i * 0.15 }}
             >
               <div
-                className="bg-navy3 border border-white/8 rounded-xl p-6 h-full hover:border-white/20 transition-all duration-300"
-                style={{ boxShadow: 'var(--shadow-card)' }}
+                className="rounded-xl p-6 h-full transition-all duration-300"
+                style={{
+                  background: 'var(--surface-1)',
+                  border: '1px solid var(--glass-border)',
+                  boxShadow: 'var(--shadow-card)',
+                }}
               >
                 {/* Step number + arrow */}
                 <div className="flex items-center justify-between mb-4">
@@ -75,7 +79,7 @@ export default function Solution() {
                   {step.label}
                 </div>
 
-                <h3 className="text-base font-bold text-white mb-2">{step.title}</h3>
+                <h3 className="text-base font-bold mb-2" style={{ color: 'var(--color-text)' }}>{step.title}</h3>
                 <p className="text-g400 text-sm leading-relaxed">{step.body}</p>
               </div>
             </motion.div>

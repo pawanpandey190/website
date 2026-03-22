@@ -1,15 +1,18 @@
 import { motion } from 'framer-motion'
 import { platform } from '../lib/content'
+import { useTheme } from '../context/ThemeContext'
 
+// dot: [darkColor, lightColor] — light pastels work on dark bg, saturated on light bg
 const layerColors = {
-  purple: { border: '#6D28D9', bg: 'rgba(109,40,217,0.08)', dot: '#8B5CF6' },
-  gold:   { border: '#F59E0B', bg: 'rgba(245,158,11,0.08)', dot: '#FCD34D' },
-  cyan:   { border: '#0891B2', bg: 'rgba(8,145,178,0.08)',  dot: '#22D3EE' },
-  teal:   { border: '#059669', bg: 'rgba(5,150,105,0.08)',  dot: '#34D399' },
-  blue:   { border: '#3B82F6', bg: 'rgba(59,130,246,0.08)', dot: '#60A5FA' },
+  purple: { border: '#6D28D9', bg: 'rgba(109,40,217,0.08)', dot: ['#8B5CF6', '#6D28D9'] },
+  gold:   { border: '#F59E0B', bg: 'rgba(245,158,11,0.08)', dot: ['#FCD34D', '#B45309'] },
+  cyan:   { border: '#0891B2', bg: 'rgba(8,145,178,0.08)',  dot: ['#22D3EE', '#0369A1'] },
+  teal:   { border: '#059669', bg: 'rgba(5,150,105,0.08)',  dot: ['#34D399', '#047857'] },
+  blue:   { border: '#3B82F6', bg: 'rgba(59,130,246,0.08)', dot: ['#60A5FA', '#1D4ED8'] },
 }
 
 export default function PlatformOverview() {
+  const { isDark } = useTheme()
   return (
     <section id="platform" className="py-24 relative">
       <div className="max-w-7xl mx-auto px-6">
@@ -28,6 +31,7 @@ export default function PlatformOverview() {
         <div className="max-w-4xl mx-auto space-y-3">
           {platform.layers.map((layer, i) => {
             const c = layerColors[layer.color]
+            const dot = isDark ? c.dot[0] : c.dot[1]
             return (
               <motion.div
                 key={i}
@@ -49,9 +53,9 @@ export default function PlatformOverview() {
                   <div className="flex items-center gap-2 mb-1">
                     <div
                       className="w-2.5 h-2.5 rounded-full"
-                      style={{ background: c.dot, boxShadow: `0 0 6px ${c.dot}` }}
+                      style={{ background: dot, boxShadow: `0 0 6px ${dot}` }}
                     />
-                    <span className="text-sm font-bold" style={{ color: c.dot }}>
+                    <span className="text-sm font-bold" style={{ color: dot }}>
                       {layer.name}
                     </span>
                   </div>
@@ -67,7 +71,7 @@ export default function PlatformOverview() {
                       key={t}
                       className="text-xs font-medium px-2 py-0.5 rounded"
                       style={{
-                        color: c.dot,
+                        color: dot,
                         background: `${c.border}15`,
                         border: `1px solid ${c.border}25`,
                       }}
