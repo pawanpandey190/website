@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
+import ThemeToggle from './ThemeToggle'
 
 // Anchor links go to /#section so they work from any page
 const navLinks = [
@@ -58,6 +59,7 @@ export default function Navbar() {
           <a href="/#pricing" className="text-sm font-medium text-g400 hover:text-white transition-colors">
             Sign In
           </a>
+          <ThemeToggle />
           <a href="/#cta" className="btn-primary text-sm">
             Request Demo
           </a>
@@ -85,6 +87,7 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
+          <ThemeToggle compact />
           <a href="/#cta" className="btn-primary text-sm text-center mt-2" onClick={() => setOpen(false)}>
             Request Demo
           </a>

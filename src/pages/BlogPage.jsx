@@ -78,7 +78,7 @@ export default function BlogPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={c.subscribe.placeholder}
-                    className="flex-1 bg-navy3 border border-white/12 rounded-xl px-4 py-3 text-white text-sm placeholder-g600 focus:outline-none focus:border-cyan/50 transition-colors"
+                    className="flex-1 bg-navy3 border border-white/12 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-cyan/50 transition-colors"
                   />
                   <button
                     onClick={() => email && setSubmitted(true)}

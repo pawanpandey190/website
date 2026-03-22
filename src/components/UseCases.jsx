@@ -59,6 +59,7 @@ export default function UseCases() {
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.3 }}
             className="bg-navy2 border border-white/8 rounded-2xl overflow-hidden"
+            style={{ boxShadow: 'var(--shadow-elevated)' }}
           >
             <div className="grid grid-cols-1 lg:grid-cols-2">
               {/* Left: info */}

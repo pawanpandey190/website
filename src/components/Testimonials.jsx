@@ -25,6 +25,7 @@ export default function Testimonials() {
             <motion.div
               key={i}
               className="bg-navy3 border border-white/8 rounded-xl p-6 flex flex-col relative overflow-hidden"
+              style={{ boxShadow: 'var(--shadow-card)' }}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -78,7 +79,17 @@ export default function Testimonials() {
             { n: '10x', l: 'Faster than manual analysis' },
             { n: 'SOC 2', l: 'Compliance-ready architecture' },
           ].map((m, i) => (
-            <div key={i} className="bg-navy3 border border-white/8 rounded-xl p-5 text-center">
+            <div
+              key={i}
+              className="rounded-xl p-5 text-center"
+              style={{
+                background: 'var(--glass-bg)',
+                backdropFilter: 'var(--glass-blur)',
+                WebkitBackdropFilter: 'var(--glass-blur)',
+                border: '1px solid var(--glass-border)',
+                boxShadow: 'var(--shadow-card)',
+              }}
+            >
               <div className="text-2xl font-black text-gold mb-1">{m.n}</div>
               <div className="text-xs text-g500 font-medium">{m.l}</div>
             </div>

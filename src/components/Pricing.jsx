@@ -31,7 +31,10 @@ export default function Pricing() {
                   ? 'border-2 border-gold relative'
                   : 'border border-white/8'
               }`}
-              style={{ background: tier.highlight ? '#0E1D35' : '#091525' }}
+              style={{
+                background: tier.highlight ? 'var(--navy2)' : 'var(--navy)',
+                boxShadow: tier.highlight ? 'var(--glow-gold)' : 'var(--shadow-card)',
+              }}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -79,11 +82,14 @@ export default function Pricing() {
                 {/* CTA */}
                 <a
                   href="#cta"
-                  className={`w-full text-center py-3 rounded-xl text-sm font-bold transition-all duration-200 ${
+                  className={`w-full text-center py-3 rounded-xl text-sm font-bold transition-all duration-300 ${
                     tier.highlight
                       ? 'bg-gold text-navy hover:bg-goldL'
                       : 'border border-white/15 text-white hover:bg-white/5'
                   }`}
+                  style={tier.highlight ? {
+                    boxShadow: '0 0 18px rgba(245,158,11,0.30)',
+                  } : {}}
                 >
                   {tier.cta}
                 </a>

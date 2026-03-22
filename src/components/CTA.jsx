@@ -49,7 +49,16 @@ export default function CTA() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <div className="inline-flex items-center gap-2 border border-gold/30 rounded-full px-4 py-1.5 mb-6">
+          <div
+            className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-6"
+            style={{
+              background: 'var(--glass-bg)',
+              backdropFilter: 'var(--glass-blur)',
+              WebkitBackdropFilter: 'var(--glass-blur)',
+              border: '1px solid rgba(245,158,11,0.30)',
+              boxShadow: '0 0 16px rgba(245,158,11,0.10)',
+            }}
+          >
             <Zap size={12} className="text-gold" />
             <span className="text-xs font-bold text-gold tracking-widest uppercase">
               {cta.eyebrow}
@@ -69,15 +78,15 @@ export default function CTA() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder={cta.placeholder}
-              className="flex-1 bg-navy3 border border-white/12 rounded-xl px-5 py-3.5 text-white text-sm placeholder-g600 focus:outline-none focus:border-gold/50 transition-colors"
+              className="flex-1 bg-navy3 border border-white/12 rounded-xl px-5 py-3.5 text-white text-sm placeholder-g500 focus:outline-none focus:border-gold/50 transition-colors"
             />
-            <button className="btn-primary flex items-center justify-center gap-2 whitespace-nowrap">
+            <button className="btn-primary-glow flex items-center justify-center gap-2 whitespace-nowrap">
               {cta.button}
               <ArrowRight size={15} />
             </button>
           </div>
 
-          <p className="text-g600 text-xs">{cta.note}</p>
+          <p className="text-g500 text-xs">{cta.note}</p>
         </motion.div>
       </div>
     </section>

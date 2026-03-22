@@ -36,6 +36,7 @@ export default function PlatformOverview() {
                   borderColor: `${c.border}30`,
                   background: c.bg,
                   paddingLeft: `${20 + i * 16}px`,
+                  boxShadow: `0 2px 16px rgba(0,0,0,0.2), 0 0 24px ${c.border}08`,
                 }}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}

@@ -33,7 +33,11 @@ export default function Problem() {
               <motion.div
                 key={i}
                 className="rounded-xl p-6 border relative overflow-hidden"
-                style={{ borderColor: `${c.border}33`, background: c.bg }}
+                style={{
+                  borderColor: `${c.border}33`,
+                  background: c.bg,
+                  boxShadow: `0 4px 24px rgba(0,0,0,0.3), 0 0 40px ${c.border}12`,
+                }}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

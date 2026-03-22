@@ -35,6 +35,7 @@ export default function Capabilities() {
             <motion.div
               key={i}
               className="bg-navy3 border border-white/8 rounded-xl overflow-hidden relative"
+              style={{ boxShadow: 'var(--shadow-card)' }}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

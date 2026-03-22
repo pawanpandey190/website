@@ -33,3 +33,6 @@ yarn-error.log*
 .playwright-mcp/
 test-results/
 playwright-report/
+.CLAUDE.md
+NEOGEN-PLTFORM-OVERVIEW.md
+promptt.md

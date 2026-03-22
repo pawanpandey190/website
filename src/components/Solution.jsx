@@ -43,7 +43,10 @@ export default function Solution() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.15 }}
             >
-              <div className="bg-navy3 border border-white/8 rounded-xl p-6 h-full hover:border-white/20 transition-colors duration-200">
+              <div
+                className="bg-navy3 border border-white/8 rounded-xl p-6 h-full hover:border-white/20 transition-all duration-300"
+                style={{ boxShadow: 'var(--shadow-card)' }}
+              >
                 {/* Step number + arrow */}
                 <div className="flex items-center justify-between mb-4">
                   <div

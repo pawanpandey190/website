@@ -2,10 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Dark theme (default) ── */
 :root {
-  --navy:   #091525;
-  --navy2:  #0E1D35;
-  --navy3:  #132240;
+  --navy:        #091525;
+  --navy2:       #0E1D35;
+  --navy3:       #132240;
+  --g400:        #CBD5E1;  /* slate-300 — primary muted text, ~11:1 contrast */
+  --g500:        #94A3B8;  /* slate-400 — secondary labels, ~7.5:1 contrast  */
+  --g600:        #64748B;  /* slate-500 — tertiary/placeholder, ~4.2:1 contrast */
+  --g700:        #334155;  /* slate-700 — borders only, not for text */
+  --g800:        #1E293B;  /* slate-800 — subtle backgrounds only */
+  /* Semantic tokens */
+  --color-text:        #F8FAFC;
+  --color-text-muted:  #CBD5E1;
+  --color-border:      rgba(255,255,255,0.08);
+  --color-border-mid:  rgba(255,255,255,0.10);
+  --color-border-sub:  rgba(255,255,255,0.05);
+  --dot-grid:          rgba(255,255,255,0.04);
+  --navy-fixed:        #091525;
+  /* Accent vars (static) */
   --purple: #6D28D9;
   --purL:   #8B5CF6;
   --gold:   #F59E0B;
@@ -13,8 +28,59 @@
   --cyan:   #0891B2;
   --cyanL:  #22D3EE;
   --teal:   #059669;
+  /* ── Glow system (dark: vibrant neon) ── */
+  --glow-purple: 0 0 40px rgba(109,40,217,0.35), 0 0 80px rgba(109,40,217,0.15);
+  --glow-cyan:   0 0 40px rgba(34,211,238,0.30),  0 0 80px rgba(34,211,238,0.10);
+  --glow-gold:   0 0 40px rgba(245,158,11,0.30),  0 0 80px rgba(245,158,11,0.10);
+  --glow-accent: 0 0 20px rgba(139,92,246,0.40);
+  /* ── Glassmorphism ── */
+  --glass-bg:     rgba(9,21,37,0.60);
+  --glass-border: rgba(255,255,255,0.08);
+  --glass-blur:   blur(16px);
+  /* ── Surface layers ── */
+  --surface-1:     rgba(255,255,255,0.03);
+  --surface-2:     rgba(255,255,255,0.06);
+  --surface-hover: rgba(255,255,255,0.09);
+  /* ── Shadows ── */
+  --shadow-card:     0 4px 24px rgba(0,0,0,0.40);
+  --shadow-elevated: 0 8px 40px rgba(0,0,0,0.60);
 }
 
+/* ── Light theme overrides ── */
+[data-theme="light"] {
+  --navy:        #F8FAFC;
+  --navy2:       #F1F5F9;
+  --navy3:       #E2E8F0;
+  --g400:        #475569;
+  --g500:        #64748B;
+  --g600:        #94A3B8;
+  --g700:        #CBD5E1;
+  --g800:        #E2E8F0;
+  --color-text:        #0F172A;
+  --color-text-muted:  #475569;
+  --color-border:      rgba(0,0,0,0.08);
+  --color-border-mid:  rgba(0,0,0,0.10);
+  --color-border-sub:  rgba(0,0,0,0.05);
+  --dot-grid:          rgba(0,0,0,0.04);
+  /* ── Glow system (light: soft enterprise) ── */
+  --glow-purple: 0 0 30px rgba(109,40,217,0.12), 0 0 60px rgba(109,40,217,0.05);
+  --glow-cyan:   0 0 30px rgba(8,145,178,0.12),  0 0 60px rgba(8,145,178,0.05);
+  --glow-gold:   0 0 30px rgba(245,158,11,0.12), 0 0 60px rgba(245,158,11,0.05);
+  --glow-accent: 0 0 16px rgba(109,40,217,0.10);
+  /* ── Glassmorphism (light) ── */
+  --glass-bg:     rgba(248,250,252,0.80);
+  --glass-border: rgba(0,0,0,0.06);
+  --glass-blur:   blur(12px);
+  /* ── Surface layers (light) ── */
+  --surface-1:     rgba(0,0,0,0.02);
+  --surface-2:     rgba(0,0,0,0.04);
+  --surface-hover: rgba(0,0,0,0.06);
+  /* ── Shadows (light: soft) ── */
+  --shadow-card:     0 2px 16px rgba(0,0,0,0.08);
+  --shadow-elevated: 0 8px 32px rgba(0,0,0,0.12);
+}
+
+/* ── Base ── */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -26,36 +92,48 @@ html {
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background: var(--navy);
-  color: #F8FAFC;
+  color: var(--color-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   margin: 0;
   padding: 0;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
+/* ── Component classes ── */
 @layer components {
   .section-eyebrow {
     @apply text-gold text-xs font-bold tracking-widest uppercase mb-3 block;
   }
 
   .section-heading {
-    @apply text-4xl md:text-5xl font-black text-white leading-tight tracking-tight;
+    @apply text-4xl md:text-5xl font-black leading-tight tracking-tight;
+    color: var(--color-text);
   }
 
   .section-subtext {
-    @apply text-g400 text-lg leading-relaxed;
+    @apply text-lg leading-relaxed;
+    color: var(--g400);
   }
 
   .btn-primary {
-    @apply bg-gold text-navy font-bold px-6 py-3 rounded-lg hover:bg-goldL transition-all duration-200 text-sm tracking-wide;
+    @apply bg-gold font-bold px-6 py-3 rounded-lg hover:bg-goldL transition-all duration-200 text-sm tracking-wide;
+    color: var(--navy-fixed);
   }
 
   .btn-ghost {
-    @apply border border-white/20 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/5 transition-all duration-200 text-sm;
+    @apply font-semibold px-6 py-3 rounded-lg transition-all duration-200 text-sm;
+    border: 1px solid var(--color-border-mid);
+    color: var(--color-text);
+  }
+  .btn-ghost:hover {
+    background: rgba(128,128,128,0.08);
   }
 
   .card-dark {
-    @apply bg-navy2 border border-white/8 rounded-xl;
+    background: var(--navy2);
+    border: 1px solid var(--color-border);
+    @apply rounded-xl;
   }
 
   .gradient-text-gold {
@@ -71,10 +149,85 @@ body {
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
+
+  /* ── Glassmorphism card ── */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    @apply rounded-2xl;
+  }
+
+  /* ── Glow helpers ── */
+  .glow-purple { box-shadow: var(--glow-purple); }
+  .glow-cyan   { box-shadow: var(--glow-cyan); }
+  .glow-gold   { box-shadow: var(--glow-gold); }
+
+  /* ── Primary button with glow ──
+     Extends btn-primary; keep padding/font/radius in sync with .btn-primary above. */
+  .btn-primary-glow {
+    @apply bg-gold font-bold px-6 py-3 rounded-lg text-sm tracking-wide transition-all duration-300;
+    color: var(--navy-fixed);
+    /* Use theme-aware token so glow attenuates in light mode automatically */
+    box-shadow: var(--glow-gold);
+  }
+  .btn-primary-glow:hover {
+    @apply bg-goldL;
+    box-shadow: var(--glow-gold), 0 0 64px rgba(245,158,11,0.12);
+    transform: translateY(-1px);
+  }
+
+  /* ── Gradient accent border ── */
+  .gradient-border {
+    border: 1px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(109,40,217,0.5), rgba(34,211,238,0.5));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
 }
 
-/* Scrollbar */
+/* ── Light-mode overrides for white-opacity Tailwind utilities ── */
+[data-theme="light"] .border-white\/5  { border-color: rgba(0,0,0,0.05) !important; }
+[data-theme="light"] .border-white\/8  { border-color: rgba(0,0,0,0.08) !important; }
+[data-theme="light"] .border-white\/10 { border-color: rgba(0,0,0,0.10) !important; }
+[data-theme="light"] .border-white\/12 { border-color: rgba(0,0,0,0.12) !important; }
+[data-theme="light"] .border-white\/15 { border-color: rgba(0,0,0,0.15) !important; }
+[data-theme="light"] .border-white\/20 { border-color: rgba(0,0,0,0.20) !important; }
+
+[data-theme="light"] .bg-white\/5  { background-color: rgba(0,0,0,0.04) !important; }
+[data-theme="light"] .hover\:bg-white\/5:hover  { background-color: rgba(0,0,0,0.04) !important; }
+[data-theme="light"] .hover\:border-white\/20:hover { border-color: rgba(0,0,0,0.20) !important; }
+
+/* text-white in light mode → use color-text (dark) */
+[data-theme="light"] .text-white {
+  color: var(--color-text) !important;
+}
+/* But keep text-white on colored bg elements (gold, teal, purple badges/buttons) */
+[data-theme="light"] .bg-gold .text-white,
+[data-theme="light"] .bg-gold.text-white,
+[data-theme="light"] .text-navy {
+  color: var(--navy-fixed) !important;
+}
+
+/* Navbar backdrop in light mode */
+[data-theme="light"] .bg-navy\/90 {
+  background-color: rgba(248,250,252,0.92) !important;
+}
+
+/* ── Scrollbar ── */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--navy); }
-::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #334155; }
+::-webkit-scrollbar-thumb { background: var(--g800); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--g700); }

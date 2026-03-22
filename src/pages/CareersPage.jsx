@@ -88,11 +88,11 @@ export default function CareersPage() {
             ) : (
               <div className="space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <input type="text" value={form.name} onChange={e => setForm({...form, name: e.target.value})} placeholder={c.interest.namePlaceholder} className="bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g600 focus:outline-none focus:border-teal/40 transition-colors" />
-                  <input type="text" value={form.role} onChange={e => setForm({...form, role: e.target.value})} placeholder={c.interest.rolePlaceholder} className="bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g600 focus:outline-none focus:border-teal/40 transition-colors" />
+                  <input type="text" value={form.name} onChange={e => setForm({...form, name: e.target.value})} placeholder={c.interest.namePlaceholder} className="bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-teal/40 transition-colors" />
+                  <input type="text" value={form.role} onChange={e => setForm({...form, role: e.target.value})} placeholder={c.interest.rolePlaceholder} className="bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-teal/40 transition-colors" />
                 </div>
-                <input type="email" value={form.email} onChange={e => setForm({...form, email: e.target.value})} placeholder={c.interest.emailPlaceholder} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g600 focus:outline-none focus:border-teal/40 transition-colors" />
-                <textarea rows={4} value={form.message} onChange={e => setForm({...form, message: e.target.value})} placeholder={c.interest.messagePlaceholder} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g600 focus:outline-none focus:border-teal/40 transition-colors resize-none" />
+                <input type="email" value={form.email} onChange={e => setForm({...form, email: e.target.value})} placeholder={c.interest.emailPlaceholder} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-teal/40 transition-colors" />
+                <textarea rows={4} value={form.message} onChange={e => setForm({...form, message: e.target.value})} placeholder={c.interest.messagePlaceholder} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-teal/40 transition-colors resize-none" />
                 <button onClick={handleSubmit} className="w-full bg-teal text-white font-bold py-3 rounded-xl text-sm hover:bg-tealL transition-colors flex items-center justify-center gap-2">
                   {c.interest.cta}
                   <ArrowRight size={14} />

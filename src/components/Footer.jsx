@@ -70,7 +70,13 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="w-8 h-8 rounded-lg bg-navy2 border border-white/8 flex items-center justify-center text-g400 hover:text-white hover:border-white/20 transition-colors"
+                  className="w-8 h-8 rounded-lg border flex items-center justify-center text-g400 hover:text-white hover:border-white/20 transition-all duration-200"
+                  style={{
+                    background: 'var(--glass-bg)',
+                    backdropFilter: 'var(--glass-blur)',
+                    WebkitBackdropFilter: 'var(--glass-blur)',
+                    borderColor: 'var(--glass-border)',
+                  }}
                 >
                   <Icon size={14} />
                 </a>
@@ -81,7 +87,7 @@ export default function Footer() {
           {/* Link groups */}
           {footerLinks.map(({ group, links }) => (
             <div key={group}>
-              <div className="text-xs font-bold text-g600 uppercase tracking-widest mb-4">{group}</div>
+              <div className="text-xs font-bold text-g500 uppercase tracking-widest mb-4">{group}</div>
               <ul className="space-y-2.5">
                 {links.map(({ label, href, external, route }) => (
                   <li key={label}>
@@ -107,12 +113,12 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-white/8 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
-          <p className="text-g600 text-xs">
+          <p className="text-g500 text-xs">
             © 2026 Negentrophi AI. All rights reserved. NXπ is a product of Negentrophi Inc.
           </p>
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-teal animate-pulse" />
-            <span className="text-xs text-g600">All systems operational</span>
+            <span className="text-xs text-g500">All systems operational</span>
           </div>
         </div>
       </div>

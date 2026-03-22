@@ -59,26 +59,26 @@ export default function ContactPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="text-xs font-semibold text-g500 mb-1.5 block">{c.form.fields.name}</label>
-                      <input type="text" value={form.name} onChange={e => setForm({...form, name: e.target.value})} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g600 focus:outline-none focus:border-gold/40 transition-colors" />
+                      <input type="text" value={form.name} onChange={e => setForm({...form, name: e.target.value})} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-gold/40 transition-colors" />
                     </div>
                     <div>
                       <label className="text-xs font-semibold text-g500 mb-1.5 block">{c.form.fields.company}</label>
-                      <input type="text" value={form.company} onChange={e => setForm({...form, company: e.target.value})} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g600 focus:outline-none focus:border-gold/40 transition-colors" />
+                      <input type="text" value={form.company} onChange={e => setForm({...form, company: e.target.value})} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-gold/40 transition-colors" />
                     </div>
                   </div>
                   <div>
                     <label className="text-xs font-semibold text-g500 mb-1.5 block">{c.form.fields.email}</label>
-                    <input type="email" value={form.email} onChange={e => setForm({...form, email: e.target.value})} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g600 focus:outline-none focus:border-gold/40 transition-colors" />
+                    <input type="email" value={form.email} onChange={e => setForm({...form, email: e.target.value})} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-gold/40 transition-colors" />
                   </div>
                   <div>
                     <label className="text-xs font-semibold text-g500 mb-1.5 block">{c.form.fields.message}</label>
-                    <textarea rows={5} value={form.message} onChange={e => setForm({...form, message: e.target.value})} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g600 focus:outline-none focus:border-gold/40 transition-colors resize-none" />
+                    <textarea rows={5} value={form.message} onChange={e => setForm({...form, message: e.target.value})} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-gold/40 transition-colors resize-none" />
                   </div>
                   <button onClick={handleSubmit} className="btn-primary w-full flex items-center justify-center gap-2">
                     {c.form.cta}
                     <ArrowRight size={14} />
                   </button>
-                  <p className="text-xs text-g600 text-center">{c.form.note}</p>
+                  <p className="text-xs text-g500 text-center">{c.form.note}</p>
                 </div>
               )}
             </motion.div>
@@ -103,7 +103,7 @@ export default function ContactPage() {
                 {/* Styled map placeholder */}
                 <div
                   className="rounded-xl mb-4 flex items-center justify-center overflow-hidden"
-                  style={{ height: '120px', background: 'linear-gradient(135deg, #0E1D35 0%, #132240 100%)', border: '1px solid rgba(245,158,11,0.15)' }}
+                  style={{ height: '120px', background: 'linear-gradient(135deg, var(--navy2) 0%, var(--navy3) 100%)', border: '1px solid rgba(245,158,11,0.15)' }}
                 >
                   <div className="text-center">
                     <div className="text-2xl mb-1">📍</div>

@@ -4,9 +4,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy:   '#091525',
-        navy2:  '#0E1D35',
-        navy3:  '#132240',
+        // Themeable — point to CSS variables so dark/light overrides work
+        navy:   'var(--navy)',
+        navy2:  'var(--navy2)',
+        navy3:  'var(--navy3)',
+        g400:   'var(--g400)',
+        g500:   'var(--g500)',
+        g600:   'var(--g600)',
+        g700:   'var(--g700)',
+        g800:   'var(--g800)',
+        // Static accent colors — same in both themes
         purple: '#6D28D9',
         purM:   '#7C3AED',
         purL:   '#8B5CF6',
@@ -18,11 +25,6 @@ export default {
         cyanL:  '#22D3EE',
         teal:   '#059669',
         tealL:  '#34D399',
-        g400:   '#94A3B8',
-        g500:   '#64748B',
-        g600:   '#475569',
-        g700:   '#334155',
-        g800:   '#1E293B',
       },
       fontFamily: {
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
@@ -49,6 +51,13 @@ export default {
           '0%': { transform: 'translateX(-100%)' },
           '100%': { transform: 'translateX(100%)' },
         },
+      },
+      boxShadow: {
+        'glow-purple': 'var(--glow-purple)',
+        'glow-cyan':   'var(--glow-cyan)',
+        'glow-gold':   'var(--glow-gold)',
+        'card':        'var(--shadow-card)',
+        'elevated':    'var(--shadow-elevated)',
       },
     },
   },

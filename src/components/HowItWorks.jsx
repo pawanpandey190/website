@@ -76,7 +76,16 @@ export default function HowItWorks() {
           viewport={{ once: true }}
           transition={{ delay: 0.8 }}
         >
-          <div className="inline-flex items-center gap-2 bg-navy3 border border-white/8 rounded-full px-5 py-2">
+          <div
+            className="inline-flex items-center gap-2 rounded-full px-5 py-2"
+            style={{
+              background: 'var(--glass-bg)',
+              backdropFilter: 'var(--glass-blur)',
+              WebkitBackdropFilter: 'var(--glass-blur)',
+              border: '1px solid var(--glass-border)',
+              boxShadow: 'var(--shadow-card)',
+            }}
+          >
             <div className="w-2 h-2 rounded-full bg-teal animate-pulse" />
             <span className="text-sm text-g400">
               Every step is tracked in real-time — ingest progress visible per document in the admin panel

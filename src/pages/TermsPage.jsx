@@ -133,7 +133,7 @@ export default function TermsPage() {
               <thead>
                 <tr className="bg-navy3 border-b border-white/8">
                   {['Item', 'Detail'].map(h => (
-                    <th key={h} className="text-xs font-bold uppercase tracking-wider text-g600 px-4 py-3 text-left">{h}</th>
+                    <th key={h} className="text-xs font-bold uppercase tracking-wider text-g500 px-4 py-3 text-left">{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -182,7 +182,7 @@ export default function TermsPage() {
               <p className="text-g400 text-sm leading-relaxed">{c.liability.cap}</p>
             </motion.div>
             <motion.div className="bg-navy3 border border-white/8 rounded-xl p-6" {...fadeUp(0.15)}>
-              <div className="text-xs font-bold uppercase tracking-widest text-g600 mb-2">Excluded Damages</div>
+              <div className="text-xs font-bold uppercase tracking-widest text-g500 mb-2">Excluded Damages</div>
               <p className="text-g400 text-sm leading-relaxed">{c.liability.exclusions}</p>
             </motion.div>
             <motion.div className="bg-navy3 border border-teal/20 rounded-xl p-6" {...fadeUp(0.2)}>
@@ -208,7 +208,7 @@ export default function TermsPage() {
               <thead>
                 <tr className="bg-navy3 border-b border-white/8">
                   {['Scenario', 'Effect'].map(h => (
-                    <th key={h} className="text-xs font-bold uppercase tracking-wider text-g600 px-4 py-3 text-left">{h}</th>
+                    <th key={h} className="text-xs font-bold uppercase tracking-wider text-g500 px-4 py-3 text-left">{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -236,7 +236,7 @@ export default function TermsPage() {
             <h2 className="text-xl font-bold text-white mb-4">{c.governing.heading}</h2>
             <p className="text-g400 text-sm leading-relaxed mb-4">{c.governing.body}</p>
             <div className="border-t border-white/8 pt-4">
-              <span className="text-g600 text-xs">Legal correspondence: </span>
+              <span className="text-g500 text-xs">Legal correspondence: </span>
               <a href={`mailto:${c.governing.legalEmail}`} className="text-purple text-xs hover:underline">{c.governing.legalEmail}</a>
             </div>
           </motion.div>

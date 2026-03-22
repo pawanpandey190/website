@@ -65,7 +65,7 @@ export default function PrivacyPage() {
               <thead>
                 <tr className="bg-navy3 border-b border-white/8">
                   {['Category', 'Examples', 'Legal Basis', 'Retention'].map(h => (
-                    <th key={h} className="text-xs font-bold uppercase tracking-wider text-g600 px-4 py-3 text-left">{h}</th>
+                    <th key={h} className="text-xs font-bold uppercase tracking-wider text-g500 px-4 py-3 text-left">{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -122,7 +122,7 @@ export default function PrivacyPage() {
               <thead>
                 <tr className="bg-navy3 border-b border-white/8">
                   {['Sub-processor', 'Purpose', 'Location', 'Safeguard'].map(h => (
-                    <th key={h} className="text-xs font-bold uppercase tracking-wider text-g600 px-4 py-3 text-left">{h}</th>
+                    <th key={h} className="text-xs font-bold uppercase tracking-wider text-g500 px-4 py-3 text-left">{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -158,7 +158,7 @@ export default function PrivacyPage() {
                       <span className="w-5 h-5 rounded-full bg-cyan/10 border border-cyan/20 flex items-center justify-center shrink-0 mt-0.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-cyan" />
                       </span>
-                      <span className="text-g400 text-sm">{item.title} <span className="text-g600">({item.ref})</span></span>
+                      <span className="text-g400 text-sm">{item.title} <span className="text-g500">({item.ref})</span></span>
                     </li>
                   ))}
                 </ul>
@@ -195,7 +195,7 @@ export default function PrivacyPage() {
               <thead>
                 <tr className="bg-navy3 border-b border-white/8">
                   {['Cookie', 'Type', 'Purpose', 'Duration'].map(h => (
-                    <th key={h} className="text-xs font-bold uppercase tracking-wider text-g600 px-4 py-3 text-left">{h}</th>
+                    <th key={h} className="text-xs font-bold uppercase tracking-wider text-g500 px-4 py-3 text-left">{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -211,7 +211,7 @@ export default function PrivacyPage() {
               </tbody>
             </table>
           </motion.div>
-          <p className="text-g600 text-xs">{c.cookies.optOut}</p>
+          <p className="text-g500 text-xs">{c.cookies.optOut}</p>
         </div>
       </section>
 
@@ -229,7 +229,7 @@ export default function PrivacyPage() {
                 { label: 'Registered Address', value: c.contact.address },
               ].map(({ label, value, href }) => (
                 <div key={label} className="flex flex-col sm:flex-row sm:gap-4 border-b border-white/5 pb-3">
-                  <span className="text-xs font-bold uppercase tracking-wider text-g600 sm:w-48 shrink-0">{label}</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-g500 sm:w-48 shrink-0">{label}</span>
                   {href ? (
                     <a href={href} className="text-teal text-sm hover:underline">{value}</a>
                   ) : (

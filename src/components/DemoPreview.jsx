@@ -38,6 +38,7 @@ export default function DemoPreview() {
           {/* Chat interface mock */}
           <motion.div
             className="bg-navy2 border border-white/10 rounded-2xl overflow-hidden"
+            style={{ boxShadow: 'var(--shadow-elevated)' }}
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -92,7 +93,7 @@ export default function DemoPreview() {
             {/* Input */}
             <div className="px-4 pb-4">
               <div className="flex items-center gap-2 bg-navy3 border border-white/8 rounded-xl px-4 py-3">
-                <span className="text-g600 text-sm flex-1">Ask anything about your data...</span>
+                <span className="text-g500 text-sm flex-1">Ask anything about your data...</span>
                 <Send size={16} className="text-gold" />
               </div>
             </div>
@@ -101,6 +102,7 @@ export default function DemoPreview() {
           {/* Workflow builder mock */}
           <motion.div
             className="bg-navy2 border border-white/10 rounded-2xl overflow-hidden"
+            style={{ boxShadow: 'var(--shadow-elevated)' }}
             initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}

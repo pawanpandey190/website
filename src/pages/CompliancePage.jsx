@@ -54,7 +54,7 @@ export default function CompliancePage() {
               <motion.div key={i} className="bg-navy3 border border-white/8 rounded-xl p-6 relative overflow-hidden" {...fadeUp(i * 0.1)}>
                 <div className="absolute top-0 left-0 right-0 h-0.5" style={{ background: fw.accent }} />
                 <div className="text-2xl font-black text-white mb-1">{fw.name}</div>
-                <div className="text-xs text-g600 mb-4">{fw.fullName}</div>
+                <div className="text-xs text-g500 mb-4">{fw.fullName}</div>
                 <StatusBadge status={fw.status} color={fw.statusColor} />
                 <p className="text-g500 text-xs leading-relaxed mt-4">{fw.description}</p>
               </motion.div>
@@ -127,7 +127,7 @@ export default function CompliancePage() {
               <motion.div key={i} className="bg-navy2 border border-white/8 rounded-xl p-6 relative overflow-hidden" {...fadeUp(i * 0.08)}>
                 <div className="flex items-start justify-between mb-3">
                   <div>
-                    <span className="text-xs font-black text-g600">{cr.code} —</span>
+                    <span className="text-xs font-black text-g500">{cr.code} —</span>
                     <span className="text-white font-bold text-sm ml-1">{cr.name}</span>
                   </div>
                   <StatusBadge status={cr.status} color={cr.statusColor} />
@@ -229,7 +229,7 @@ export default function CompliancePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {c.contact.emails.map(({ label, address }, i) => (
               <motion.div key={i} className="bg-navy2 border border-white/8 rounded-xl p-6 text-center" {...fadeUp(i * 0.1)}>
-                <div className="text-xs font-bold uppercase tracking-widest text-g600 mb-3">{label}</div>
+                <div className="text-xs font-bold uppercase tracking-widest text-g500 mb-3">{label}</div>
                 <a href={`mailto:${address}`} className="text-gold text-sm font-medium hover:underline break-all">{address}</a>
               </motion.div>
             ))}

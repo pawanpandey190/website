@@ -20,7 +20,7 @@ export default function Hero() {
       <div
         className="absolute inset-0 z-0"
         style={{
-          backgroundImage: 'radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(var(--dot-grid) 1px, transparent 1px)',
           backgroundSize: '30px 30px',
         }}
       />
@@ -47,7 +47,7 @@ export default function Hero() {
           style={{
             width: size,
             height: size,
-            border: `1px solid rgba(255,255,255,${i === 2 ? '0.06' : '0.03'})`,
+            border: `1px solid ${i === 2 ? 'var(--color-border)' : 'var(--color-border-sub)'}`,
             top: '50%',
             left: '50%',
             transform: 'translate(-50%, -60%)',
@@ -91,7 +91,16 @@ export default function Hero() {
           transition={{ duration: 0.6 }}
         >
           {/* Eyebrow badge */}
-          <div className="inline-flex items-center gap-2 border border-gold/30 rounded-full px-4 py-1.5 mb-8">
+          <div
+            className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-8"
+            style={{
+              background: 'var(--glass-bg)',
+              backdropFilter: 'var(--glass-blur)',
+              WebkitBackdropFilter: 'var(--glass-blur)',
+              border: '1px solid rgba(245,158,11,0.30)',
+              boxShadow: '0 0 16px rgba(245,158,11,0.12)',
+            }}
+          >
             <Zap size={12} className="text-gold" />
             <span className="text-xs font-bold text-gold tracking-widest uppercase">
               {hero.eyebrow}
@@ -114,7 +123,7 @@ export default function Hero() {
 
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-            <a href="#cta" className="btn-primary flex items-center justify-center gap-2">
+            <a href="#cta" className="btn-primary-glow flex items-center justify-center gap-2">
               {hero.cta_primary}
               <ArrowRight size={16} />
             </a>
@@ -124,7 +133,16 @@ export default function Hero() {
           </div>
 
           {/* Stats */}
-          <div className="inline-grid grid-cols-2 sm:grid-cols-4 border border-white/10 rounded-xl overflow-hidden">
+          <div
+            className="inline-grid grid-cols-2 sm:grid-cols-4 rounded-xl overflow-hidden"
+            style={{
+              background: 'var(--glass-bg)',
+              backdropFilter: 'var(--glass-blur)',
+              WebkitBackdropFilter: 'var(--glass-blur)',
+              border: '1px solid var(--glass-border)',
+              boxShadow: 'var(--shadow-card)',
+            }}
+          >
             {hero.stats.map((stat, i) => (
               <div
                 key={i}
