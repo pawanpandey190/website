@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NXπ — Enterprise AI Platform · Corporate Brochure 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #091525;
+    --navy2:  #0E1D35;
+    --navy3:  #132240;
+    --purple: #6D28D9;
+    --purM:   #7C3AED;
+    --purL:   #8B5CF6;
+    --violet: #4F46E5;
+    --gold:   #F59E0B;
+    --goldL:  #FCD34D;
+    --goldD:  #D97706;
+    --cyan:   #0891B2;
+    --cyanL:  #22D3EE;
+    --teal:   #059669;
+    --tealL:  #34D399;
+    --orange: #F97316;
+    --red:    #DC2626;
+    --redL:   #EF4444;
+    --wht:    #FFFFFF;
+    --g50:    #F8FAFC;
+    --g100:   #F1F5F9;
+    --g200:   #E2E8F0;
+    --g300:   #CBD5E1;
+    --g400:   #94A3B8;
+    --g500:   #64748B;
+    --g600:   #475569;
+    --g700:   #334155;
+    --g800:   #1E293B;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #060d18;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .page {
+    width: 794px;
+    height: 1123px;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  }
+
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: white; padding: 0; gap: 0; }
+    .page { width: 210mm; height: 297mm; page-break-after: always; box-shadow: none; }
+  }
+
+  /* ============================================================
+     SHARED COMPONENTS
+  ============================================================ */
+  /* Standard page header strip */
+  .bro-hd {
+    height: 52px;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 36px;
+    border-bottom: 2px solid var(--gold);
+    flex-shrink: 0;
+  }
+  .bro-hd-left { display: flex; align-items: center; gap: 12px; }
+  .bro-logo-sm { display: flex; align-items: baseline; }
+  .bro-logo-nx { font-size: 22px; font-weight: 900; color: #FFF; letter-spacing: -1px; }
+  .bro-logo-pi { font-size: 22px; font-weight: 900; color: var(--gold); }
+  .bro-sep { width: 1px; height: 20px; background: rgba(255,255,255,.15); }
+  .bro-hd-section { font-size: 10px; font-weight: 700; color: var(--g400); letter-spacing: 2px; text-transform: uppercase; }
+  .bro-hd-right { font-size: 9.5px; color: var(--g500); }
+
+  /* Standard page footer strip */
+  .bro-ft {
+    height: 40px;
+    background: var(--g800);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 36px;
+    flex-shrink: 0;
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+  }
+  .bro-ft span { font-size: 9px; color: var(--g600); }
+  .bro-ft .ft-hi { color: var(--gold); }
+
+  /* Section heading style */
+  .sec-eyebrow {
+    font-size: 9px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 6px; display: block;
+  }
+  .sec-h1 { font-size: 28px; font-weight: 900; color: var(--navy); line-height: 1.1; letter-spacing: -0.3px; margin-bottom: 10px; }
+  .sec-h1-wht { font-size: 28px; font-weight: 900; color: #FFF; line-height: 1.1; letter-spacing: -0.3px; margin-bottom: 10px; }
+  .sec-rule { width: 44px; height: 3px; background: var(--gold); border-radius: 2px; margin-bottom: 16px; }
+  .sec-rule-sm { width: 30px; height: 2px; background: var(--gold); border-radius: 2px; margin-bottom: 10px; }
+
+  /* Label badges */
+  .lbl { display: inline-flex; align-items: center; gap: 5px; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 9px; border-radius: 4px; margin-bottom: 10px; }
+  .lbl-red  { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+  .lbl-grn  { background: #F0FDF4; color: #15803D; border: 1px solid #BBF7D0; }
+  .lbl-blu  { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+  .lbl-pur  { background: #F5F3FF; color: #6D28D9; border: 1px solid #DDD6FE; }
+  .lbl-gld  { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+  .lbl-wht  { background: rgba(255,255,255,.08); color: rgba(255,255,255,.8); border: 1px solid rgba(255,255,255,.15); }
+
+  /* Bullet list */
+  .bul { list-style: none; }
+  .bul li { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: #374151; padding: 5px 0; border-bottom: 1px solid #F3F4F6; line-height: 1.45; }
+  .bul li:last-child { border-bottom: none; }
+  .bul-wht li { color: rgba(255,255,255,.8); border-bottom-color: rgba(255,255,255,.08); }
+  .d-red { color: #EF4444; font-size: 12px; flex-shrink: 0; margin-top: 2px; }
+  .d-grn { color: #10B981; font-size: 12px; flex-shrink: 0; margin-top: 2px; }
+  .d-gld { color: var(--gold); font-size: 12px; flex-shrink: 0; margin-top: 2px; }
+  .d-pur { color: var(--purL); font-size: 12px; flex-shrink: 0; margin-top: 2px; }
+  .d-cya { color: var(--cyanL); font-size: 12px; flex-shrink: 0; margin-top: 2px; }
+
+  /* ============================================================
+     PAGE 1 — COVER
+  ============================================================ */
+  .pg1 { background: var(--navy); }
+
+  .pg1::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 30px 30px;
+    z-index: 0;
+  }
+
+  /* Purple gradient glow */
+  .pg1-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(109,40,217,.2) 0%, rgba(109,40,217,.05) 50%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -52%);
+    z-index: 0;
+  }
+
+  /* Rings */
+  .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(255,255,255,.04); z-index: 1; }
+  .r1 { width: 600px; height: 600px; top: 50%; left: 50%; transform: translate(-50%,-55%); }
+  .r2 { width: 400px; height: 400px; top: 50%; left: 50%; transform: translate(-50%,-55%); }
+  .r3 { width: 220px; height: 220px; top: 50%; left: 50%; transform: translate(-50%,-55%); border-color: rgba(245,158,11,.08); }
+
+  /* Gold accent line top */
+  .pg1-accent-top { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--purple), var(--gold), var(--cyan)); z-index: 10; }
+
+  /* Cover content */
+  .pg1-content {
+    position: absolute; inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 60px 100px;
+    text-align: center;
+  }
+
+  .pg1-year-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(245,158,11,.3); border-radius: 4px;
+    padding: 6px 16px; margin-bottom: 44px;
+  }
+  .pg1-year-badge span { font-size: 9px; font-weight: 700; letter-spacing: 3.5px; text-transform: uppercase; color: var(--gold); }
+
+  .pg1-logo { display: flex; align-items: flex-end; justify-content: center; line-height: 1; margin-bottom: 30px; }
+  .pg1-nx { font-size: 120px; font-weight: 900; color: #FFFFFF; letter-spacing: -6px; line-height: 1; }
+  .pg1-pi { font-size: 120px; font-weight: 900; color: var(--gold); line-height: 1; }
+
+  .pg1-tagline { font-size: 44px; font-weight: 800; color: var(--gold); font-style: italic; margin-bottom: 20px; line-height: 1; }
+  .pg1-headline { font-size: 30px; font-weight: 800; color: #FFFFFF; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; line-height: 1.15; }
+  .pg1-sub { font-size: 14px; font-weight: 600; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 36px; }
+
+  .pg1-pos { font-size: 14px; color: var(--g400); line-height: 1.6; max-width: 520px; margin: 0 auto 42px; }
+
+  .pg1-stats { display: flex; gap: 0; border: 1px solid rgba(255,255,255,.1); border-radius: 10px; overflow: hidden; width: 600px; }
+  .pg1-st { flex: 1; padding: 16px 10px; text-align: center; border-right: 1px solid rgba(255,255,255,.08); }
+  .pg1-st:last-child { border-right: none; }
+  .pg1-sn { display: block; font-size: 22px; font-weight: 800; color: var(--gold); margin-bottom: 4px; }
+  .pg1-sl { display: block; font-size: 8.5px; font-weight: 500; color: var(--g500); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* Cover bottom band */
+  .pg1-bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 70px;
+    background: rgba(0,0,0,.45);
+    border-top: 1px solid rgba(255,255,255,.07);
+    z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+  }
+  .pg1-co { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.8); letter-spacing: 0.5px; }
+  .pg1-co-sub { font-size: 9.5px; color: var(--g500); margin-top: 2px; }
+  .pg1-contact { text-align: right; }
+  .pg1-contact span { display: block; font-size: 9.5px; color: var(--g500); margin-bottom: 1px; }
+  .pg1-contact .hi { color: var(--gold); }
+
+  /* ============================================================
+     PAGE 2 — ABOUT
+  ============================================================ */
+  .pg2 { background: var(--g50); display: flex; flex-direction: column; }
+  .pg2-body { padding: 28px 36px 0; display: flex; gap: 24px; flex: 1; overflow: hidden; }
+  .pg2-L { width: 55%; }
+  .pg2-R { width: 45%; }
+
+  .pg2-story { font-size: 12.5px; color: var(--g700); line-height: 1.65; margin-bottom: 14px; }
+
+  .pg2-mission {
+    background: var(--navy);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pg2-mission::before { content: '"'; position: absolute; top: -8px; left: 16px; font-size: 80px; font-weight: 900; color: rgba(245,158,11,.12); font-family: Georgia, serif; line-height: 1; }
+  .pg2-mission-text { font-size: 13px; font-weight: 600; color: #FFF; line-height: 1.55; font-style: italic; position: relative; z-index: 1; }
+  .pg2-mission-attr { font-size: 10px; color: var(--gold); margin-top: 8px; font-weight: 700; position: relative; z-index: 1; text-transform: uppercase; letter-spacing: 1px; }
+
+  .pg2-kv { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 0; }
+  .pg2-kv-card { background: #FFF; border: 1px solid var(--g200); border-radius: 8px; padding: 12px 14px; }
+  .pg2-kv-icon { font-size: 18px; margin-bottom: 5px; }
+  .pg2-kv-title { font-size: 11px; font-weight: 700; color: var(--g800); margin-bottom: 3px; }
+  .pg2-kv-body { font-size: 10.5px; color: var(--g500); line-height: 1.4; }
+
+  /* Right column — personas */
+  .pg2-persona-head { font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 12px; }
+  .pg2-personas { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .pg2-persona { background: #FFF; border: 1px solid var(--g200); border-radius: 8px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start; }
+  .pg2-persona-dot { width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .pg2-persona-title { font-size: 11.5px; font-weight: 700; color: var(--g800); margin-bottom: 3px; }
+  .pg2-persona-uses { font-size: 10.5px; color: var(--g500); line-height: 1.4; }
+
+  /* Stats row at bottom of page 2 */
+  .pg2-stats-row { padding: 16px 36px; border-top: 1px solid var(--g200); display: flex; gap: 0; background: #FFF; flex-shrink: 0; margin-bottom: 40px; }
+  .pg2-stat { flex: 1; text-align: center; border-right: 1px solid var(--g200); padding: 6px 0; }
+  .pg2-stat:last-child { border-right: none; }
+  .pg2-sn { display: block; font-size: 22px; font-weight: 800; color: var(--purple); }
+  .pg2-sl { display: block; font-size: 9px; font-weight: 500; color: var(--g500); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 3px; }
+
+  /* ============================================================
+     PAGE 3 — PROBLEM / SOLUTION
+  ============================================================ */
+  .pg3 { display: flex; flex-direction: column; }
+  .pg3-body { display: flex; flex: 1; overflow: hidden; }
+  .pg3-L { width: 42%; background: var(--navy2); padding: 28px 26px 28px 36px; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+  .pg3-R { width: 58%; background: #FFF; padding: 28px 36px 28px 26px; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* Dot grid on left */
+  .pg3-L::before {
+    content: '';
+    position: absolute; left: 0; top: 52px; width: 42%; bottom: 40px;
+    background-image: radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+    z-index: 0; pointer-events: none;
+  }
+
+  .pg3-L > * { position: relative; z-index: 1; }
+
+  .pg3-h2 { font-size: 20px; font-weight: 800; color: #FFF; line-height: 1.15; margin-bottom: 8px; }
+  .pg3-h2-grn { font-size: 20px; font-weight: 800; color: var(--navy); line-height: 1.15; margin-bottom: 8px; }
+  .pg3-sub { font-size: 11.5px; color: var(--g400); margin-bottom: 18px; line-height: 1.5; }
+  .pg3-sub-grn { font-size: 11.5px; color: var(--g500); margin-bottom: 18px; line-height: 1.5; }
+
+  .pg3-bul-wht { list-style: none; }
+  .pg3-bul-wht li { display: flex; align-items: flex-start; gap: 10px; font-size: 11.5px; color: rgba(255,255,255,.8); padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.07); line-height: 1.45; }
+  .pg3-bul-wht li:last-child { border-bottom: none; }
+
+  .pg3-bul-grn { list-style: none; }
+  .pg3-bul-grn li { display: flex; align-items: flex-start; gap: 10px; font-size: 11.5px; color: #374151; padding: 7px 0; border-bottom: 1px solid #F3F4F6; line-height: 1.45; }
+  .pg3-bul-grn li:last-child { border-bottom: none; }
+
+  /* pg3 column footer clearance */
+  .pg3-L { padding-bottom: 50px !important; }
+  .pg3-R { padding-bottom: 50px !important; }
+
+  /* Metrics bar at bottom of pg3 */
+  .pg3-metrics { display: flex; gap: 0; flex-shrink: 0; margin-top: 20px; }
+  .pg3-metric { flex: 1; text-align: center; padding: 10px 6px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 8px; margin-right: 8px; }
+  .pg3-metric:last-child { margin-right: 0; }
+  .pg3-mn { display: block; font-size: 20px; font-weight: 800; color: var(--gold); }
+  .pg3-ml { display: block; font-size: 8.5px; font-weight: 500; color: var(--g400); text-transform: uppercase; letter-spacing: 0.4px; margin-top: 3px; }
+
+  .pg3-sol-metrics { display: flex; gap: 0; flex-shrink: 0; margin-top: 20px; }
+  .pg3-sm-card { flex: 1; background: var(--g50); border: 1px solid var(--g200); border-radius: 8px; padding: 10px 8px; text-align: center; margin-right: 8px; }
+  .pg3-sm-card:last-child { margin-right: 0; }
+  .pg3-smn { display: block; font-size: 18px; font-weight: 800; color: var(--teal); }
+  .pg3-sml { display: block; font-size: 8.5px; font-weight: 500; color: var(--g500); text-transform: uppercase; letter-spacing: 0.4px; margin-top: 3px; }
+
+  /* ============================================================
+     PAGE 4 — PLATFORM CAPABILITIES
+  ============================================================ */
+  .pg4 { background: var(--g50); display: flex; flex-direction: column; }
+  .pg4-body { padding: 22px 36px 50px; flex: 1; overflow: hidden; }
+  .pg4-intro { font-size: 12.5px; color: var(--g600); line-height: 1.6; margin-bottom: 20px; max-width: 650px; }
+
+  .pg4-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .cap-card { background: #FFF; border: 1px solid var(--g200); border-radius: 10px; padding: 18px 16px; overflow: hidden; position: relative; }
+  .cap-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .cap-1::before { background: linear-gradient(90deg, #6366F1, #8B5CF6); }
+  .cap-2::before { background: linear-gradient(90deg, #8B5CF6, #A78BFA); }
+  .cap-3::before { background: linear-gradient(90deg, #0891B2, #22D3EE); }
+  .cap-4::before { background: linear-gradient(90deg, #059669, #34D399); }
+  .cap-5::before { background: linear-gradient(90deg, #F97316, #FB923C); }
+  .cap-6::before { background: linear-gradient(90deg, #DC2626, #EF4444); }
+
+  .cap-icon { font-size: 22px; margin-bottom: 8px; }
+  .cap-title { font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 6px; line-height: 1.2; }
+  .cap-desc { font-size: 11px; color: var(--g600); line-height: 1.5; margin-bottom: 10px; }
+  .cap-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .cap-tag { font-size: 9px; font-weight: 600; color: var(--g600); background: var(--g100); border: 1px solid var(--g200); border-radius: 100px; padding: 2px 7px; }
+
+  /* ============================================================
+     PAGE 5 — COMPETITIVE DIFFERENTIATORS
+  ============================================================ */
+  .pg5 { background: #FFF; display: flex; flex-direction: column; }
+  .pg5-body { padding: 22px 36px 50px; flex: 1; overflow: hidden; }
+  .pg5-intro { font-size: 12px; color: var(--g600); line-height: 1.6; margin-bottom: 18px; max-width: 680px; }
+
+  /* Full comparison table */
+  .comp-table { width: 100%; border-collapse: collapse; margin-bottom: 22px; font-size: 10.5px; }
+  .comp-table th { background: var(--navy); color: #FFF; padding: 8px 12px; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; text-align: left; }
+  .comp-table th:first-child { width: 22%; }
+  .comp-table th.col-sap { background: #B45309; color: #FFF; }
+  .comp-table th.col-sf  { background: #1D4ED8; color: #FFF; }
+  .comp-table th.col-nx  { background: var(--purple); color: #FFF; }
+  .comp-table td { padding: 8px 12px; border-bottom: 1px solid var(--g100); vertical-align: top; color: #374151; }
+  .comp-table tr:nth-child(even) td { background: var(--g50); }
+  .comp-table td:first-child { font-weight: 700; color: var(--g700); font-size: 10px; }
+  .comp-table td.col-nx-cell { color: #059669; font-weight: 600; }
+  .comp-table td.col-bad { color: #DC2626; }
+
+  /* Advantage pillars */
+  .adv-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .adv-card { background: var(--g50); border: 1px solid var(--g200); border-radius: 8px; padding: 16px 14px; }
+  .adv-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; margin-bottom: 10px; }
+  .adv-title { font-size: 12.5px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+  .adv-body { font-size: 11px; color: var(--g600); line-height: 1.5; }
+
+  /* ============================================================
+     PAGE 6 — SOCIAL PROOF & USE CASES
+  ============================================================ */
+  .pg6 { background: var(--g50); display: flex; flex-direction: column; }
+  .pg6-body { padding: 18px 36px 50px; flex: 1; overflow: visible; display: flex; flex-direction: column; }
+
+  /* Testimonials */
+  .testi-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; flex: 2; min-height: 0; }
+  .testi-card { background: #FFF; border: 1px solid var(--g200); border-radius: 10px; padding: 16px 14px 14px; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+  .testi-card::before { content: '\201C'; position: absolute; top: 8px; right: 12px; font-size: 44px; color: var(--g100); font-family: Georgia, serif; line-height: 1; }
+  .testi-quote { font-size: 12px; color: var(--g700); line-height: 1.75; font-style: italic; margin-bottom: 14px; position: relative; z-index: 1; }
+  .testi-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #FFF; flex-shrink: 0; }
+  .testi-name { font-size: 11.5px; font-weight: 700; color: var(--g800); }
+  .testi-role { font-size: 10px; color: var(--g500); margin-top: 2px; }
+
+  /* Use cases */
+  .uc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+  .uc-card { background: #FFF; border: 1px solid var(--g200); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; }
+  .uc-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--purple); margin-bottom: 6px; display: block; }
+  .uc-title { font-size: 12px; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
+  .uc-body { font-size: 11px; color: var(--g600); line-height: 1.45; flex: 1; }
+
+  /* Metrics strip */
+  .metrics-strip { display: flex; gap: 10px; margin-bottom: 10px; flex-shrink: 0; }
+  .met-card { flex: 1; background: var(--navy); border-radius: 8px; padding: 12px 10px; text-align: center; }
+  .met-n { display: block; font-size: 20px; font-weight: 800; color: var(--gold); }
+  .met-l { display: block; font-size: 9px; font-weight: 500; color: var(--g400); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 3px; }
+
+  /* ============================================================
+     PAGE 7 — CALL TO ACTION
+  ============================================================ */
+  .pg7 { background: var(--navy); }
+
+  .pg7::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 28px 28px;
+    z-index: 0;
+  }
+
+  /* Top accent */
+  .pg7-accent { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--purple), var(--gold), var(--cyan)); z-index: 10; }
+
+  /* Purple glow */
+  .pg7-glow {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(109,40,217,.15) 0%, transparent 65%);
+    top: 30%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+  }
+
+  .pg7-content {
+    position: absolute; inset: 0;
+    z-index: 5;
+    padding: 60px 60px 80px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pg7-top { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center; }
+
+  .pg7-badge { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(245,158,11,.3); border-radius: 4px; padding: 5px 14px; margin-bottom: 32px; }
+  .pg7-badge span { font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+
+  .pg7-h1 { font-size: 42px; font-weight: 900; color: #FFF; line-height: 1.1; margin-bottom: 12px; }
+  .pg7-tagline { font-size: 18px; font-weight: 600; color: var(--gold); font-style: italic; margin-bottom: 28px; }
+  .pg7-body { font-size: 13px; color: var(--g400); line-height: 1.65; max-width: 520px; margin: 0 auto 36px; }
+
+  /* Steps */
+  .steps { display: flex; gap: 20px; margin-bottom: 38px; width: 100%; }
+  .step { flex: 1; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 10px; padding: 20px 16px; text-align: center; }
+  .step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--gold); color: var(--navy); font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
+  .step-title { font-size: 12px; font-weight: 800; color: #FFF; margin-bottom: 6px; }
+  .step-body { font-size: 10.5px; color: var(--g400); line-height: 1.45; }
+
+  /* Deployment options */
+  .deploy-row { display: flex; gap: 8px; justify-content: center; margin-bottom: 30px; }
+  .dep-chip { font-size: 10px; font-weight: 600; padding: 5px 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 100px; color: rgba(255,255,255,.7); }
+
+  /* CTA block */
+  .cta-block { background: var(--gold); border-radius: 10px; padding: 22px 30px; display: flex; align-items: center; justify-content: space-between; width: 100%; }
+  .cta-block-left .cta-title { font-size: 20px; font-weight: 900; color: var(--navy); line-height: 1.15; margin-bottom: 3px; }
+  .cta-block-left .cta-sub { font-size: 11.5px; color: rgba(9,21,37,.65); }
+  .cta-block-right { text-align: right; }
+  .cta-block-right a, .cta-block-right span { display: block; font-size: 11px; color: rgba(9,21,37,.75); margin-bottom: 2px; text-decoration: none; font-weight: 600; }
+  .cta-block-right .cta-main-link { font-size: 14px; font-weight: 900; color: var(--navy); }
+
+  /* Footer of pg7 */
+  .pg7-footer {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 50px;
+    background: rgba(0,0,0,.4);
+    border-top: 1px solid rgba(255,255,255,.07);
+    z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+  }
+  .pg7-footer span { font-size: 9.5px; color: var(--g600); }
+  .pg7-footer .hi { color: var(--gold); }
+
+  /* Utility */
+  .mt-8 { margin-top: 8px; } .mt-12 { margin-top: 12px; } .mt-16 { margin-top: 16px; }
+  .mb-8 { margin-bottom: 8px; } .mb-12 { margin-bottom: 12px; } .mb-16 { margin-bottom: 16px; }
+
+  /* ============================================================
+     NEW: PAGE 3 — COST BREAKDOWN TABLE (left column)
+  ============================================================ */
+  .pg3-cost-box {
+    margin-top: 14px;
+    background: rgba(0,0,0,.22);
+    border-radius: 6px; padding: 12px 14px;
+    border: 1px solid rgba(255,255,255,.09);
+  }
+  .pg3-cb-head {
+    font-size: 8.5px; font-weight: 700; color: var(--gold);
+    text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px;
+  }
+  .pg3-cb-line {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,.05);
+    font-size: 10.5px;
+  }
+  .pg3-cb-line:last-child { border-bottom: none; padding-top: 7px; }
+  .pg3-cb-item { color: rgba(255,255,255,.62); line-height: 1.3; }
+  .pg3-cb-cost { color: #F87171; font-weight: 700; flex-shrink: 0; margin-left: 8px; }
+  .pg3-cb-total { color: var(--gold); font-weight: 800; }
+
+  /* Market reality stats strip (left column) */
+  .pg3-mkt-stats { display: flex; gap: 8px; margin-top: 12px; }
+  .pg3-mkt-stat {
+    flex: 1; background: rgba(255,255,255,.04);
+    border-radius: 6px; padding: 9px 6px; text-align: center;
+    border: 1px solid rgba(255,255,255,.08);
+  }
+  .pg3-mkt-n { display: block; font-size: 17px; font-weight: 800; color: var(--cyanL); }
+  .pg3-mkt-l { display: block; font-size: 8px; color: rgba(255,255,255,.42); text-transform: uppercase; letter-spacing: 0.4px; margin-top: 2px; line-height: 1.35; }
+
+  /* ============================================================
+     NEW: PAGE 3 — DEPLOYMENT ROADMAP (right column)
+  ============================================================ */
+  .pg3-roadmap {
+    margin-top: 14px;
+    background: var(--g50); border: 1px solid var(--g200);
+    border-radius: 8px; padding: 12px 14px;
+  }
+  .pg3-rm-head {
+    font-size: 8.5px; font-weight: 700; color: var(--g700);
+    text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px;
+  }
+  .pg3-rm-row {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 6px 0; border-bottom: 1px solid var(--g100);
+  }
+  .pg3-rm-row:last-child { border-bottom: none; }
+  .pg3-rm-wk {
+    font-size: 8.5px; font-weight: 800; color: #FFF;
+    background: var(--teal); border-radius: 4px; padding: 2px 7px;
+    flex-shrink: 0; margin-top: 1px; white-space: nowrap;
+  }
+  .pg3-rm-desc { font-size: 10.5px; color: var(--g600); line-height: 1.45; }
+
+  /* Outcome stats strip (right column) */
+  .pg3-outcome { display: flex; gap: 8px; margin-top: 12px; }
+  .pg3-oc-card {
+    flex: 1; background: var(--g50); border: 1px solid var(--g200);
+    border-radius: 6px; padding: 9px 6px; text-align: center;
+  }
+  .pg3-oc-n { display: block; font-size: 17px; font-weight: 800; color: var(--teal); }
+  .pg3-oc-l { display: block; font-size: 8px; color: var(--g500); text-transform: uppercase; letter-spacing: 0.4px; margin-top: 2px; line-height: 1.35; }
+
+  /* ============================================================
+     NEW: PAGE 1 — INDUSTRY VERTICALS CHIPS
+  ============================================================ */
+  .pg1-industries { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+  .pg1-ind-chip {
+    font-size: 9px; font-weight: 600; letter-spacing: 0.3px;
+    padding: 4px 12px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 100px;
+    color: rgba(255,255,255,.55);
+  }
+
+  /* ============================================================
+     NEW: PAGE 2 — VISION BLOCK + INDUSTRIES + SUPPORT MODEL
+  ============================================================ */
+  .pg2-vision {
+    background: linear-gradient(135deg,#F5F3FF,#EFF6FF);
+    border: 1px solid #DDD6FE; border-radius: 8px;
+    padding: 14px 16px; margin-top: 12px;
+  }
+  .pg2-vision-eyebrow { font-size: 8.5px; font-weight: 700; color: #6D28D9; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px; }
+  .pg2-vision-text { font-size: 11px; color: #334155; line-height: 1.55; }
+
+  .pg2-arch {
+    background: #FFF; border: 1px solid var(--g200); border-radius: 8px;
+    padding: 12px 14px; margin-top: 10px;
+  }
+  .pg2-arch-title { font-size: 9px; font-weight: 700; color: var(--g700); text-transform: uppercase; letter-spacing: 1.8px; margin-bottom: 8px; }
+  .pg2-arch-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pg2-arch-pill { font-size: 9px; font-weight: 600; padding: 3px 9px; background: var(--g50); border: 1px solid var(--g200); border-radius: 100px; color: var(--g600); }
+
+  /* Right col — Industries We Serve */
+  .pg2-inds { margin-top: 14px; }
+  .pg2-inds-title { font-size: 11px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .pg2-ind-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pg2-ind-chip {
+    font-size: 9.5px; font-weight: 600; padding: 4px 10px;
+    background: var(--g100); border: 1px solid var(--g200);
+    border-radius: 100px; color: var(--g600);
+  }
+
+  /* Right col — Enterprise Support Model */
+  .pg2-support {
+    margin-top: 14px; background: var(--navy); border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .pg2-support-title { font-size: 9px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+  .pg2-support-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pg2-sitem { display: flex; align-items: flex-start; gap: 8px; }
+  .pg2-sitem-icon { font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+  .pg2-sitem-body { }
+  .pg2-sitem-name { font-size: 10px; font-weight: 700; color: rgba(255,255,255,.85); margin-bottom: 2px; }
+  .pg2-sitem-desc { font-size: 9.5px; color: rgba(255,255,255,.45); line-height: 1.4; }
+
+  /* ============================================================
+     NEW: PAGE 4 — SERVICE MINI-CARDS GRID
+  ============================================================ */
+  .svc-sect { margin-top: 14px; }
+  .svc-sect-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--g500); margin-bottom: 9px; }
+  .svc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+  .svc-card {
+    background: #FFF; border: 1px solid var(--g200); border-radius: 8px;
+    padding: 13px 12px; display: flex; gap: 10px; align-items: flex-start;
+  }
+  .svc-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .svc-name { font-size: 11px; font-weight: 800; color: var(--navy); margin-bottom: 3px; line-height: 1.2; }
+  .svc-desc { font-size: 10px; color: var(--g500); line-height: 1.45; }
+
+  /* ============================================================
+     NEW: PAGE 5 — 4-PILLAR ADVANTAGE GRID + TCO PANEL
+  ============================================================ */
+  .adv-grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+
+  .tco-panel {
+    background: linear-gradient(135deg, var(--navy), var(--navy3));
+    border-radius: 8px; padding: 16px 20px;
+    border: 1px solid rgba(255,255,255,.07);
+  }
+  .tco-title { font-size: 9px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; }
+  .tco-cols { display: flex; gap: 0; }
+  .tco-col { flex: 1; text-align: center; padding: 10px 8px; border-right: 1px solid rgba(255,255,255,.08); }
+  .tco-col:last-child { border-right: none; }
+  .tco-label { font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,.4); margin-bottom: 6px; }
+  .tco-num { font-size: 20px; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+  .tco-desc { font-size: 9px; color: rgba(255,255,255,.45); line-height: 1.4; }
+  .tco-bad { color: #F87171; }
+  .tco-gd { color: #34D399; }
+
+  /* ============================================================
+     NEW: PAGE 6 — 4-CARD USE CASE GRID + INDUSTRIES SECTION
+  ============================================================ */
+  .uc-grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; flex: 1.5; min-height: 0; }
+
+  .ind-sect {
+    background: #FFF; border: 1px solid var(--g200); border-radius: 8px;
+    padding: 10px 14px; margin-bottom: 8px; flex-shrink: 0;
+  }
+  .ind-sect-title { font-size: 9px; font-weight: 700; color: var(--g700); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 9px; }
+  .ind-chips-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ind-chip {
+    font-size: 9.5px; font-weight: 600; padding: 4px 11px;
+    border-radius: 100px;
+  }
+
+  /* ============================================================
+     NEW: PAGE 7 — WHAT'S INCLUDED CHECKLIST
+  ============================================================ */
+  .pg7-incl {
+    width: 100%; background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1); border-radius: 10px;
+    padding: 16px 22px; margin-bottom: 22px;
+  }
+  .pg7-incl-title { font-size: 9px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 2.5px; margin-bottom: 12px; text-align: center; }
+  .pg7-incl-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px 16px; }
+  .pg7-incl-item { display: flex; align-items: flex-start; gap: 6px; }
+  .pg7-incl-chk { color: #34D399; font-size: 11px; flex-shrink: 0; margin-top: 1px; }
+  .pg7-incl-text { font-size: 10px; color: rgba(255,255,255,.72); line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ==============================  PAGE 1 — COVER  ============================== -->
+<div class="page pg1">
+  <div class="pg1-accent-top"></div>
+  <div class="pg1-glow"></div>
+  <div class="ring r1"></div>
+  <div class="ring r2"></div>
+  <div class="ring r3"></div>
+
+  <div class="pg1-content">
+    <div class="pg1-year-badge"><span>ENTERPRISE AI PLATFORM · 2026</span></div>
+
+    <div class="pg1-logo">
+      <span class="pg1-nx">NX</span><span class="pg1-pi">π</span>
+    </div>
+
+    <div class="pg1-tagline">Ask. Understand. Act.</div>
+    <div class="pg1-headline">The Unified AI Platform</div>
+    <div class="pg1-sub">For Enterprise Teams</div>
+
+    <p class="pg1-pos">
+      One platform that consolidates every frontier LLM, unlimited custom agents, no-code visual workflows,
+      and enterprise-grade RAG knowledge bases — 100% self-hosted, with complete data sovereignty
+      and the combined capability of SAP Joule and Salesforce Agentforce.
+    </p>
+
+    <div class="pg1-stats">
+      <div class="pg1-st"><span class="pg1-sn">40+</span><span class="pg1-sl">LLM Models</span></div>
+      <div class="pg1-st"><span class="pg1-sn">13+</span><span class="pg1-sl">AI Tools</span></div>
+      <div class="pg1-st"><span class="pg1-sn">9</span><span class="pg1-sl">Node Types</span></div>
+      <div class="pg1-st"><span class="pg1-sn">7</span><span class="pg1-sl">Providers</span></div>
+      <div class="pg1-st"><span class="pg1-sn">17+</span><span class="pg1-sl">Enterprise AI Capabilities</span></div>
+      <div class="pg1-st"><span class="pg1-sn">100%</span><span class="pg1-sl">Self-Hosted</span></div>
+    </div>
+
+    <div class="pg1-industries">
+      <span class="pg1-ind-chip">Finance &amp; Banking</span>
+      <span class="pg1-ind-chip">Healthcare &amp; Pharma</span>
+      <span class="pg1-ind-chip">Manufacturing</span>
+      <span class="pg1-ind-chip">Legal &amp; Compliance</span>
+      <span class="pg1-ind-chip">HR &amp; People Ops</span>
+      <span class="pg1-ind-chip">Sales &amp; CRM</span>
+      <span class="pg1-ind-chip">Engineering &amp; DevOps</span>
+      <span class="pg1-ind-chip">Supply Chain</span>
+    </div>
+  </div>
+
+  <div class="pg1-bottom">
+    <div>
+      <div class="pg1-co">Negentrophi Private Limited</div>
+      <div class="pg1-co-sub">negentrophi.ai · askus@negentrophi.com</div>
+    </div>
+    <div class="pg1-contact">
+      <span class="hi">negentrophi.ai</span>
+      <span>askus@negentrophi.com</span>
+      <span>+91 – 981 055 7615</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==============================  PAGE 2 — ABOUT  ============================== -->
+<div class="page pg2">
+  <div class="bro-hd">
+    <div class="bro-hd-left">
+      <div class="bro-logo-sm"><span class="bro-logo-nx">NX</span><span class="bro-logo-pi">π</span></div>
+      <div class="bro-sep"></div>
+      <div class="bro-hd-section">About Negentrophi</div>
+    </div>
+    <div class="bro-hd-right">Page 2 of 7</div>
+  </div>
+
+  <div class="pg2-body">
+    <!-- Left: Story -->
+    <div class="pg2-L">
+      <span class="sec-eyebrow">Company Overview</span>
+      <div class="sec-h1">Built to Solve Enterprise AI's Biggest Problem</div>
+      <div class="sec-rule"></div>
+
+      <p class="pg2-story">
+        At its core is <strong>NXπ (NX-Pi)</strong>, powered by <strong>Neogen</strong>—a unified, self-hostable AI operating system integrating 40+ frontier models across 7 providers, agentic automation, visual workflows, and hybrid RAG into a single execution layer.
+      </p>
+      <p class="pg2-story">
+        NXπ transforms AI into a coordinated system—where agents collaborate, workflows run autonomously, and knowledge compounds. Enterprise-grade governance is built in, with RBAC, audit trails, and compliance visibility from day one.
+      </p>
+      <p class="pg2-story">
+        NXπ runs anywhere—public cloud, private cloud, or on-premise—giving full control over data, infrastructure, and cost. No lock-in. No black boxes. Full ownership of your AI stack.
+      </p>
+
+      <div class="pg2-mission">
+        <div class="pg2-mission-text">
+          "To give every enterprise team the power of the world's best AI — on their own infrastructure, governed by their own policies, compounding their own organizational intelligence."
+        </div>
+        <div class="pg2-mission-attr">Mission — Negentrophi Private Limited</div>
+      </div>
+
+      <div class="pg2-kv">
+        <div class="pg2-kv-card">
+          <div class="pg2-kv-icon">⚡</div>
+          <div class="pg2-kv-title">No Vendor Lock-In</div>
+          <div class="pg2-kv-body">Switch between OpenAI, Claude, Gemini, and Grok in seconds. Zero contracts per model.</div>
+        </div>
+        <div class="pg2-kv-card">
+          <div class="pg2-kv-icon">🔒</div>
+          <div class="pg2-kv-title">Data Sovereignty</div>
+          <div class="pg2-kv-body">Your data never leaves your infrastructure. Self-hosted means self-controlled.</div>
+        </div>
+        <div class="pg2-kv-card">
+          <div class="pg2-kv-icon">∞</div>
+          <div class="pg2-kv-title">Governed from Day 1</div>
+          <div class="pg2-kv-body">RBAC, token quotas, audit logs, and compliance dashboards ship in every deployment.</div>
+        </div>
+        <div class="pg2-kv-card">
+          <div class="pg2-kv-icon">🚀</div>
+          <div class="pg2-kv-title">Production-Ready</div>
+          <div class="pg2-kv-body">Next.js 16, PostgreSQL + pgvector, 114+ API endpoints. Enterprise-grade on day one.</div>
+        </div>
+      </div>
+
+      <div class="pg2-vision">
+        <div class="pg2-vision-eyebrow">Platform Vision</div>
+        <div class="pg2-vision-text">NXπ is built on the principle that organizational intelligence compounds — every agent, workflow, and knowledge base you deploy makes the next one more powerful. We call this the <strong>Neogen Flywheel</strong>: unified data × governed models × compounding automation.</div>
+      </div>
+
+      <div class="pg2-arch">
+        <div class="pg2-arch-title">Engineering Standards</div>
+        <div class="pg2-arch-row">
+          <span class="pg2-arch-pill">Next.js 16 App Router</span>
+          <span class="pg2-arch-pill">React 19 Server Components</span>
+          <span class="pg2-arch-pill">Drizzle ORM 0.41</span>
+          <span class="pg2-arch-pill">Better Auth 1.4</span>
+          <span class="pg2-arch-pill">Vercel AI SDK 6.0</span>
+          <span class="pg2-arch-pill">MCP SDK 1.22</span>
+          <span class="pg2-arch-pill">pgvector Hybrid RAG</span>
+          <span class="pg2-arch-pill">30+ PostgreSQL Tables</span>
+          <span class="pg2-arch-pill">TypeScript-First</span>
+          <span class="pg2-arch-pill">OWASP-Aware Security</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Personas -->
+    <div class="pg2-R">
+      <div class="pg2-persona-head">Who NXπ is Built For</div>
+
+      <div class="pg2-personas">
+        <div class="pg2-persona">
+          <div class="pg2-persona-dot" style="background:#EFF6FF">🏢</div>
+          <div>
+            <div class="pg2-persona-title">Enterprise Teams</div>
+            <div class="pg2-persona-uses">Internal AI copilots, knowledge bases, workflow automation, and governance compliance. Replace fragmented SaaS tools with one governed platform.</div>
+          </div>
+        </div>
+        <div class="pg2-persona">
+          <div class="pg2-persona-dot" style="background:#F5F3FF">⚙️</div>
+          <div>
+            <div class="pg2-persona-title">Development & Engineering Teams</div>
+            <div class="pg2-persona-uses">LLM experimentation, agent prototyping, MCP integration, Python/Bash/JS code execution in sandboxed environments.</div>
+          </div>
+        </div>
+        <div class="pg2-persona">
+          <div class="pg2-persona-dot" style="background:#F0FDF4">📊</div>
+          <div>
+            <div class="pg2-persona-title">Operations & Finance Teams</div>
+            <div class="pg2-persona-uses">Scheduled AI tasks, webhook-driven automation, multi-agent reporting pipelines, and chargeback with internal pricing tiers.</div>
+          </div>
+        </div>
+        <div class="pg2-persona">
+          <div class="pg2-persona-dot" style="background:#FFFBEB">🛡️</div>
+          <div>
+            <div class="pg2-persona-title">Platform & Security Teams</div>
+            <div class="pg2-persona-uses">Self-hosted AI infrastructure with full control over data residency, model access, audit trails, and OWASP-aware security policies.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lbl lbl-pur">Platform Footprint</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div style="background:#FFF; border:1px solid #E2E8F0; border-radius:8px; padding:10px 12px;">
+          <div style="font-size:10px; font-weight:700; color:#6D28D9; margin-bottom:2px;">Next.js 16 + React 19</div>
+          <div style="font-size:10px; color:#64748B;">Full-stack App Router architecture with real-time streaming</div>
+        </div>
+        <div style="background:#FFF; border:1px solid #E2E8F0; border-radius:8px; padding:10px 12px;">
+          <div style="font-size:10px; font-weight:700; color:#059669; margin-bottom:2px;">PostgreSQL + pgvector</div>
+          <div style="font-size:10px; color:#64748B;">30+ tables, vector embeddings, full-text search</div>
+        </div>
+        <div style="background:#FFF; border:1px solid #E2E8F0; border-radius:8px; padding:10px 12px;">
+          <div style="font-size:10px; font-weight:700; color:#0891B2; margin-bottom:2px;">Vercel AI SDK 6.0</div>
+          <div style="font-size:10px; color:#64748B;">LLM streaming, tool calling, multi-provider routing</div>
+        </div>
+        <div style="background:#FFF; border:1px solid #E2E8F0; border-radius:8px; padding:10px 12px;">
+          <div style="font-size:10px; font-weight:700; color:#D97706; margin-bottom:2px;">MCP SDK 1.22</div>
+          <div style="font-size:10px; color:#64748B;">First-class protocol support — SSE, stdio, WebSocket</div>
+        </div>
+      </div>
+
+      <div class="pg2-inds">
+        <div class="pg2-inds-title">Industries We Serve</div>
+        <div class="pg2-ind-chips">
+          <span class="pg2-ind-chip">Finance &amp; Banking</span>
+          <span class="pg2-ind-chip">Healthcare &amp; Pharma</span>
+          <span class="pg2-ind-chip">Manufacturing</span>
+          <span class="pg2-ind-chip">Legal &amp; Compliance</span>
+          <span class="pg2-ind-chip">HR &amp; People Ops</span>
+          <span class="pg2-ind-chip">Engineering &amp; DevOps</span>
+          <span class="pg2-ind-chip">Sales &amp; CRM</span>
+          <span class="pg2-ind-chip">Supply Chain</span>
+          <span class="pg2-ind-chip">ERP &amp; Finance Ops</span>
+        </div>
+      </div>
+
+      <div class="pg2-support">
+        <div class="pg2-support-title">Enterprise Support Model</div>
+        <div class="pg2-support-grid">
+          <div class="pg2-sitem">
+            <div class="pg2-sitem-icon">⚡</div>
+            <div class="pg2-sitem-body">
+              <div class="pg2-sitem-name">Fast Deployment</div>
+              <div class="pg2-sitem-desc">Complete setup support. Delivered in 2–4 weeks</div>
+            </div>
+          </div>
+          <div class="pg2-sitem">
+            <div class="pg2-sitem-icon">🔧</div>
+            <div class="pg2-sitem-body">
+              <div class="pg2-sitem-name">Custom Integrations</div>
+              <div class="pg2-sitem-desc">MCP connectors built for your ERP, CRM, and internal systems</div>
+            </div>
+          </div>
+          <div class="pg2-sitem">
+            <div class="pg2-sitem-icon">🛡️</div>
+            <div class="pg2-sitem-body">
+              <div class="pg2-sitem-name">Security Review</div>
+              <div class="pg2-sitem-desc">OWASP-aware architecture — detailed security documentation for your infosec team</div>
+            </div>
+          </div>
+          <div class="pg2-sitem">
+            <div class="pg2-sitem-icon">📊</div>
+            <div class="pg2-sitem-body">
+              <div class="pg2-sitem-name">Private Demos</div>
+              <div class="pg2-sitem-desc">Tailored walkthroughs for your CTO, compliance, and procurement teams</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg2-stats-row">
+    <div class="pg2-stat"><span class="pg2-sn">40+</span><span class="pg2-sl">LLM Models</span></div>
+    <div class="pg2-stat"><span class="pg2-sn">7</span><span class="pg2-sl">LLM Providers</span></div>
+    <div class="pg2-stat"><span class="pg2-sn">13+</span><span class="pg2-sl">Built-in Tools</span></div>
+    <div class="pg2-stat"><span class="pg2-sn">9</span><span class="pg2-sl">Workflow Nodes</span></div>
+    <div class="pg2-stat"><span class="pg2-sn">114+</span><span class="pg2-sl">API Endpoints</span></div>
+    <div class="pg2-stat"><span class="pg2-sn">100%</span><span class="pg2-sl">Self-Hosted</span></div>
+  </div>
+
+  <div class="bro-ft">
+    <span>NXπ · Negentrophi Private Limited · <span class="ft-hi">negentrophi.ai</span></span>
+    <span>© 2026 All rights reserved. · Page 2 of 7</span>
+  </div>
+</div>
+
+
+<!-- ==============================  PAGE 3 — PROBLEM / SOLUTION  ============================== -->
+<div class="page pg3">
+  <div class="bro-hd">
+    <div class="bro-hd-left">
+      <div class="bro-logo-sm"><span class="bro-logo-nx">NX</span><span class="bro-logo-pi">π</span></div>
+      <div class="bro-sep"></div>
+      <div class="bro-hd-section">Problem → Solution</div>
+    </div>
+    <div class="bro-hd-right">Page 3 of 7</div>
+  </div>
+
+  <div class="pg3-body">
+    <!-- Left: The Problem -->
+    <div class="pg3-L">
+      <span class="sec-eyebrow" style="color:rgba(245,158,11,.8)">The Enterprise AI Challenge</span>
+      <div class="pg3-h2">Fragmented AI<br>is Costing You Everything</div>
+      <p class="pg3-sub">
+        Enterprise teams are paralyzed by disconnected AI vendors, spiraling costs, and zero shared governance.
+      </p>
+
+      <ul class="pg3-bul-wht">
+        <li><span class="d-red">●</span> <strong style="color:#FCA5A5">SAP Joule</strong> charges €7 per AI Unit with opaque consumption modeling — minimum €700/year on cloud-only BTP infrastructure</li>
+        <li><span class="d-red">●</span> <strong style="color:#FCA5A5">Salesforce Agentforce</strong> caps at 20 agents with 60-second hard timeouts and $0.10 per action Flex Credits</li>
+        <li><span class="d-red">●</span> <strong style="color:#FCA5A5">MuleSoft integration</strong> carries a $500K–$2M+ total cost of ownership for enterprise deployments</li>
+        <li><span class="d-red">●</span> 5–10 <strong style="color:#FCA5A5">fragmented AI tools</strong> with separate billing, separate logins, and zero shared governance policies</li>
+        <li><span class="d-red">●</span> No <strong style="color:#FCA5A5">unified audit trail</strong> — security teams can't see what models were queried, what tools were called, or what data was sent</li>
+        <li><span class="d-red">●</span> <strong style="color:#FCA5A5">Vendor lock-in</strong> traps organizations into contracts as models improve — switching providers requires months of engineering</li>
+        <li><span class="d-red">●</span> <strong style="color:#FCA5A5">Zero cross-tool intelligence</strong> — agents in SAP cannot access Salesforce context; knowledge built in one platform never surfaces in another</li>
+        <li><span class="d-red">●</span> <strong style="color:#FCA5A5">Data sovereignty violations</strong> — most SaaS AI tools route enterprise data through vendor-managed cloud regardless of your compliance or data residency requirements</li>
+      </ul>
+
+      <!-- Hidden Cost Breakdown -->
+      <div class="pg3-cost-box">
+        <div class="pg3-cb-head">Typical Enterprise AI Stack — Annual Cost Reality</div>
+        <div class="pg3-cb-line">
+          <span class="pg3-cb-item">SAP Joule (BTP cloud subscription)</span>
+          <span class="pg3-cb-cost">€700+ / yr min</span>
+        </div>
+        <div class="pg3-cb-line">
+          <span class="pg3-cb-item">Salesforce Agentforce (Enterprise+)</span>
+          <span class="pg3-cb-cost">$165+ / user / mo</span>
+        </div>
+        <div class="pg3-cb-line">
+          <span class="pg3-cb-item">MuleSoft integration platform (TCO)</span>
+          <span class="pg3-cb-cost">$500K–$2M</span>
+        </div>
+        <div class="pg3-cb-line">
+          <span class="pg3-cb-item">M365 Copilot / ChatGPT Enterprise</span>
+          <span class="pg3-cb-cost">$30 / user / mo</span>
+        </div>
+        <div class="pg3-cb-line">
+          <span class="pg3-cb-item pg3-cb-total">Estimated Combined 100-user Total</span>
+          <span class="pg3-cb-cost pg3-cb-total">$1M–$3M+ / yr</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right: The Solution -->
+    <div class="pg3-R">
+      <span class="sec-eyebrow">The NXπ Answer</span>
+      <div class="pg3-h2-grn">One Platform.<br>Every Capability. Zero Compromise.</div>
+      <p class="pg3-sub-grn">
+        NXπ consolidates every AI tool into one self-hostable platform — permanently eliminating vendor lock-in, spiraling costs, and governance blind spots.
+      </p>
+
+      <ul class="pg3-bul-grn">
+        <li><span class="d-grn">●</span> <strong>Zero per-use fees</strong> — self-hosted deployment eliminates per-action, per-unit, and per-user pricing entirely</li>
+        <li><span class="d-grn">●</span> <strong>Unlimited agents</strong> with 1–50 step orchestration, 3 execution modes, and no timeout restrictions whatsoever</li>
+        <li><span class="d-grn">●</span> <strong>MCP integration</strong> connects any external service — SAP, Salesforce, Jira, Slack, GitHub — at zero additional integration cost</li>
+        <li><span class="d-grn">●</span> <strong>One platform</strong> with a single admin console, one audit trail, and one governance policy for all models, agents, and tools</li>
+        <li><span class="d-grn">●</span> <strong>Full audit trail</strong> — every model query, tool invocation, agent step, and workflow execution is logged and reviewable</li>
+        <li><span class="d-grn">●</span> <strong>40+ models from 7 providers</strong> — hot-swap mid-conversation without losing context, re-route on provider failure automatically</li>
+        <li><span class="d-grn">●</span> <strong>Hybrid RAG knowledge retrieval</strong> — pgvector semantic search + PostgreSQL full-text with optional Cohere reranking for highest-precision enterprise document recall</li>
+        <li><span class="d-grn">●</span> <strong>Skills &amp; code execution</strong> — Python, Bash, and JavaScript run in sandboxed containers as native agent tools, enabling data analysis and workflow automation without leaving the platform</li>
+      </ul>
+
+      <div class="pg3-sol-metrics">
+        <div class="pg3-sm-card"><span class="pg3-smn">$0</span><span class="pg3-sml">Per-Use Fees</span></div>
+        <div class="pg3-sm-card"><span class="pg3-smn">∞</span><span class="pg3-sml">Agent Limit</span></div>
+        <div class="pg3-sm-card"><span class="pg3-smn">100%</span><span class="pg3-sml">Data Sovereignty</span></div>
+        <div class="pg3-sm-card"><span class="pg3-smn">&lt;1 m</span><span class="pg3-sml">Typical Deploy</span></div>
+      </div>
+
+      <!-- Supported Systems via MCP -->
+      <div style="background:linear-gradient(135deg,#F5F3FF,#EFF6FF); border:1px solid #DDD6FE; border-radius:8px; padding:12px 14px; margin-top:14px;">
+        <div style="font-size:9px; font-weight:700; color:#6D28D9; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:7px;">Supported Enterprise Systems via MCP</div>
+        <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:8px;">
+          <span style="font-size:9.5px; background:#FFF; border:1px solid #DDD6FE; border-radius:100px; padding:2px 9px; color:#4C1D95;">SAP</span>
+          <span style="font-size:9.5px; background:#FFF; border:1px solid #BFDBFE; border-radius:100px; padding:2px 9px; color:#1E3A8A;">Salesforce</span>
+          <span style="font-size:9.5px; background:#FFF; border:1px solid #BBF7D0; border-radius:100px; padding:2px 9px; color:#14532D;">Workday</span>
+          <span style="font-size:9.5px; background:#FFF; border:1px solid #FED7AA; border-radius:100px; padding:2px 9px; color:#7C2D12;">Atlassian</span>
+          <span style="font-size:9.5px; background:#FFF; border:1px solid #FDE68A; border-radius:100px; padding:2px 9px; color:#78350F;">Slack</span>
+          <span style="font-size:9.5px; background:#FFF; border:1px solid #FBCFE8; border-radius:100px; padding:2px 9px; color:#9D174D;">Zendesk</span>
+          <span style="font-size:9.5px; background:#FFF; border:1px solid #A5F3FC; border-radius:100px; padding:2px 9px; color:#0E7490;">SQL / NoSQL Databases</span>
+          <span style="font-size:9.5px; background:#FFF; border:1px solid #E5E7EB; border-radius:100px; padding:2px 9px; color:#374151;">and more</span>
+        </div>
+        <div style="font-size:10px; color:#4C1D95; font-style:italic; font-weight:500;">Built to scale across your entire enterprise ecosystem</div>
+      </div>
+
+      <!-- Deployment Roadmap -->
+      <div class="pg3-roadmap">
+        <div class="pg3-rm-head">From Zero to Full Deployment — Week-by-Week</div>
+        <div class="pg3-rm-row">
+          <span class="pg3-rm-wk">Wk 1</span>
+          <span class="pg3-rm-desc">Deploy NXπ on Cloud, or On-prem. Connect LLM providers and run your first intelligent conversations in under 4 weeks.</span>
+        </div>
+        <div class="pg3-rm-row">
+          <span class="pg3-rm-wk">Wk 2</span>
+          <span class="pg3-rm-desc">Connect SAP, Salesforce, and internal databases via MCP. Build first custom agents with real enterprise data context.</span>
+        </div>
+        <div class="pg3-rm-row">
+          <span class="pg3-rm-wk">Wk 3</span>
+          <span class="pg3-rm-desc">Visual workflow builder replaces manual multi-step processes. RAG knowledge bases ingest and index your document library.</span>
+        </div>
+        <div class="pg3-rm-row">
+          <span class="pg3-rm-wk">Wk 4</span>
+          <span class="pg3-rm-desc">RBAC governance, audit logs, and compliance dashboards active. Full organizational AI intelligence running — no per-use fees.</span>
+        </div>
+      </div>
+
+      <!-- Outcome stats -->
+      <div class="pg3-outcome">
+        <div class="pg3-oc-card"><span class="pg3-oc-n">78%</span><span class="pg3-oc-l">Regulated orgs prefer self-hosted AI</span></div>
+        <div class="pg3-oc-card"><span class="pg3-oc-n">40%</span><span class="pg3-oc-l">Enterprise apps using AI agents by 2026</span></div>
+        <div class="pg3-oc-card"><span class="pg3-oc-n">$114B</span><span class="pg3-oc-l">Enterprise AI market size 2026</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bro-ft">
+    <span>NXπ · Negentrophi Private Limited · <span class="ft-hi">negentrophi.ai</span></span>
+    <span>© 2026 All rights reserved. · Page 3 of 7</span>
+  </div>
+</div>
+
+
+<!-- ==============================  PAGE 4 — PLATFORM CAPABILITIES  ============================== -->
+<div class="page pg4">
+  <div class="bro-hd">
+    <div class="bro-hd-left">
+      <div class="bro-logo-sm"><span class="bro-logo-nx">NX</span><span class="bro-logo-pi">π</span></div>
+      <div class="bro-sep"></div>
+      <div class="bro-hd-section">Platform Capabilities</div>
+    </div>
+    <div class="bro-hd-right">Page 4 of 7</div>
+  </div>
+
+  <div class="pg4-body">
+    <span class="sec-eyebrow">Neogen Platform — Full Feature Surface</span>
+    <div class="sec-h1">Every Capability. Production-Ready. Day One.</div>
+    <div class="sec-rule"></div>
+    <p class="pg4-intro">
+      NXπ is powered by Neogen — a full-stack AI operations platform engineered for enterprises that need depth, not dashboards. Every module is production-ready and ships with the base platform.
+    </p>
+
+    <div class="pg4-grid">
+      <!-- Card 1 -->
+      <div class="cap-card cap-1">
+        <div class="cap-icon">💬</div>
+        <div class="cap-title">Core Chat + LLM Ecosystem</div>
+        <div class="cap-desc">Persistent thread-based conversations with 40+ models from 7 providers. Voice I/O, file attachments, context auto-compaction, and shareable export links with expiry.</div>
+        <div class="cap-tags">
+          <span class="cap-tag">OpenAI</span>
+          <span class="cap-tag">Anthropic</span>
+          <span class="cap-tag">Deepseek</span>
+          <span class="cap-tag">Gemini</span>
+          <span class="cap-tag">Grok</span>
+          <span class="cap-tag">Ollama Local</span>
+          <span class="cap-tag">Model Hot-Swap</span>
+          <span class="cap-tag">Voice Chat</span>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="cap-card cap-2">
+        <div class="cap-icon">🤖</div>
+        <div class="cap-title">Custom AI Agents + Marketplace</div>
+        <div class="cap-desc">Build agents with custom instructions, tool binding, and model pinning. AI-assisted creation, community marketplace with ratings, and agent-to-agent nested orchestration.</div>
+        <div class="cap-tags">
+          <span class="cap-tag">1–50 Step Orchestration</span>
+          <span class="cap-tag">3 Execution Modes</span>
+          <span class="cap-tag">Agent Nesting</span>
+          <span class="cap-tag">Marketplace</span>
+          <span class="cap-tag">Import/Export</span>
+          <span class="cap-tag">AI-Assisted Creation</span>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="cap-card cap-3">
+        <div class="cap-icon">🔗</div>
+        <div class="cap-title">Visual Workflow Builder</div>
+        <div class="cap-desc">Drag-and-drop DAG canvas with 9 node types: Input, Output, LLM, Tool, Condition, HTTP, Template, Agent, and Note. Full version history and REST API deployment.</div>
+        <div class="cap-tags">
+          <span class="cap-tag">9 Node Types</span>
+          <span class="cap-tag">DAG Execution</span>
+          <span class="cap-tag">Cycle Detection</span>
+          <span class="cap-tag">Version History</span>
+          <span class="cap-tag">@mention Deploy</span>
+          <span class="cap-tag">Cron + Webhooks</span>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="cap-card cap-4">
+        <div class="cap-icon">📚</div>
+        <div class="cap-title">RAG Knowledge Engine</div>
+        <div class="cap-desc">Hybrid retrieval combining pgvector semantic search with PostgreSQL full-text search. Optional Cohere reranking, RRF score fusion, and automatic document ingestion on upload.</div>
+        <div class="cap-tags">
+          <span class="cap-tag">Hybrid Vector + Full-Text</span>
+          <span class="cap-tag">Cohere Reranking</span>
+          <span class="cap-tag">Auto-Ingest PDFs</span>
+          <span class="cap-tag">Thread-Scoped</span>
+          <span class="cap-tag">User-Scoped</span>
+          <span class="cap-tag">Admin Analytics</span>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="cap-card cap-5">
+        <div class="cap-icon">🔌</div>
+        <div class="cap-title">MCP Integration Layer</div>
+        <div class="cap-desc">First-class Model Context Protocol host. Connect any MCP server via SSE, stdio, or WebSocket. OAuth support, real-time health monitoring, per-user access control, and dynamic tool discovery.</div>
+        <div class="cap-tags">
+          <span class="cap-tag">SSE / stdio / WebSocket</span>
+          <span class="cap-tag">OAuth Flow</span>
+          <span class="cap-tag">Per-User Access</span>
+          <span class="cap-tag">Health Monitor</span>
+          <span class="cap-tag">Tool Customization</span>
+          <span class="cap-tag">Any MCP Server</span>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="cap-card cap-6">
+        <div class="cap-icon">🛡️</div>
+        <div class="cap-title">Enterprise Security + Governance</div>
+        <div class="cap-desc">RBAC with Admin/Editor/User roles, per-user model allowlists, token quotas with enforcement, MCP access control, label-based group policies, and full compliance dashboards.</div>
+        <div class="cap-tags">
+          <span class="cap-tag">RBAC 3 Roles</span>
+          <span class="cap-tag">Token Quotas</span>
+          <span class="cap-tag">Audit Logs</span>
+          <span class="cap-tag">OWASP-Aware</span>
+          <span class="cap-tag">Better Auth 1.4</span>
+          <span class="cap-tag">Compliance Dashboard</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional tools strip -->
+    <div style="margin-top:16px; background:#FFF; border:1px solid #E2E8F0; border-radius:8px; padding:14px 18px; display:flex; align-items:flex-start; gap:20px;">
+      <div style="flex:1;">
+        <div style="font-size:10px; font-weight:700; color:#374151; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:7px;">13+ Built-in AI Tools</div>
+        <div style="display:flex; flex-wrap:wrap; gap:5px;">
+          <span style="font-size:9.5px; background:#F3F4F6; border:1px solid #E5E7EB; border-radius:100px; padding:2px 8px; color:#4B5563;">Pie / Bar / Line Charts</span>
+          <span style="font-size:9.5px; background:#F3F4F6; border:1px solid #E5E7EB; border-radius:100px; padding:2px 8px; color:#4B5563;">Data Tables</span>
+          <span style="font-size:9.5px; background:#F3F4F6; border:1px solid #E5E7EB; border-radius:100px; padding:2px 8px; color:#4B5563;">Web Search (Exa)</span>
+          <span style="font-size:9.5px; background:#F3F4F6; border:1px solid #E5E7EB; border-radius:100px; padding:2px 8px; color:#4B5563;">Web Content Fetch</span>
+          <span style="font-size:9.5px; background:#F3F4F6; border:1px solid #E5E7EB; border-radius:100px; padding:2px 8px; color:#4B5563;">HTTP Client</span>
+          <span style="font-size:9.5px; background:#F3F4F6; border:1px solid #E5E7EB; border-radius:100px; padding:2px 8px; color:#4B5563;">Python Exec</span>
+          <span style="font-size:9.5px; background:#F3F4F6; border:1px solid #E5E7EB; border-radius:100px; padding:2px 8px; color:#4B5563;">Bash Exec</span>
+          <span style="font-size:9.5px; background:#F3F4F6; border:1px solid #E5E7EB; border-radius:100px; padding:2px 8px; color:#4B5563;">JS Execution</span>
+          <span style="font-size:9.5px; background:#F3F4F6; border:1px solid #E5E7EB; border-radius:100px; padding:2px 8px; color:#4B5563;">Browser Automation</span>
+          <span style="font-size:9.5px; background:#F3F4F6; border:1px solid #E5E7EB; border-radius:100px; padding:2px 8px; color:#4B5563;">Image Gen (DALL-E, Stability AI)</span>
+          <span style="font-size:9.5px; background:#F3F4F6; border:1px solid #E5E7EB; border-radius:100px; padding:2px 8px; color:#4B5563;">RAG Knowledge Base</span>
+          <span style="font-size:9.5px; background:#F3F4F6; border:1px solid #E5E7EB; border-radius:100px; padding:2px 8px; color:#4B5563;">Agent Invocation</span>
+        </div>
+      </div>
+      <div style="width:1px; background:#E2E8F0; align-self:stretch;"></div>
+      <div style="flex:0 0 180px;">
+        <div style="font-size:10px; font-weight:700; color:#374151; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:7px;">Deployment Options</div>
+        <div style="font-size:11px; color:#475569; line-height:1.6;">
+          Public Cloud · Private Cloud<br>On-Premises · Bare Metal
+        </div>
+      </div>
+    </div>
+
+    <!-- Advanced Service Capabilities -->
+    <div class="svc-sect">
+      <div class="svc-sect-label">Advanced Service Capabilities — All Included in Base Platform</div>
+      <div class="svc-grid">
+        <div class="svc-card">
+          <div class="svc-icon">🧠</div>
+          <div>
+            <div class="svc-name">Neogen Skills System</div>
+            <div class="svc-desc">Execute Python, Bash, and JavaScript in sandboxed environments. Build custom tools callable by any agent.</div>
+          </div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">🎙️</div>
+          <div>
+            <div class="svc-name">Voice Chat Interface</div>
+            <div class="svc-desc">Real-time speech-to-text and text-to-speech with streaming LLM responses. Works with all 40+ models.</div>
+          </div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">🎨</div>
+          <div>
+            <div class="svc-name">Image Generation</div>
+            <div class="svc-desc">DALL-E 3 and Stability AI integrated as native tools. Generate, edit, and embed images in conversations.</div>
+          </div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">🌐</div>
+          <div>
+            <div class="svc-name">Browser Automation</div>
+            <div class="svc-desc">Headless browser tool for agents — web scraping, form submission, and content extraction with full JS rendering.</div>
+          </div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">⏰</div>
+          <div>
+            <div class="svc-name">Cron Scheduling</div>
+            <div class="svc-desc">Schedule any workflow or agent run on a recurring cron expression. Results stored, audited, and alertable.</div>
+          </div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">🔔</div>
+          <div>
+            <div class="svc-name">Webhooks &amp; Events</div>
+            <div class="svc-desc">Trigger workflows from external HTTP events. Connect GitHub, Jira, Salesforce, and any webhook-capable service.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bro-ft">
+    <span>NXπ · Negentrophi Private Limited · <span class="ft-hi">negentrophi.ai</span></span>
+    <span>© 2026 All rights reserved. · Page 4 of 7</span>
+  </div>
+</div>
+
+
+<!-- ==============================  PAGE 5 — COMPETITIVE DIFFERENTIATORS  ============================== -->
+<div class="page pg5">
+  <div class="bro-hd">
+    <div class="bro-hd-left">
+      <div class="bro-logo-sm"><span class="bro-logo-nx">NX</span><span class="bro-logo-pi">π</span></div>
+      <div class="bro-sep"></div>
+      <div class="bro-hd-section">Competitive Advantage</div>
+    </div>
+    <div class="bro-hd-right">Page 5 of 7</div>
+  </div>
+
+  <div class="pg5-body">
+    <span class="sec-eyebrow">Why Enterprises Choose NXπ</span>
+    <div class="sec-h1">The Only Platform That Wins on Every Dimension</div>
+    <div class="sec-rule"></div>
+    <p class="pg5-intro">
+      NXπ is the first unified AI platform that matches or exceeds SAP Joule and Salesforce Agentforce on every capability — while being vendor-neutral, self-hosted, and dramatically lower in total cost of ownership.
+    </p>
+
+    <!-- Full comparison table -->
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th class="col-sap">SAP Joule</th>
+          <th class="col-sf">Salesforce Agentforce</th>
+          <th class="col-nx">NXπ by Negentrophi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Pricing Model</td>
+          <td class="col-bad">€7/AI Unit, min €700/yr</td>
+          <td class="col-bad">~$0.10/action (Flex Credits)</td>
+          <td class="col-nx-cell">Self-hosted: zero per-use fees</td>
+        </tr>
+        <tr>
+          <td>Agent Limits</td>
+          <td class="col-bad">SAP-defined agents only</td>
+          <td class="col-bad">Max 20 agents, 60s timeout</td>
+          <td class="col-nx-cell">Unlimited agents, no timeout</td>
+        </tr>
+        <tr>
+          <td>LLM Providers</td>
+          <td class="col-bad">SAP-managed models only</td>
+          <td class="col-bad">Einstein AI (limited BYOM)</td>
+          <td class="col-nx-cell">7 providers, 40+ models, open</td>
+        </tr>
+        <tr>
+          <td>Deployment</td>
+          <td class="col-bad">Cloud-only (BTP required)</td>
+          <td class="col-bad">SF cloud (Enterprise+ only)</td>
+          <td class="col-nx-cell">100% self-hosted, any infra</td>
+        </tr>
+        <tr>
+          <td>Integration</td>
+          <td class="col-bad">M365 only, MCP coming</td>
+          <td class="col-bad">MuleSoft ($500K–$2M+ TCO)</td>
+          <td class="col-nx-cell">MCP: any service, zero code</td>
+        </tr>
+        <tr>
+          <td>Workflows</td>
+          <td class="col-bad">SAP Build only</td>
+          <td class="col-bad">Flow-based (Salesforce only)</td>
+          <td class="col-nx-cell">9-node visual DAG builder</td>
+        </tr>
+        <tr>
+          <td>RAG / Knowledge</td>
+          <td class="col-bad">SAP Knowledge Graph</td>
+          <td class="col-bad">Einstein Trust Layer only</td>
+          <td class="col-nx-cell">Hybrid vector + full-text</td>
+        </tr>
+        <tr>
+          <td>Customisation</td>
+          <td class="col-bad">BTP side-by-side dev</td>
+          <td class="col-bad">Agent Script (proprietary)</td>
+          <td class="col-nx-cell">Open Skills + MCP + API</td>
+        </tr>
+        <tr>
+          <td>Governance</td>
+          <td class="col-bad">Opaque consumption pricing</td>
+          <td class="col-bad">$165+/user minimum</td>
+          <td class="col-nx-cell">Full RBAC + audit trail</td>
+        </tr>
+        <tr>
+          <td>Market Preference</td>
+          <td class="col-bad">Cloud-dependent, locked</td>
+          <td class="col-bad">Enterprise Edition lock-in</td>
+          <td class="col-nx-cell">78% prefer self-hosted</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Advantage pillars — 2×2 grid -->
+    <div class="adv-grid-4">
+      <div class="adv-card">
+        <div class="adv-icon" style="background:#F5F3FF">⚡</div>
+        <div class="adv-title">No Lock-In. Ever.</div>
+        <div class="adv-body">Switch between GPT-5, Claude Opus, Gemini 3, and Grok 4 in seconds. Per-user model allowlists mean teams get exactly the models they need. No contracts, no migrations.</div>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon" style="background:#F0FDF4">🔒</div>
+        <div class="adv-title">Your Data. Your Rules.</div>
+        <div class="adv-body">78% of regulated industries prefer self-hosted AI. NXπ runs entirely on your infrastructure — Cloud, On-prem, or bare metal. Your data never touches our servers.</div>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon" style="background:#FFFBEB">∞</div>
+        <div class="adv-title">Intelligence Compounds.</div>
+        <div class="adv-body">Every agent, workflow, and RAG knowledge base builds on the last. Unlike point solutions, NXπ creates a unified intelligence layer that grows smarter as your team uses it.</div>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon" style="background:#F0FDF4">🛡️</div>
+        <div class="adv-title">Governance Built-In.</div>
+        <div class="adv-body">RBAC, token quotas, audit logs, and compliance dashboards ship in every deployment. Your security team gets full visibility before you write a single line of automation.</div>
+      </div>
+    </div>
+
+    <!-- TCO Comparison Panel -->
+    <div class="tco-panel">
+      <div class="tco-title">Total Cost of Ownership — 100-User Enterprise Deployment</div>
+      <div class="tco-cols">
+        <div class="tco-col">
+          <div class="tco-label">SAP Joule</div>
+          <div class="tco-num tco-bad">€700+</div>
+          <div class="tco-desc">per year minimum; €7/AI Unit; BTP cloud-only; opaque metering; vendor lock-in</div>
+        </div>
+        <div class="tco-col">
+          <div class="tco-label">Salesforce Agentforce</div>
+          <div class="tco-num tco-bad">$0.10</div>
+          <div class="tco-desc">per action × scale; $165+/user Enterprise tier; 20-agent cap; 60s timeout</div>
+        </div>
+        <div class="tco-col">
+          <div class="tco-label">MuleSoft Integration</div>
+          <div class="tco-num tco-bad">$500K–$2M</div>
+          <div class="tco-desc">full TCO for enterprise connectivity; multi-year contracts; dedicated PS teams</div>
+        </div>
+        <div class="tco-col">
+          <div class="tco-label" style="color:var(--gold)">NXπ by Negentrophi</div>
+          <div class="tco-num tco-gd">$0</div>
+          <div class="tco-desc">zero per-use fees; self-hosted on your infra; unlimited agents; full RBAC included</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bro-ft">
+    <span>NXπ · Negentrophi Private Limited · <span class="ft-hi">negentrophi.ai</span></span>
+    <span>© 2026 All rights reserved. · Page 5 of 7</span>
+  </div>
+</div>
+
+
+<!-- ==============================  PAGE 6 — SOCIAL PROOF  ============================== -->
+<div class="page pg6">
+  <div class="bro-hd">
+    <div class="bro-hd-left">
+      <div class="bro-logo-sm"><span class="bro-logo-nx">NX</span><span class="bro-logo-pi">π</span></div>
+      <div class="bro-sep"></div>
+      <div class="bro-hd-section">Enterprise Proof Points</div>
+    </div>
+    <div class="bro-hd-right">Page 6 of 7</div>
+  </div>
+
+  <div class="pg6-body">
+    <span class="sec-eyebrow">Enterprise Voices</span>
+    <div class="sec-h1" style="font-size:22px; margin-bottom:6px;">Built for the Organizations That Can't Afford to Get AI Wrong</div>
+    <div class="sec-rule" style="margin-bottom:10px;"></div>
+
+    <!-- Testimonials -->
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-quote">
+          "We were running multiple LLMs with no unified governance and no seamless way to connect SAP HANA on-prem data. Neogen changed that—one platform, one audit trail. MCP connectors securely exposed SAP data across chats, agents, and workflows, with full RBAC, logging, and on-prem control—turning SAP into a governed, AI-ready system."
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="testi-avatar" style="background:#6D28D9">AG</div>
+          <div>
+            <div class="testi-name">Atul Govil</div>
+            <div class="testi-role">CIO, IGL India Pvt Ltd</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-quote">
+          "Salesforce handled customer interactions while SAP managed operations—but they never truly worked together. Neogen bridged the gap, unifying both into a single AI layer. With MCP connectors, data flows seamlessly into agents and workflows, fully governed and traceable—transforming CRM and ERP into one intelligent, connected system."
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="testi-avatar" style="background:#0891B2">RS</div>
+          <div>
+            <div class="testi-name">Rajesh Singh</div>
+            <div class="testi-role">CIO, Leading Cement Manufacturer</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-quote">
+          "Neogen accelerated our R&amp;D by turning scattered data into actionable insights, while simultaneously automating the entire sales lifecycle end-to-end. From discovery to deal closure, everything runs through intelligent agents and workflows—reducing manual effort, improving speed, and creating a tightly connected innovation-to-revenue engine."
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="testi-avatar" style="background:#059669">ST</div>
+          <div>
+            <div class="testi-name">Satish Tiwary</div>
+            <div class="testi-role">CDO, NBC Bearings</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Use Cases — 4 cards 2×2 -->
+    <div class="uc-grid4">
+      <div class="uc-card">
+        <span class="uc-label">Use Case · Manufacturing</span>
+        <div class="uc-title">AI Production Line Optimizer</div>
+        <div class="uc-body">AI-powered closed-loop production optimizer continuously analyzes real-time shopfloor and ERP data, simulates scenarios, and autonomously adjusts plans to maximize throughput, reduce downtime, and improve operational efficiency.</div>
+      </div>
+      <div class="uc-card">
+        <span class="uc-label">Use Case · Sales & CRM</span>
+        <div class="uc-title">SAP + Salesforce Unified Intelligence Layer</div>
+        <div class="uc-body">An enterprise team connected S/4HANA and Sales Cloud via MCP connectors, creating a unified AI workspace where sales reps query both systems in natural language — replacing a $500K+ MuleSoft integration.</div>
+      </div>
+      <div class="uc-card">
+        <span class="uc-label">Use Case · Supply Chain &amp; ERP</span>
+        <div class="uc-title">Autonomous Supply Chain Control Tower</div>
+        <div class="uc-body">AI-driven control tower unifies ERP, logistics, and inventory data, using multi-agent intelligence to predict disruptions, optimize decisions, and provide real-time visibility, enabling faster, resilient, and cost-efficient supply chain operations.</div>
+      </div>
+      <div class="uc-card">
+        <span class="uc-label">Use Case · Finance</span>
+        <div class="uc-title">AI CFO Co-Pilot</div>
+        <div class="uc-body">AI-powered CFO co-pilot integrates financial, sales, and operational data to deliver real-time insights, forecast performance, identify cost-saving opportunities, and support faster, data-driven strategic decision-making across the enterprise.</div>
+      </div>
+    </div>
+
+    <!-- Industries We Serve -->
+    <div class="ind-sect">
+      <div class="ind-sect-title">Industries We Serve</div>
+      <div class="ind-chips-row">
+        <span class="ind-chip" style="background:#EFF6FF; border:1px solid #BFDBFE; color:#1D4ED8;">Finance & Banking</span>
+        <span class="ind-chip" style="background:#F0FDF4; border:1px solid #BBF7D0; color:#15803D;">Healthcare & Pharma</span>
+        <span class="ind-chip" style="background:#FEF3C7; border:1px solid #FDE68A; color:#92400E;">Manufacturing</span>
+        <span class="ind-chip" style="background:#F5F3FF; border:1px solid #DDD6FE; color:#6D28D9;">Legal & Compliance</span>
+        <span class="ind-chip" style="background:#FFF7ED; border:1px solid #FED7AA; color:#C2410C;">HR & People Ops</span>
+        <span class="ind-chip" style="background:#F0FDF4; border:1px solid #BBF7D0; color:#047857;">Engineering & DevOps</span>
+        <span class="ind-chip" style="background:#EFF6FF; border:1px solid #BFDBFE; color:#1E40AF;">Sales & CRM</span>
+        <span class="ind-chip" style="background:#F1F5F9; border:1px solid #CBD5E1; color:#334155;">Supply Chain & ERP</span>
+      </div>
+    </div>
+
+    <!-- Metrics strip -->
+    <div class="metrics-strip">
+      <div class="met-card"><span class="met-n">$114.87B</span><span class="met-l">Enterprise AI Market 2026</span></div>
+      <div class="met-card"><span class="met-n">78%</span><span class="met-l">Regulated Industries Prefer Self-Hosted</span></div>
+      <div class="met-card"><span class="met-n">40%</span><span class="met-l">Enterprise Apps Using AI Agents by 2026</span></div>
+      <div class="met-card"><span class="met-n">€7→$0</span><span class="met-l">Cost Per Action vs SAP Joule</span></div>
+    </div>
+
+    <!-- Quote block -->
+    <div style="margin-top:10px; background:var(--navy); border-radius:8px; padding:12px 16px; border-left:4px solid var(--gold); flex-shrink:0;">
+      <p style="font-size:11px; color:rgba(255,255,255,.75); font-style:italic; line-height:1.5; margin:0 0 6px 0;">
+        "Neogen is built for organizations that can't afford ambiguity about where their data goes, who can use which models, and what happened in every AI interaction. Every tool invocation, every agent run, every user session — logged, auditable, and reviewable by your security team before you sign anything."
+      </p>
+      <div style="margin-top:8px; font-size:9.5px; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:1.5px;">Negentrophi Platform Commitment</div>
+    </div>
+  </div>
+
+  <div class="bro-ft">
+    <span>NXπ · Negentrophi Private Limited · <span class="ft-hi">negentrophi.ai</span></span>
+    <span>© 2026 All rights reserved. · Page 6 of 7</span>
+  </div>
+</div>
+
+
+<!-- ==============================  PAGE 7 — CALL TO ACTION  ============================== -->
+<div class="page pg7">
+  <div class="pg7-accent"></div>
+  <div class="pg7-glow"></div>
+
+  <!-- Dot grid -->
+  <div style="position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.03) 1px, transparent 1px); background-size:28px 28px; z-index:0;"></div>
+
+  <!-- Geometric rings -->
+  <div style="position:absolute; width:500px; height:500px; border-radius:50%; border:1px solid rgba(255,255,255,.04); top:50%; left:50%; transform:translate(-50%,-55%); z-index:1;"></div>
+  <div style="position:absolute; width:320px; height:320px; border-radius:50%; border:1px solid rgba(245,158,11,.06); top:50%; left:50%; transform:translate(-50%,-55%); z-index:1;"></div>
+
+  <div class="pg7-content">
+    <div class="pg7-top">
+      <div class="pg7-badge"><span>GET STARTED WITH NXπ · 2026</span></div>
+
+      <div class="pg7-h1">Ready to Consolidate,<br>Control, and Compound?</div>
+      <div class="pg7-tagline">every LLM. every tool. one platform. fully yours.</div>
+
+      <p class="pg7-body">
+        NXπ deploys in weeks, not months. No professional services required.
+        No per-seat minimums. No AI unit metering. Deploy on the infrastructure you already trust —
+        and start compounding organizational intelligence from day one.
+      </p>
+
+      <!-- What's Included -->
+      <div class="pg7-incl">
+        <div class="pg7-incl-title">Everything Included — No Add-Ons. No Upsells.</div>
+        <div class="pg7-incl-grid">
+          <div class="pg7-incl-item"><span class="pg7-incl-chk">✓</span><span class="pg7-incl-text">40+ LLMs from 7 providers</span></div>
+          <div class="pg7-incl-item"><span class="pg7-incl-chk">✓</span><span class="pg7-incl-text">Unlimited custom agents</span></div>
+          <div class="pg7-incl-item"><span class="pg7-incl-chk">✓</span><span class="pg7-incl-text">Visual workflow builder</span></div>
+          <div class="pg7-incl-item"><span class="pg7-incl-chk">✓</span><span class="pg7-incl-text">Hybrid RAG knowledge base</span></div>
+          <div class="pg7-incl-item"><span class="pg7-incl-chk">✓</span><span class="pg7-incl-text">MCP integration layer</span></div>
+          <div class="pg7-incl-item"><span class="pg7-incl-chk">✓</span><span class="pg7-incl-text">RBAC + audit logs</span></div>
+          <div class="pg7-incl-item"><span class="pg7-incl-chk">✓</span><span class="pg7-incl-text">Voice chat interface</span></div>
+          <div class="pg7-incl-item"><span class="pg7-incl-chk">✓</span><span class="pg7-incl-text">Image generation tools</span></div>
+          <div class="pg7-incl-item"><span class="pg7-incl-chk">✓</span><span class="pg7-incl-text">Browser automation</span></div>
+          <div class="pg7-incl-item"><span class="pg7-incl-chk">✓</span><span class="pg7-incl-text">Cron + webhook triggers</span></div>
+          <div class="pg7-incl-item"><span class="pg7-incl-chk">✓</span><span class="pg7-incl-text">114+ REST API endpoints</span></div>
+          <div class="pg7-incl-item"><span class="pg7-incl-chk">✓</span><span class="pg7-incl-text">100% self-hosted deploy</span></div>
+        </div>
+      </div>
+
+      <!-- 3 Steps -->
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-title">Request a Demo</div>
+          <div class="step-body">Schedule a private walkthrough tailored to your use case — ERP integration, compliance, agent automation, or platform consolidation.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-title">Deploy on Your Infrastructure</div>
+          <div class="step-body">Choose Azure, AWS, or GCP, deploy on-premises or bare metal. We provide a complete setup guide. Typical time-to-deploy: under 4 weeks.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-title">Ship Results</div>
+          <div class="step-body">Connect your models, configure agents, build workflows, and ingest your knowledge base. First intelligent automation in production within your first week.</div>
+        </div>
+      </div>
+
+      <!-- Deployment options -->
+      <div class="deploy-row">
+        <span class="dep-chip">Azure</span>
+        <span class="dep-chip">AWS</span>
+        <span class="dep-chip">GCP</span>
+        <span class="dep-chip">On-prem</span>
+        <span class="dep-chip">Docker Compose</span>
+        <span class="dep-chip">Bare Metal</span>
+        <span class="dep-chip">Any Private / Public Cloud</span>
+      </div>
+    </div>
+
+    <!-- CTA block -->
+    <div class="cta-block">
+      <div class="cta-block-left">
+        <div class="cta-title">Start Your NXπ Journey Today</div>
+        <div class="cta-sub">Speak with our enterprise team · Private demo · Custom deployment support</div>
+      </div>
+      <div class="cta-block-right">
+        <a class="cta-main-link" href="https://negentrophi.ai">negentrophi.ai</a>
+        <a href="mailto:askus@negentrophi.com">askus@negentrophi.com</a>
+        <span>+91 – 981 055 7615</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg7-footer">
+    <span>NXπ by <span class="hi">Negentrophi Private Limited</span> · <span class="hi">Ask. Understand. Act.</span></span>
+    <span>© 2026 All rights reserved. · Page 7 of 7</span>
+  </div>
+</div>
+
+</body>
+</html>

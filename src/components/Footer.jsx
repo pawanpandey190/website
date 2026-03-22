@@ -1,0 +1,114 @@
+import { Github, Twitter, Linkedin } from 'lucide-react'
+
+// Platform links point to on-page section anchors
+// Company/Docs/Legal point to negentrophi.ai pages or relevant on-page destinations
+const footerLinks = [
+  {
+    group: 'Platform',
+    links: [
+      { label: 'Capabilities',   href: '#capabilities' },
+      { label: 'Use Cases',      href: '#usecases' },
+      { label: 'How It Works',   href: '#howitworks' },
+      { label: 'Pricing',        href: '#pricing' },
+    ],
+  },
+  {
+    group: 'Company',
+    links: [
+      { label: 'About Negentrophi', href: 'https://negentrophi.ai/about/', external: true },
+      { label: 'Blog',              href: 'https://negentrophi.ai/blog/', external: true },
+      { label: 'Careers',           href: 'https://negentrophi.ai/careers/', external: true },
+      { label: 'Contact',           href: '#cta' },
+    ],
+  },
+  {
+    group: 'Docs',
+    links: [
+      { label: 'Getting Started', href: '#howitworks' },
+      { label: 'API Reference',   href: '#capabilities' },
+      { label: 'MCP Integration', href: '#capabilities' },
+      { label: 'Self-Hosting',    href: '#pricing' },
+    ],
+  },
+  {
+    group: 'Legal',
+    links: [
+      { label: 'Privacy Policy',   href: 'https://negentrophi.ai/privacy/', external: true },
+      { label: 'Terms of Service', href: 'https://negentrophi.ai/terms/', external: true },
+      { label: 'Security',         href: 'https://negentrophi.ai/security/', external: true },
+      { label: 'Compliance',       href: '#cta' },
+    ],
+  },
+]
+
+const socialLinks = [
+  { Icon: Github,   href: 'https://github.com/negentrophi', label: 'GitHub' },
+  { Icon: Twitter,  href: 'https://twitter.com/negentrophi', label: 'Twitter' },
+  { Icon: Linkedin, href: 'https://linkedin.com/company/negentrophi', label: 'LinkedIn' },
+]
+
+export default function Footer() {
+  return (
+    <footer className="bg-navy border-t border-white/8">
+      <div className="max-w-7xl mx-auto px-6 py-14">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-10 mb-12">
+          {/* Brand */}
+          <div className="md:col-span-1">
+            <a href="#" className="flex items-baseline gap-0.5 mb-3">
+              <span className="text-xl font-black text-white tracking-tight">NX</span>
+              <span className="text-xl font-black text-gold">π</span>
+            </a>
+            <p className="text-g500 text-xs leading-relaxed mb-4">
+              Zero-Latency Intelligence for the Enterprise. Built by Negentrophi AI.
+            </p>
+            <div className="flex gap-3">
+              {socialLinks.map(({ Icon, href, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="w-8 h-8 rounded-lg bg-navy2 border border-white/8 flex items-center justify-center text-g400 hover:text-white hover:border-white/20 transition-colors"
+                >
+                  <Icon size={14} />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Link groups */}
+          {footerLinks.map(({ group, links }) => (
+            <div key={group}>
+              <div className="text-xs font-bold text-g600 uppercase tracking-widest mb-4">{group}</div>
+              <ul className="space-y-2.5">
+                {links.map(({ label, href, external }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      className="text-g500 hover:text-white text-sm transition-colors"
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom bar */}
+        <div className="border-t border-white/8 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+          <p className="text-g600 text-xs">
+            © 2026 Negentrophi AI. All rights reserved. NXπ is a product of Negentrophi Inc.
+          </p>
+          <div className="flex items-center gap-2">
+            <div className="w-2 h-2 rounded-full bg-teal animate-pulse" />
+            <span className="text-xs text-g600">All systems operational</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  )
+}
