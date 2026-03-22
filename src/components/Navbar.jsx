@@ -1,22 +1,28 @@
 import { useState, useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 
+// Anchor links go to /#section so they work from any page
 const navLinks = [
-  { label: 'Platform', href: '#platform' },
-  { label: 'Capabilities', href: '#capabilities' },
-  { label: 'Use Cases', href: '#usecases' },
-  { label: 'Pricing', href: '#pricing' },
+  { label: 'Platform',      href: '/#platform' },
+  { label: 'Capabilities',  href: '/#capabilities' },
+  { label: 'Use Cases',     href: '/#usecases' },
+  { label: 'Pricing',       href: '/#pricing' },
 ]
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const { pathname } = useLocation()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
     window.addEventListener('scroll', onScroll)
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  // Close mobile menu on route change
+  useEffect(() => { setOpen(false) }, [pathname])
 
   return (
     <header
@@ -25,16 +31,16 @@ export default function Navbar() {
       }`}
     >
       <nav className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        {/* Logo */}
-        <a href="#" className="flex items-baseline gap-0.5 group">
+        {/* Logo — always goes to home */}
+        <Link to="/" className="flex items-baseline gap-0.5 group">
           <span className="text-2xl font-black text-white tracking-tight leading-none">NX</span>
           <span className="text-2xl font-black text-gold leading-none">π</span>
           <span className="ml-3 text-xs font-semibold text-g400 tracking-widest uppercase hidden sm:block">
             by Negentrophi
           </span>
-        </a>
+        </Link>
 
-        {/* Desktop nav */}
+        {/* Desktop nav — plain <a> so browser handles #hash navigation */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <a
@@ -47,12 +53,12 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* CTA */}
+        {/* CTAs */}
         <div className="hidden md:flex items-center gap-3">
-          <a href="#pricing" className="text-sm font-medium text-g400 hover:text-white transition-colors">
+          <a href="/#pricing" className="text-sm font-medium text-g400 hover:text-white transition-colors">
             Sign In
           </a>
-          <a href="#cta" className="btn-primary text-sm">
+          <a href="/#cta" className="btn-primary text-sm">
             Request Demo
           </a>
         </div>
@@ -79,7 +85,7 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
-          <a href="#cta" className="btn-primary text-sm text-center mt-2" onClick={() => setOpen(false)}>
+          <a href="/#cta" className="btn-primary text-sm text-center mt-2" onClick={() => setOpen(false)}>
             Request Demo
           </a>
         </div>

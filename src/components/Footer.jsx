@@ -1,4 +1,5 @@
 import { Github, Twitter, Linkedin } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 // Platform links point to on-page section anchors
 // Company/Docs/Legal point to negentrophi.ai pages or relevant on-page destinations
@@ -15,10 +16,10 @@ const footerLinks = [
   {
     group: 'Company',
     links: [
-      { label: 'About Negentrophi', href: 'https://negentrophi.ai/about/', external: true },
-      { label: 'Blog',              href: 'https://negentrophi.ai/blog/', external: true },
-      { label: 'Careers',           href: 'https://negentrophi.ai/careers/', external: true },
-      { label: 'Contact',           href: '#cta' },
+      { label: 'About Negentrophi', route: '/about' },
+      { label: 'Blog',              route: '/blog' },
+      { label: 'Careers',           route: '/careers' },
+      { label: 'Contact',           route: '/contact' },
     ],
   },
   {
@@ -33,10 +34,10 @@ const footerLinks = [
   {
     group: 'Legal',
     links: [
-      { label: 'Privacy Policy',   href: 'https://negentrophi.ai/privacy/', external: true },
-      { label: 'Terms of Service', href: 'https://negentrophi.ai/terms/', external: true },
-      { label: 'Security',         href: 'https://negentrophi.ai/security/', external: true },
-      { label: 'Compliance',       href: '#cta' },
+      { label: 'Privacy Policy',   route: '/privacy' },
+      { label: 'Terms of Service', route: '/terms' },
+      { label: 'Security',         route: '/security' },
+      { label: 'Compliance',       route: '/compliance' },
     ],
   },
 ]
@@ -54,10 +55,10 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-5 gap-10 mb-12">
           {/* Brand */}
           <div className="md:col-span-1">
-            <a href="#" className="flex items-baseline gap-0.5 mb-3">
+            <Link to="/" className="flex items-baseline gap-0.5 mb-3">
               <span className="text-xl font-black text-white tracking-tight">NX</span>
               <span className="text-xl font-black text-gold">π</span>
-            </a>
+            </Link>
             <p className="text-g500 text-xs leading-relaxed mb-4">
               Zero-Latency Intelligence for the Enterprise. Built by Negentrophi AI.
             </p>
@@ -82,15 +83,21 @@ export default function Footer() {
             <div key={group}>
               <div className="text-xs font-bold text-g600 uppercase tracking-widest mb-4">{group}</div>
               <ul className="space-y-2.5">
-                {links.map(({ label, href, external }) => (
+                {links.map(({ label, href, external, route }) => (
                   <li key={label}>
-                    <a
-                      href={href}
-                      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                      className="text-g500 hover:text-white text-sm transition-colors"
-                    >
-                      {label}
-                    </a>
+                    {route ? (
+                      <Link to={route} className="text-g500 hover:text-white text-sm transition-colors">
+                        {label}
+                      </Link>
+                    ) : (
+                      <a
+                        href={href}
+                        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                        className="text-g500 hover:text-white text-sm transition-colors"
+                      >
+                        {label}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
