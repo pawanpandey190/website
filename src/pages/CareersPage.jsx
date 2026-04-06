@@ -32,22 +32,31 @@ export default function CareersPage() {
         <div className="max-w-7xl mx-auto px-6">
           <motion.div className="text-center mb-14" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
             <span className="section-eyebrow">{c.why.eyebrow}</span>
-            <h2 className="section-heading max-w-2xl mx-auto mb-4">{c.why.heading}</h2>
+            <h2 className="text-3xl md:text-4xl font-black text-white leading-snug max-w-2xl mx-auto mb-4 text-center tracking-tight">
+              {c.why.heading.split('\n').map((line, i) => (
+                <span key={i} className="block font-extrabold">{line}</span>
+              ))}
+            </h2>
           </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {c.why.items.map((item, i) => (
               <motion.div
                 key={i}
-                className="bg-navy3 border border-white/8 rounded-xl p-6"
+                className="bg-navy3 border border-white/8 rounded-xl p-7 relative overflow-hidden"
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
+                transition={{ duration: 0.4, delay: i * 0.08 }}
                 whileHover={{ y: -4, transition: { duration: 0.2 } }}
               >
-                <div className="text-3xl mb-4">{item.icon}</div>
-                <h3 className="text-base font-bold text-white mb-2">{item.title}</h3>
-                <p className="text-g400 text-sm leading-relaxed">{item.body}</p>
+                {/* Top colour bar */}
+                <div className="absolute top-0 left-0 right-0 h-0.5" style={{ background: item.color }} />
+                {/* Number badge */}
+                <div className="text-4xl font-black mb-4 opacity-20 leading-none" style={{ color: item.color }}>
+                  {item.num}
+                </div>
+                <h3 className="text-base font-bold text-white mb-3">{item.title}</h3>
+                <p className="text-g400 text-sm leading-relaxed whitespace-pre-line">{item.body}</p>
               </motion.div>
             ))}
           </div>
@@ -88,11 +97,11 @@ export default function CareersPage() {
             ) : (
               <div className="space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <input type="text" value={form.name} onChange={e => setForm({...form, name: e.target.value})} placeholder={c.interest.namePlaceholder} className="bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-teal/40 transition-colors" />
-                  <input type="text" value={form.role} onChange={e => setForm({...form, role: e.target.value})} placeholder={c.interest.rolePlaceholder} className="bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-teal/40 transition-colors" />
+                  <input type="text" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder={c.interest.namePlaceholder} className="bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-teal/40 transition-colors" />
+                  <input type="text" value={form.role} onChange={e => setForm({ ...form, role: e.target.value })} placeholder={c.interest.rolePlaceholder} className="bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-teal/40 transition-colors" />
                 </div>
-                <input type="email" value={form.email} onChange={e => setForm({...form, email: e.target.value})} placeholder={c.interest.emailPlaceholder} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-teal/40 transition-colors" />
-                <textarea rows={4} value={form.message} onChange={e => setForm({...form, message: e.target.value})} placeholder={c.interest.messagePlaceholder} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-teal/40 transition-colors resize-none" />
+                <input type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} placeholder={c.interest.emailPlaceholder} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-teal/40 transition-colors" />
+                <textarea rows={4} value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} placeholder={c.interest.messagePlaceholder} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-teal/40 transition-colors resize-none" />
                 <button onClick={handleSubmit} className="w-full bg-teal text-white font-bold py-3 rounded-xl text-sm hover:bg-tealL transition-colors flex items-center justify-center gap-2">
                   {c.interest.cta}
                   <ArrowRight size={14} />

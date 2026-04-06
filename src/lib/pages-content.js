@@ -3,21 +3,21 @@
 export const aboutContent = {
   hero: {
     eyebrow: 'About Negentrophi',
-    headline: 'Your partner in tech-driven transformation',
+    headline: 'Eliminate Complexity \n Command Your Enterprise',
     subtext:
-      'Negentrophi is your true technology adoption partner, helping businesses embrace emerging technologies, gain a competitive edge, and disrupt their industries with confidence.',
+      'Negentrophi turns fragmented systems into one intelligent layer.\nOne prompt drives everything. From insights to execution - instantly.',
   },
   mission: {
     title: 'Mission',
-    body: 'To simplify and supercharge the adoption of AI, Blockchain, and Quantum Computing — fueling innovation, unlocking efficiency, and helping businesses stay boldly ahead of the curve.',
+    body: 'To eliminate enterprise complexity by transforming disconnected systems into a unified, intelligent execution layer powered by AI.',
   },
   vision: {
     title: 'Vision',
-    body: 'To be the trusted force that helps businesses harness emerging technologies for real-world transformation, future-ready innovation, and sustainable, scalable growth.',
+    body: 'To build the operating layer for modern enterprises - where every decision, insight, and action is driven instantly through intelligence.',
   },
   values: {
     title: 'What Drives Us',
-    body: "We're obsessed with outcomes. In a world that never stands still, we focus on delivering impact, driving clarity, and building solutions that stand the test of time.",
+    body: "A belief that complexity is the biggest hidden cost in every enterprise.\nBusinesses today are not limited by technology - They are slowed down by fragmentation, friction, and delay. We exist to eliminate that."
   },
   services: {
     eyebrow: 'What We Do',
@@ -97,15 +97,76 @@ export const aboutContent = {
 export const blogContent = {
   hero: {
     eyebrow: 'Insights & Research',
-    headline: 'Thinking clearly about enterprise AI',
+    headline: 'Thoughts on the Future of Intelligent Systems',
     subtext:
-      'Long-form analysis, implementation guides, and research from the Negentrophi team — grounded in real deployments, not theory.',
+      'Insights, frameworks, and research on intelligent systems - built from real execution, not assumptions.',
   },
   tags: ['Generative AI', 'RAG & Knowledge', 'MCP Ecosystem', 'AI Governance', 'Analytics', 'Multi-Agent', 'LLM Evaluation', 'Enterprise Architecture'],
-  emptyState: {
-    title: 'First posts coming soon',
-    body: 'We\'re preparing in-depth pieces on RAG pipeline design, multi-agent orchestration patterns, and enterprise AI governance. Subscribe to be notified when they go live.',
-  },
+  posts: [
+    {
+      title: 'Why Enterprises Are Stuck Between Too Many Systems and Too Little Execution',
+      tag: 'Enterprise Architecture',
+      readTime: '7 min read',
+      teaser: "Most enterprises don't lack tools. They lack a way to connect them. Explore why the gap between data and decisions keeps growing — and how to close it.",
+      color: '#6D28D9',
+    },
+    {
+      title: 'The Rise of Command-Driven Enterprises',
+      tag: 'Generative AI',
+      readTime: '5 min read',
+      teaser: 'A new operating model is emerging: one where natural language commands replace dashboards, workflows, and manual coordination across systems.',
+      color: '#0891B2',
+    },
+    {
+      title: "Why AI Copilots Alone Can't Fix Enterprise Complexity",
+      tag: 'AI Governance',
+      readTime: '6 min read',
+      teaser: "Copilots are useful — but they sit on top of the same fragmented stack. Fixing complexity requires rethinking the layer underneath, not just the interface on top.",
+      color: '#F59E0B',
+    },
+    {
+      title: 'From Dashboards to Decisions: The Next Evolution of Enterprise Software',
+      tag: 'Analytics',
+      readTime: '8 min read',
+      teaser: "Dashboards show you what happened. The next generation of enterprise software tells you what to do next — and executes it. Here's what that shift looks like in practice.",
+      color: '#059669',
+    },
+    {
+      title: 'How MCP Could Become the API Layer for AI Systems',
+      tag: 'MCP Ecosystem',
+      readTime: '6 min read',
+      teaser: "The Model Context Protocol is quietly becoming the connective tissue for AI-to-system communication. Here's why it matters and where it's headed.",
+      color: '#8B5CF6',
+    },
+    {
+      title: 'Why Every Enterprise Will Build AI Agents (With or Without You)',
+      tag: 'Multi-Agent',
+      readTime: '5 min read',
+      teaser: "Agentic AI isn't a future trend — it's already being deployed in finance, supply chain, and HR. The question isn't if, it's whether you lead or follow.",
+      color: '#F97316',
+    },
+    {
+      title: 'The Real Cost of Enterprise Integration Nobody Talks About',
+      tag: 'Enterprise Architecture',
+      readTime: '7 min read',
+      teaser: 'Integration costs are rarely just engineering hours. The real cost lives in decision latency, missed signals, and the compounding inefficiency of disconnected systems.',
+      color: '#6D28D9',
+    },
+    {
+      title: 'Why Workflow Automation Needs to Evolve Beyond Zapier',
+      tag: 'Generative AI',
+      readTime: '5 min read',
+      teaser: 'Trigger-action automation was a first step. Intelligence-driven automation — where the system understands context and acts on intent — is what enterprises actually need.',
+      color: '#0891B2',
+    },
+    {
+      title: 'The Future of Enterprise: One Prompt, Total Control',
+      tag: 'Generative AI',
+      readTime: '4 min read',
+      teaser: 'Imagine running an entire enterprise operation — reports, decisions, system actions — through a single conversational interface. That future is closer than you think.',
+      color: '#F59E0B',
+    },
+  ],
   subscribe: {
     heading: 'Get notified when we publish',
     subtext: 'No newsletters. No marketing. Just posts when we ship something worth reading.',
@@ -114,40 +175,41 @@ export const blogContent = {
   },
 }
 
+
 export const careersContent = {
   hero: {
     eyebrow: 'Careers at Negentrophi',
-    headline: 'Build the future of enterprise AI',
+    headline: 'Build the Intelligence Layer of the Future',
     subtext:
-      'We\'re a small, technical team working on hard problems at the intersection of AI, enterprise data, and real-time decision-making. If that excites you, we should talk.',
+      'We’re building the next generation of enterprise intelligence. If you’re driven by clarity, speed, and impact - you’ll feel at home here.',
   },
   why: {
     eyebrow: 'Why Negentrophi',
-    heading: 'Where your work ships to production — not a demo',
+    heading: 'Complexity is your hidden cost\nToo many disconnected systems\nNegentrophi brings clarity and control',
     items: [
       {
-        icon: '🎯',
-        title: 'Mission-Driven',
-        body: 'We exist to give enterprises the intelligence infrastructure they need to make faster, better decisions. Every line of code matters.',
+        num: '01',
+        title: 'Unified Intelligence, Not Fragmented Systems',
+        body: 'Modern enterprises operate across multiple disconnected systems, creating silos that slow everything down.\n\nNegentrophi, powered by NXπ, unifies all data, workflows, and processes into a single intelligent layer — giving you one source of truth and complete operational visibility.',
         color: '#6D28D9',
       },
       {
-        icon: '⚡',
-        title: 'Cutting-Edge Stack',
-        body: 'Work with the latest LLMs, MCP ecosystem, RAG pipelines, and agentic frameworks — in production, not sandboxes.',
+        num: '02',
+        title: 'From Insight to Execution — Instantly',
+        body: 'Most tools stop at insights. Negentrophi goes further.\n\nWith NXπ, you don\'t just see data — you act on it. A single prompt can generate reports, trigger workflows, and drive decisions in real time.\n\nNo delays. No handoffs. Just execution.',
         color: '#0891B2',
       },
       {
-        icon: '🌍',
-        title: 'Async & Remote-Friendly',
-        body: 'We operate across time zones. We care about output and impact, not office hours or location.',
-        color: '#F59E0B',
+        num: '03',
+        title: 'Built for Decision Speed',
+        body: 'In today\'s environment, speed is the real competitive edge.\n\nNegentrophi eliminates the time spent navigating systems, gathering data, and aligning teams — enabling leaders to make faster, sharper decisions with complete clarity.',
+        color: '#059669',
       },
       {
-        icon: '📈',
-        title: 'High-Impact Work',
-        body: 'Small team means high ownership. You\'ll see your work deployed to real enterprise customers within weeks of joining.',
-        color: '#059669',
+        num: '04',
+        title: 'Eliminates Hidden Operational Costs',
+        body: 'Complexity isn\'t just frustrating — it\'s expensive.\n\nManual effort, redundant processes, delayed decisions, and system inefficiencies silently impact performance and cost.\n\nNegentrophi removes this friction, driving efficiency, cost optimization, and higher productivity across the enterprise.',
+        color: '#F59E0B',
       },
     ],
   },

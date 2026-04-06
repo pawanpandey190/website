@@ -8,20 +8,20 @@ export default function AboutPage() {
     <div className="bg-navy min-h-screen">
 
       {/* Hero */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
+      <section className="relative pt-24 pb-16 md:pt-32 md:pb-20 overflow-hidden">
         <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
         <div className="absolute" style={{ width: '600px', height: '600px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(109,40,217,0.15) 0%, transparent 65%)', top: '0', left: '50%', transform: 'translateX(-50%)' }} />
         <div className="relative z-10 max-w-7xl mx-auto px-6 text-center">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <span className="section-eyebrow">{c.hero.eyebrow}</span>
-            <h1 className="section-heading max-w-3xl mx-auto mb-6">{c.hero.headline}</h1>
-            <p className="section-subtext max-w-2xl mx-auto">{c.hero.subtext}</p>
+            <h1 className="section-heading max-w-3xl mx-auto mb-6 whitespace-pre-line">{c.hero.headline}</h1>
+            <p className="section-subtext max-w-2xl mx-auto whitespace-pre-line">{c.hero.subtext}</p>
           </motion.div>
         </div>
       </section>
 
       {/* Mission / Vision / Values */}
-      <section className="py-16 bg-navy2">
+      <section className="py-10 md:py-16 bg-navy2">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[c.mission, c.vision, c.values].map((card, i) => {
@@ -39,7 +39,7 @@ export default function AboutPage() {
                   <div className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: colors[i] }}>
                     {card.title}
                   </div>
-                  <p className="text-g400 text-sm leading-relaxed">{card.body}</p>
+                  <p className="text-g400 text-sm leading-relaxed whitespace-pre-line">{card.body}</p>
                 </motion.div>
               )
             })}
@@ -48,7 +48,7 @@ export default function AboutPage() {
       </section>
 
       {/* Services */}
-      <section className="py-24">
+      <section className="py-14 md:py-24">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div className="text-center mb-14" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
             <span className="section-eyebrow">{c.services.eyebrow}</span>
@@ -75,7 +75,7 @@ export default function AboutPage() {
       </section>
 
       {/* Strategic Pillars */}
-      <section className="py-24 bg-navy2">
+      <section className="py-14 md:py-24 bg-navy2">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div className="text-center mb-14" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
             <span className="section-eyebrow">{c.pillars.eyebrow}</span>
@@ -101,10 +101,10 @@ export default function AboutPage() {
       </section>
 
       {/* Product callout */}
-      <section className="py-20">
+      <section className="py-12 md:py-20">
         <div className="max-w-4xl mx-auto px-6">
           <motion.div
-            className="bg-navy2 border border-purple/30 rounded-2xl p-10 text-center relative overflow-hidden"
+            className="bg-navy2 border border-purple/30 rounded-2xl p-6 md:p-10 text-center relative overflow-hidden"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
