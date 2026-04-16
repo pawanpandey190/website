@@ -99,7 +99,7 @@ export const aboutContent = {
           image: '/Users/pawanpandey/.gemini/antigravity/brain/59069aa5-e2a4-4d98-a4ef-0fbd2ba4584e/founder_amit_png_1775630297120.png'
         },
         {
-          name: 'Sujan',
+          name: 'Sujan Chakraborty',
           designation: 'Co-Founder',
           image: '/Users/pawanpandey/.gemini/antigravity/brain/59069aa5-e2a4-4d98-a4ef-0fbd2ba4584e/founder_sujan_png_1775635130130.png'
         }
