@@ -59,20 +59,20 @@ export default function ContactPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="text-xs font-semibold text-g500 mb-1.5 block">{c.form.fields.name}</label>
-                      <input type="text" value={form.name} onChange={e => setForm({...form, name: e.target.value})} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-gold/40 transition-colors" />
+                      <input type="text" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-gold/40 transition-colors" />
                     </div>
                     <div>
                       <label className="text-xs font-semibold text-g500 mb-1.5 block">{c.form.fields.company}</label>
-                      <input type="text" value={form.company} onChange={e => setForm({...form, company: e.target.value})} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-gold/40 transition-colors" />
+                      <input type="text" value={form.company} onChange={e => setForm({ ...form, company: e.target.value })} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-gold/40 transition-colors" />
                     </div>
                   </div>
                   <div>
                     <label className="text-xs font-semibold text-g500 mb-1.5 block">{c.form.fields.email}</label>
-                    <input type="email" value={form.email} onChange={e => setForm({...form, email: e.target.value})} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-gold/40 transition-colors" />
+                    <input type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-gold/40 transition-colors" />
                   </div>
                   <div>
                     <label className="text-xs font-semibold text-g500 mb-1.5 block">{c.form.fields.message}</label>
-                    <textarea rows={5} value={form.message} onChange={e => setForm({...form, message: e.target.value})} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-gold/40 transition-colors resize-none" />
+                    <textarea rows={5} value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} className="w-full bg-navy3 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-gold/40 transition-colors resize-none" />
                   </div>
                   <button onClick={handleSubmit} className="btn-primary w-full flex items-center justify-center gap-2">
                     {c.form.cta}
@@ -101,14 +101,16 @@ export default function ContactPage() {
                   <span className="text-sm font-bold text-white">{c.office.title}</span>
                 </div>
                 {/* Styled map placeholder */}
-                <div
-                  className="rounded-xl mb-4 flex items-center justify-center overflow-hidden"
-                  style={{ height: '120px', background: 'linear-gradient(135deg, var(--navy2) 0%, var(--navy3) 100%)', border: '1px solid rgba(245,158,11,0.15)' }}
-                >
-                  <div className="text-center">
-                    <div className="text-2xl mb-1">📍</div>
-                    <div className="text-xs font-semibold text-gold">Noida, NCR · India</div>
-                  </div>
+                <div className="rounded-xl mb-4 overflow-hidden border border-white/10 h-[200px]">
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3505.880937684985!2d77.4081404758006!3d28.513229689487794!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce91f76dd889d%3A0xb438d4ada18e5e4a!2sETHEREA%20-%20Managed%20and%20COWORKING%20SPACES!5e0!3m2!1sen!2sin!4v1775556819268!5m2!1sen!2sin"
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0, filter: 'grayscale(0.5) contrast(1.1) brightness(1.0)' }}
+                    allowFullScreen=""
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
                 </div>
                 <address className="not-italic text-g400 text-sm leading-relaxed whitespace-pre-line">
                   {c.office.address}

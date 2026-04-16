@@ -22,7 +22,7 @@ export default function CareersPage() {
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <span className="section-eyebrow">{c.hero.eyebrow}</span>
             <h1 className="section-heading max-w-2xl mx-auto mb-6">{c.hero.headline}</h1>
-            <p className="section-subtext max-w-xl mx-auto">{c.hero.subtext}</p>
+            <p className="section-subtext max-w-xl mx-auto whitespace-pre-line">{c.hero.subtext}</p>
           </motion.div>
         </div>
       </section>
@@ -38,11 +38,11 @@ export default function CareersPage() {
               ))}
             </h2>
           </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {c.why.items.map((item, i) => (
               <motion.div
                 key={i}
-                className="bg-navy3 border border-white/8 rounded-xl p-7 relative overflow-hidden"
+                className="bg-navy3 border border-white/8 rounded-xl p-5 relative overflow-hidden"
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -52,11 +52,11 @@ export default function CareersPage() {
                 {/* Top colour bar */}
                 <div className="absolute top-0 left-0 right-0 h-0.5" style={{ background: item.color }} />
                 {/* Number badge */}
-                <div className="text-4xl font-black mb-4 opacity-20 leading-none" style={{ color: item.color }}>
+                <div className="text-2xl font-black mb-3 opacity-20 leading-none" style={{ color: item.color }}>
                   {item.num}
                 </div>
-                <h3 className="text-base font-bold text-white mb-3">{item.title}</h3>
-                <p className="text-g400 text-sm leading-relaxed whitespace-pre-line">{item.body}</p>
+                <h3 className="text-sm font-bold text-white mb-2">{item.title}</h3>
+                <p className="text-g400 text-xs leading-relaxed whitespace-pre-line">{item.body}</p>
               </motion.div>
             ))}
           </div>
@@ -69,7 +69,7 @@ export default function CareersPage() {
           <motion.div className="text-center mb-10" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
             <span className="section-eyebrow">{c.roles.eyebrow}</span>
             <h2 className="section-heading max-w-2xl mx-auto mb-4">{c.roles.heading}</h2>
-            <p className="section-subtext max-w-xl mx-auto">{c.roles.body}</p>
+            <p className="section-subtext max-w-xl mx-auto whitespace-pre-line">{c.roles.body}</p>
           </motion.div>
 
           {/* Expression of interest form */}

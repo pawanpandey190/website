@@ -1,5 +1,5 @@
 import { Github, Twitter, Linkedin } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 
 // Platform links point to on-page section anchors
 // Company/Docs/Legal point to negentrophi.ai pages or relevant on-page destinations
@@ -7,55 +7,72 @@ const footerLinks = [
   {
     group: 'Platform',
     links: [
-      { label: 'Capabilities',   href: '#capabilities' },
-      { label: 'Use Cases',      href: '#usecases' },
-      { label: 'How It Works',   href: '#howitworks' },
-      { label: 'Pricing',        href: '#pricing' },
+      { label: 'Capabilities', route: '/#capabilities' },
+      { label: 'Use Cases', route: '/#usecases' },
+      { label: 'How It Works', route: '/#platform' }, // Linked to platform layer
+      { label: 'Pricing', route: '/#pricing' },
     ],
   },
   {
     group: 'Company',
     links: [
       { label: 'About Negentrophi', route: '/about' },
-      { label: 'Blog',              route: '/blog' },
-      { label: 'Careers',           route: '/careers' },
-      { label: 'Contact',           route: '/contact' },
+      { label: 'Blog', route: '/blog' },
+      { label: 'Careers', route: '/careers' },
+      { label: 'Contact', route: '/contact' },
     ],
   },
   {
     group: 'Docs',
     links: [
-      { label: 'Getting Started', href: '#howitworks' },
-      { label: 'API Reference',   href: '#capabilities' },
-      { label: 'MCP Integration', href: '#capabilities' },
-      { label: 'Self-Hosting',    href: '#pricing' },
+      { label: 'Platform Foundations', route: '/docs/foundations' },
+      { label: 'Connector Ecosystem', route: '/docs/ecosystem' },
+      { label: 'Governance & Security', route: '/docs/security' },
+      { label: 'Deployment Options', route: '/docs/deployment' },
     ],
   },
   {
     group: 'Legal',
     links: [
-      { label: 'Privacy Policy',   route: '/privacy' },
+      { label: 'Privacy Policy', route: '/privacy' },
       { label: 'Terms of Service', route: '/terms' },
-      { label: 'Security',         route: '/security' },
-      { label: 'Compliance',       route: '/compliance' },
+      { label: 'Security', route: '/security' },
+      { label: 'Compliance', route: '/compliance' },
     ],
   },
 ]
 
 const socialLinks = [
-  { Icon: Github,   href: 'https://github.com/negentrophi', label: 'GitHub' },
-  { Icon: Twitter,  href: 'https://twitter.com/negentrophi', label: 'Twitter' },
+  { Icon: Github, href: 'https://github.com/negentrophi', label: 'GitHub' },
+  { Icon: Twitter, href: 'https://twitter.com/negentrophi', label: 'Twitter' },
   { Icon: Linkedin, href: 'https://linkedin.com/company/negentrophi', label: 'LinkedIn' },
 ]
 
 export default function Footer() {
+  const { pathname, hash } = useLocation()
+
+  const handleLinkClick = (to) => {
+    // If navigating to the exact same place (path + hash), manually scroll
+    const [path, h] = to.split('#')
+    const targetHash = h ? '#' + h : ''
+
+    if (pathname === path && hash === targetHash) {
+      if (targetHash) {
+        const element = document.getElementById(h)
+        if (element) element.scrollIntoView({ behavior: 'smooth' })
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
+    }
+  }
+
   return (
     <footer className="bg-navy border-t border-white/8">
       <div className="max-w-7xl mx-auto px-6 py-14">
         <div className="grid grid-cols-1 md:grid-cols-5 gap-10 mb-12">
           {/* Brand */}
           <div className="md:col-span-1">
-            <Link to="/" className="flex items-baseline gap-0.5 mb-3">
+            <Link to="/" onClick={() => handleLinkClick('/')} className="flex items-baseline gap-0.5 mb-3">
               <span className="text-xl font-black text-white tracking-tight">NX</span>
               <span className="text-xl font-black text-gold">π</span>
             </Link>
@@ -92,7 +109,11 @@ export default function Footer() {
                 {links.map(({ label, href, external, route }) => (
                   <li key={label}>
                     {route ? (
-                      <Link to={route} className="text-g500 hover:text-white text-sm transition-colors">
+                      <Link
+                        to={route}
+                        onClick={() => handleLinkClick(route)}
+                        className="text-g500 hover:text-white text-sm transition-colors"
+                      >
                         {label}
                       </Link>
                     ) : (

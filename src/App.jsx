@@ -12,18 +12,38 @@ import PrivacyPage from './pages/PrivacyPage'
 import TermsPage from './pages/TermsPage'
 import SecurityPage from './pages/SecurityPage'
 import CompliancePage from './pages/CompliancePage'
+import DocsPage from './pages/DocsPage'
 
-// Scroll to top on route change
-function ScrollToTop() {
-  const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+// Enhanced navigation observer: handles scroll-to-top AND hash-based scrolling across pages
+function NavigationObserver() {
+  const { pathname, hash } = useLocation()
+
+  useEffect(() => {
+    // If there's a hash (e.g., #platform), try to find the element and scroll to it
+    if (hash) {
+      const id = hash.replace('#', '')
+      const element = document.getElementById(id)
+
+      if (element) {
+        // Delay slightly to ensure the page has rendered
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: 'smooth' })
+        }, 100)
+        return
+      }
+    }
+
+    // Default fallback: scroll to top on path change
+    window.scrollTo(0, 0)
+  }, [pathname, hash])
+
   return null
 }
 
 function Layout() {
   return (
     <div className="min-h-screen bg-navy">
-      <ScrollToTop />
+      <NavigationObserver />
       <Navbar />
       <main>
         <Routes>
@@ -36,6 +56,8 @@ function Layout() {
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/security" element={<SecurityPage />} />
           <Route path="/compliance" element={<CompliancePage />} />
+          <Route path="/docs/:topic" element={<DocsPage />} />
+          <Route path="/docs" element={<DocsPage />} />
         </Routes>
       </main>
       <Footer />

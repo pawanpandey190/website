@@ -3,61 +3,175 @@
 export const aboutContent = {
   hero: {
     eyebrow: 'About Negentrophi',
-    headline: 'Eliminate Complexity \n Command Your Enterprise',
-    subtext:
-      'Negentrophi turns fragmented systems into one intelligent layer.\nOne prompt drives everything. From insights to execution - instantly.',
+    headline: 'The Intelligence Layer for Enterprise Execution',
+    subtext: 'Turn fragmented systems into a single operating layer - where decisions and execution happen in real time.',
   },
-  mission: {
-    title: 'Mission',
-    body: 'To eliminate enterprise complexity by transforming disconnected systems into a unified, intelligent execution layer powered by AI.',
+  framework: {
+    title: 'Why We Exist',
+    eyebrow: 'Why we exist ?',
+    items: {
+      name: {
+        title: 'The Name',
+        body: 'Negentrophi name was born on a simple idea:\nbring order to complex systems - not as theory but as infrastructure.'
+      },
+      purpose: {
+        title: 'Purpose',
+        body: 'We exist to bring coherence to enterprise entropy.\nEnterprises operate on disconnected tools, delayed reporting, and manual coordination.\nWe unify data, decisions, and execution into a single - governed layer.'
+      },
+      vision: {
+        title: 'Vision',
+        body: 'A world where every enterprise runs on a single system of execution - not dashboards, not reports.'
+      },
+      mission: {
+        title: 'Mission',
+        body: 'Build the operating layer that connects systems, understands context, and drives actions - instantly.'
+      }
+    }
   },
-  vision: {
-    title: 'Vision',
-    body: 'To build the operating layer for modern enterprises - where every decision, insight, and action is driven instantly through intelligence.',
-  },
-  values: {
-    title: 'What Drives Us',
-    body: "A belief that complexity is the biggest hidden cost in every enterprise.\nBusinesses today are not limited by technology - They are slowed down by fragmentation, friction, and delay. We exist to eliminate that."
-  },
-  services: {
-    eyebrow: 'What We Do',
-    heading: 'Enterprise-grade services across the full AI stack',
+  principles: {
+    title: 'Founding Principles',
+    eyebrow: 'Our Code',
     items: [
       {
-        icon: '🤖',
-        title: 'Advanced Generative AI Solutions',
-        body: 'End-to-end GenAI implementation — from model selection to production deployment — tailored to your enterprise data and workflows.',
+        num: 'I',
+        title: 'People First, Always',
+        color: '#EAB308',
+        body: 'Technology should make decisions easier, not harder\nIf systems are hard to understand, they don’t get used.\nWe build for clarity, confidence, and real-world usability not just capability.'
+      },
+      {
+        num: 'II',
+        title: 'Depth Over Hype',
+        color: '#06B6D4',
+        body: 'We value understanding over trends\nWe don’t chase what’s popular.\nWe go deep into how systems, data, and organizations actually work and build from first principles.'
+      },
+      {
+        num: 'III',
+        title: 'Open by Default',
+        color: '#A855F7',
+        body: 'Flexibility without losing control\nEnterprises don’t run on one system.\nWe believe in open architectures that integrate widely while maintaining governance and accountability.'
+      },
+      {
+        num: 'IV',
+        title: 'Value Compounds Through Integration',
+        color: '#14B8A6',
+        body: 'Systems create value when they work together\nDisconnected tools slow everything down.\nWhen systems align, decisions improve, execution accelerates, and value compounds.'
+      },
+      {
+        num: 'V',
+        title: 'Trust Through Transparency',
+        color: '#EC4899',
+        body: 'Trust comes from visibility, not claims\nEvery system should be explainable.\nDecisions should be traceable.\nTransparency is what makes technology usable at scale.'
+      },
+      {
+        num: 'VI',
+        title: 'Small Teams. Clear Ownership',
+        color: '#F97316',
+        body: 'Speed comes from accountability\nWe operate in small, focused teams with clear ownership.\nIt keeps execution fast, decisions sharp, and outcomes measurable.'
+      },
+      {
+        num: 'VII',
+        title: 'Built for Scale. Delivered with Speed',
+        color: '#8B5CF6',
+        body: 'Think long-term. Execute continuously.\nWe design systems for scale and durability.\nBut we build in fast iterations — because progress compounds over time.'
+      },
+      {
+        num: 'VIII',
+        title: 'Structure Accelerates Execution',
+        color: '#3B82F6',
+        body: 'Chaos is the enemy of scale.\nWe build coherent structures that remove friction and ambiguity.\nA solid foundation is what allows enterprises to move fast without breaking.'
+      }
+    ]
+  },
+  leadership: {
+    founders: {
+      eyebrow: 'Thinktank',
+      heading: 'Founders',
+      story: 'With 20+ years of experience, our founders saw a recurring problem:\nenterprises don’t lack tools - they lack alignment between them.\n\nNegentrophi was built to solve this at the root - by creating a unified intelligence layer that brings systems, decisions, and execution into alignment.',
+      items: [
+        {
+          name: 'Lalatendu Panigrahi',
+          designation: 'Co-Founder',
+          image: '/Users/pawanpandey/.gemini/antigravity/brain/59069aa5-e2a4-4d98-a4ef-0fbd2ba4584e/founder_lalatendu_png_1775630279255.png'
+        },
+        {
+          name: 'Amit Trehan',
+          designation: 'Co-Founder',
+          image: '/Users/pawanpandey/.gemini/antigravity/brain/59069aa5-e2a4-4d98-a4ef-0fbd2ba4584e/founder_amit_png_1775630297120.png'
+        },
+        {
+          name: 'Sujan',
+          designation: 'Co-Founder',
+          image: '/Users/pawanpandey/.gemini/antigravity/brain/59069aa5-e2a4-4d98-a4ef-0fbd2ba4584e/founder_sujan_png_1775635130130.png'
+        }
+      ]
+    },
+    advisors: {
+      eyebrow: 'Expertise',
+      heading: 'Advisory Board',
+      items: [
+        {
+          name: 'Advisor A',
+          designation: 'Strategic Advisor',
+          image: '/Users/pawanpandey/.gemini/antigravity/brain/59069aa5-e2a4-4d98-a4ef-0fbd2ba4584e/advisor_a_png_1775635149130.png'
+        },
+        {
+          name: 'Advisor B',
+          designation: 'Technical Advisor',
+          image: '/Users/pawanpandey/.gemini/antigravity/brain/59069aa5-e2a4-4d98-a4ef-0fbd2ba4584e/advisor_b_png_1775635168444.png'
+        },
+        {
+          name: 'Advisor C',
+          designation: 'Operations Advisor',
+          image: '/Users/pawanpandey/.gemini/antigravity/brain/59069aa5-e2a4-4d98-a4ef-0fbd2ba4584e/advisor_c_png_1775635185211.png'
+        },
+        {
+          name: 'Advisor Z',
+          designation: 'Security Advisor',
+          image: '/Users/pawanpandey/.gemini/antigravity/brain/59069aa5-e2a4-4d98-a4ef-0fbd2ba4584e/advisor_z_png_1775635203896.png'
+        }
+      ]
+    }
+  },
+  services: {
+    eyebrow: 'What we do ?',
+    heading: 'From Data to Decisions -  And Decisions to Execution',
+    subtext: 'NXπ turns fragmented systems into a single operating layer — where data flows, decisions are made, and actions are executed in real time.',
+    items: [
+      {
+        icon: 'network',
+        title: 'One Connected System',
+        body: 'Bring your ERP, CRM, and operational systems into a single, governed layer.\nEliminate silos and ensure every team works from the same source of truth.',
         color: '#6D28D9',
       },
       {
-        icon: '📊',
-        title: 'Advanced BI & Predictive Analytics',
-        body: 'Transform raw operational data into forward-looking intelligence with predictive models that surface opportunities before they become obvious.',
+        icon: 'activity',
+        title: 'Real-Time Insights & Decision Engine',
+        body: 'Move from delayed reporting to instant decision-making.\nAccess accurate, context-rich information when it matters -  not after the fact.',
         color: '#0891B2',
       },
       {
-        icon: '🧭',
-        title: 'GenAI & AI-ML Advisory',
-        body: 'Strategic consulting that cuts through AI hype — we help you identify where AI creates real leverage and build the roadmap to get there.',
+        icon: 'terminal',
+        title: 'From Prompt to Action',
+        body: 'Go beyond dashboards.\nTrigger workflows, generate outputs, and execute actions across systems - from a single interface.',
         color: '#F59E0B',
       },
       {
-        icon: '💬',
-        title: 'Conversational AI & Cognitive Services',
-        body: 'Deploy intelligent chatbots and NLP systems that understand context, process unstructured data, and deliver precise, cited responses.',
+        icon: 'cpu',
+        title: 'Automated Execution Across Teams',
+        body: 'Replace manual coordination with systems that execute seamlessly across departments.\nReduce delays, errors, and dependency on follow-ups.',
         color: '#059669',
       },
       {
-        icon: '🧠',
-        title: 'Machine Learning & Deep Learning',
-        body: 'Custom ML models — from classification and regression to deep learning architectures — built, validated, and maintained for production.',
-        color: '#8B5CF6',
+        icon: 'shield',
+        title: 'Full Control. Complete Visibility.',
+        body: 'Gain a unified view of operations across systems.\nTrack decisions, monitor execution, and maintain control - without switching tools.',
+        color: '#F97316',
       },
       {
-        icon: '⚖️',
-        title: 'AI Governance & Ethical Consulting',
-        body: 'Navigate the regulatory landscape with confidence. We build AI governance frameworks that keep your models compliant, fair, and auditable.',
-        color: '#F97316',
+        icon: 'brain',
+        title: 'Architecting Intelligent Structure',
+        body: 'Provide the foundation for fragmented operations.\nWe structure your data and architecture so systems operate predictably and cohesively.',
+        color: '#3B82F6',
       },
     ],
   },
@@ -179,44 +293,43 @@ export const blogContent = {
 export const careersContent = {
   hero: {
     eyebrow: 'Careers at Negentrophi',
-    headline: 'Build the Intelligence Layer of the Future',
-    subtext:
-      'We’re building the next generation of enterprise intelligence. If you’re driven by clarity, speed, and impact - you’ll feel at home here.',
+    headline: 'Build Systems That Actually Matter',
+    subtext: 'Most companies optimize workflows.\nWe redesign how decisions and execution happen.\n\nYou will not just ship code -  you will build systems that organizations depend on.',
   },
   why: {
     eyebrow: 'Why Negentrophi',
-    heading: 'Complexity is your hidden cost\nToo many disconnected systems\nNegentrophi brings clarity and control',
+    heading: 'Coherence in Chaos.\nOrder in Entropy.',
     items: [
       {
         num: '01',
-        title: 'Unified Intelligence, Not Fragmented Systems',
-        body: 'Modern enterprises operate across multiple disconnected systems, creating silos that slow everything down.\n\nNegentrophi, powered by NXπ, unifies all data, workflows, and processes into a single intelligent layer — giving you one source of truth and complete operational visibility.',
-        color: '#6D28D9',
+        title: 'People First, Always',
+        body: 'We build systems that people can trust and use - not just admire.',
+        color: '#EAB308',
       },
       {
         num: '02',
-        title: 'From Insight to Execution — Instantly',
-        body: 'Most tools stop at insights. Negentrophi goes further.\n\nWith NXπ, you don\'t just see data — you act on it. A single prompt can generate reports, trigger workflows, and drive decisions in real time.\n\nNo delays. No handoffs. Just execution.',
-        color: '#0891B2',
+        title: 'Depth Over Hype',
+        body: 'We care more about solving real problems than following trends.',
+        color: '#06B6D4',
       },
       {
         num: '03',
-        title: 'Built for Decision Speed',
-        body: 'In today\'s environment, speed is the real competitive edge.\n\nNegentrophi eliminates the time spent navigating systems, gathering data, and aligning teams — enabling leaders to make faster, sharper decisions with complete clarity.',
-        color: '#059669',
+        title: 'Open By Default',
+        body: 'We build with flexibility because real-world systems are never isolated.',
+        color: '#A855F7',
       },
       {
         num: '04',
-        title: 'Eliminates Hidden Operational Costs',
-        body: 'Complexity isn\'t just frustrating — it\'s expensive.\n\nManual effort, redundant processes, delayed decisions, and system inefficiencies silently impact performance and cost.\n\nNegentrophi removes this friction, driving efficiency, cost optimization, and higher productivity across the enterprise.',
-        color: '#F59E0B',
+        title: 'Value Compounds through Integration',
+        body: 'The biggest impact comes from connecting what is already broken.',
+        color: '#14B8A6',
       },
     ],
   },
   roles: {
     eyebrow: 'Open Roles',
     heading: 'No open positions right now',
-    body: 'We\'re not hiring against a template — we hire when we find the right person. If you\'re exceptional at what you do and care about enterprise AI, send us a note.',
+    body: 'We don’t hire for roles - we hire for people who raise the bar.\nIf you think in systems, take ownership, and want to work on problems that impact real enterprise decisions – we would like to hear from you.',
   },
   interest: {
     heading: 'Express interest for future roles',
@@ -228,9 +341,9 @@ export const careersContent = {
     cta: 'Send Your Interest',
   },
   values: [
-    { title: 'Impact over activity', body: 'We measure success by outcomes delivered, not hours logged or meetings attended.' },
-    { title: 'Clarity over complexity', body: 'We write clear code, give direct feedback, and make decisions with the information we have.' },
-    { title: 'Built to last', body: 'We build solutions that survive first contact with production — not proofs of concept that need to be rewritten.' },
+    { title: 'Trust through Transparency', body: 'AI adoption fails when trust is absent. We make every AI decision inspectable: what data was used, which model was called, and why.' },
+    { title: 'Low Entropy Teams', body: 'We organize in small, autonomous teams. We refuse to build the same disorder inside the company that we are solving for our customers.' },
+    { title: 'Patience & Urgency', body: 'We design systems to stay coherent over time—scale demands patience. But we iterate and refine in small, urgent steps.' },
   ],
 }
 
@@ -775,3 +888,296 @@ export const complianceContent = {
     ],
   },
 }
+
+export const docsContent = {
+  sidebar: [
+    { title: 'Platform Foundations', href: '/docs/foundations' },
+    { title: 'Connector Ecosystem', href: '/docs/ecosystem' },
+    { title: 'Governance & Security', href: '/docs/security' },
+    { title: 'Deployment Options', href: '/docs/deployment' },
+  ],
+  foundations: {
+    eyebrow: 'Architecture',
+    title: 'Platform Foundations',
+    headline: 'NXπ - The Enterprise Synaptic Plane \nFeed on Order  Scale with Clarity',
+    introduction: 'NXπ is a full-stack AI operations platform engineered for enterprises that need depth, not dashboards. Every module is built to transform fragmented disorder into a single, intelligent operating system.',
+
+    sections: [
+      {
+        num: '01',
+        title: 'Core Chat + LLM Ecosystem',
+        color: '#EAB308',
+        body: 'Persistent thread-based conversations with 40+ models from 7 providers. Voice I/O, file attachments, and context auto-compaction.'
+      },
+      {
+        num: '02',
+        title: 'RAG Knowledge Engine',
+        color: '#06B6D4',
+        body: 'Hybrid retrieval combining pgvector semantic search with PostgreSQL full-text search. Optional Cohere reranking and RRF fusion.'
+      },
+      {
+        num: '03',
+        title: 'Custom Agents & Skills',
+        color: '#A855F7',
+        body: 'Build scalable agents with custom instructions and tool binding. Empower them with plugins integrated from a private Skills Marketplace.'
+      },
+      {
+        num: '04',
+        title: 'Visual Workflows & MCP',
+        color: '#14B8A6',
+        body: 'Drag-and-drop DAG canvas for complex logic. Seamlessly integrate external APIs, SAP, and Salesforce instantly with zero-code MCP servers.'
+      },
+    ],
+    audience: {
+      eyebrow: 'Target Audience',
+      title: 'Who NXπ is Built For',
+      items: [
+        {
+          icon: 'building',
+          title: 'Enterprise Teams',
+          body: 'Internal AI copilots, knowledge bases, workflow automation, and governance compliance. Replace fragmented SaaS tools with one governed platform.'
+        },
+        {
+          icon: 'code',
+          title: 'Development & Engineering Teams',
+          body: 'LLM experimentation, agent prototyping, MCP integration, Python/Bash/JS code execution in sandboxed environments.'
+        },
+        {
+          icon: 'activity',
+          title: 'Operations & Finance Teams',
+          body: 'Scheduled AI tasks, webhook-driven automation, multi-agent reporting pipelines, and chargeback with internal pricing tiers.'
+        },
+        {
+          icon: 'shield',
+          title: 'Platform & Security Teams',
+          body: 'Self-hosted AI infrastructure with full control over data residency, model access, audit trails, and OWASP-aware security policies.'
+        }
+      ]
+    },
+    roadmap: {
+      eyebrow: 'Execution Path',
+      title: 'The Path to Coherence',
+      items: [
+        {
+          num: '01',
+          icon: 'search',
+          title: 'Discovery & Signal Audit',
+          body: 'High-fidelity mapping of enterprise data silos and decision-bottlenecks. We identify the "entropy hotspots" where AI creates immediate order.'
+        },
+        {
+          num: '02',
+          icon: 'layout',
+          title: 'Foundation Sync',
+          body: 'Deploying the NXπ Core specifications. Establishing VPC-resident infrastructure and the initial MCP connector ecosystem.'
+        },
+        {
+          num: '03',
+          icon: 'zap',
+          title: 'Agent Orchestration',
+          body: 'Building custom Skills and autonomous agents. Connecting your team’s expertise to specific model hooks and tool-bindings.'
+        },
+        {
+          num: '04',
+          icon: 'rocket',
+          title: 'Autonomous Execution',
+          body: 'Transitioning from advisory AI to closed-loop intelligence. Real-time decisioning at the speed of the enterprise synaptic plane.'
+        }
+      ]
+    },
+    trust: {
+      eyebrow: 'Assurance',
+      title: 'The Trust Foundation',
+      items: [
+        {
+          icon: 'shieldCheck',
+          title: 'VPC-Resident Processing',
+          body: 'Your data never leaves your perimeter. 100% sovereign execution within your cloud or on-premise infrastructure.'
+        },
+        {
+          icon: 'cpu',
+          title: 'Model Agnosticism',
+          body: 'Switch between OpenAI, Anthropic, or Local LLMs (Llama/Mixtral) with zero plumbing or vendor lock-in.'
+        },
+        {
+          icon: 'history',
+          title: 'Immutable Audit Trails',
+          body: 'Trace every agent reasoning step, tool invocation, and decision path for total compliance and auditability.'
+        },
+        {
+          icon: 'lock',
+          title: 'Governance by Design',
+          body: 'Native RBAC, token throttling, and PII-redaction filters baked directly into the synaptic plane.'
+        }
+      ]
+    }
+  },
+  ecosystem: {
+    eyebrow: 'Connectivity',
+    headline: 'The Universal Adapter \nPowered by MCP ',
+    introduction: 'NXπ is built on the Model Context Protocol (MCP), a standardized interface that replaces custom-coded integrations with a single, synaptic bridge. By speaking the native language of tools, NXπ allows agents to read, write, and reason across your entire enterprise stack with zero-latency overhead. This is not just an API wrapper; it is a universal communication layer for the intelligence age.',
+
+    mcpArchitecture: {
+      title: 'Protocol Depth',
+      body: 'MCP is the open standard that replaces fragile, custom-coded integrations. We build on top of this synaptic layer to provide a unified interface for data and tools, enabling models to interact with the real world without custom plumbing for every service.',
+      specs: [
+        { label: 'Transport', value: 'SSE, stdio' },
+        { label: 'Discovery', value: 'Dynamic' },
+        { label: 'Performance', value: '< 15ms' },
+        { label: 'Security', value: 'Scoped RBAC' }
+      ]
+    },
+
+    protocolPillars: [
+      {
+        num: '01',
+        title: 'Secure MCP Ingestion',
+        color: '#06B6D4',
+        body: 'Connect any MCP server instantly with scoped RBAC policies. NXπ supports both stdio-based local processes and SSE remote services securely.'
+      },
+      {
+        num: '02',
+        title: 'Enterprise Interop',
+        color: '#3B82F6',
+        body: 'Directly bridge SAP, Salesforce, and ServiceNow. Our connectors utilize the MCP standard to expose structured tools and resources to your agents.'
+      },
+      {
+        num: '03',
+        title: 'Synaptic Logic',
+        color: '#14B8A6',
+        body: 'Intelligence synthesizes data from disparate silos. Agents can query a PostgreSQL database and a Salesforce record in one reasoning step.'
+      },
+      {
+        num: '04',
+        title: 'Zero-Latency Discovery',
+        color: '#8B5CF6',
+        body: 'Tools and resources are instantly indexed upon connecting. High-speed streaming ensures zero-latency execution, matching modern LLM speeds.'
+      }
+    ],
+
+    connectivityNarrative: {
+      title: 'How It Works: The Connectivity Plane',
+      body: 'At its core, NXπ functions as an orchestration layer for MCP servers. When a model requires a specific capability-such as searching an ERP or updating a Jira ticket-it navigates the Synaptic Plane to find the appropriate tool.',
+      steps: [
+        { title: 'Discovery', desc: 'Models discover available tools and resources via the MCP manifest, understanding their capabilities and schemas.' },
+        { title: 'Negotiation', desc: 'NXπ handles the authentication and transport negotiation, ensuring a secure handshake via stdio or SSE.' },
+        { title: 'Execution', desc: 'The tool is invoked within the secure VPC perimeter, and the result is streamed back to the model context.' }
+      ]
+    },
+
+    marketplace: {
+      eyebrow: 'Connectivity Catalog',
+      title: 'Supported MCP Systems',
+      categories: [
+        {
+          name: 'Business & ERP',
+          items: ['SAP S/4HANA', 'Salesforce', 'ServiceNow', 'Microsoft Dynamics']
+        },
+        {
+          name: 'Knowledge & Data',
+          items: ['Notion', 'Confluence', 'SharePoint', 'PostgreSQL', 'Snowflake']
+        },
+        {
+          name: 'Engineering & Dev',
+          items: ['GitHub', 'Jira', 'GitLab', 'Linear', 'Sentry']
+        },
+        {
+          name: 'Agentic Utilities',
+          items: ['Web Search (Exa)', 'Browser Automation', 'Python Sandbox', 'Google Maps']
+        }
+      ]
+    }
+  },
+  security: {
+    eyebrow: 'Trust',
+    title: 'Governance & Security',
+    headline: 'Regulated Intelligence \nUncompromising Control',
+    introduction: 'Built for organisations that can\'t afford to get AI wrong. NXπ is the only platform that wins on every security dimension — from audit trails to token enforcement.',
+
+    compliance: {
+      title: 'Compliance-First Architecture',
+      body: 'Security is not an add-on; it is the substrate. We ensure every byte of data processed by AI agents remains within your sovereign control.',
+      metrics: [
+        { label: 'Encryption', value: 'AES-256 + TLS 1.3' },
+        { label: 'Audit', value: 'Immutable Logs' },
+        { label: 'Privacy', value: 'SOC2 / GDPR Ready' },
+        { label: 'Sovereignty', value: '100% VPC Resident' }
+      ]
+    },
+
+    features: [
+      {
+        num: '01',
+        title: 'Enterprise RBAC',
+        color: '#A855F7',
+        body: 'Three-tier roles (Admin, Editor, User) with per-user model allowlists, token quotas, and label-based group policies.'
+      },
+      {
+        num: '02',
+        title: 'Immutable Audit Trails',
+        color: '#EC4899',
+        body: 'Every tool invocation, agent run, and user session is logged, searchable, and auditable in real-time for full compliance overhead.'
+      },
+      {
+        num: '03',
+        title: 'Data Sovereignty',
+        color: '#10B981',
+        body: 'Process sensitive information within your VPC. No customer data is ever used for model training or touches external servers.'
+      },
+      {
+        num: '04',
+        title: 'Compliance Ready',
+        color: '#F97316',
+        body: 'OWASP-aware security framework with BetterAuth 1.4 integration. Ships with full compliance dashboards from day one.'
+      },
+    ],
+  },
+  deployment: {
+    eyebrow: 'Scale',
+    title: 'Deployment Options',
+    headline: 'Your Cloud \nYour Rules ',
+    introduction: 'Deploy NXπ exactly where your data lives. Whether you require a fully sovereign air-gapped environment or a scalable VPC-resident cloud configuration, NXπ is engineered for technical sovereignty and rapid implementation.',
+
+    infrastructure: {
+      title: 'Infrastructure Freedom',
+      body: 'NXπ scales with your existing IT governance. From public cloud VPCs to hybrid-cloud sensor arrays, we ensure that intelligence moves to the data, not vice versa.',
+      modes: [
+        { label: 'Cloud', value: 'AWS, Azure, GCP' },
+        { label: 'Edge', value: 'Local GPU Clusters' },
+        { label: 'Isolation', value: 'Air-gapped / Private' },
+        { label: 'Orchestration', value: 'K8s, Docker, Metal' }
+      ]
+    },
+
+    hybridConnectivity: {
+      title: 'How It Works: Hybrid Connectivity',
+      body: 'One of the most powerful features of NXπ is the ability to bridge isolated data silos. By deploying local MCP servers (stdio) within your private data centers and connecting them to a VPC-resident NXπ instance, you create a secure Synaptic Bridge.',
+      features: [
+        { label: 'VPC Tunneling', desc: 'Secure SSE/HTTP tunnels that allow cloud-resident agents to call tools located on-premise without exposing them to the internet.' },
+        { label: 'Local Execution', desc: 'Sensitive data processing stays local. Only the summarized intelligence is returned to the model context.' },
+        { label: 'Air-Gapped Ready', desc: 'NXπ can be deployed in 100% offline environments with local LLM serving and internal MCP node discovery.' }
+      ]
+    },
+
+    models: [
+      {
+        num: '01',
+        type: 'Private Cloud (VPC)',
+        color: '#F43F5E',
+        desc: 'The standard for modern enterprise. Deploy within your AWS/Azure VPC. All model interactions and data processing remain within your sovereign network.'
+      },
+      {
+        num: '02',
+        type: 'On-Premises / Air-Gapped',
+        color: '#8B5CF6',
+        desc: 'Zero external dependencies. Ideal for defense, finance, and highly regulated industries requiring absolute isolation and local GPU orchestration.'
+      },
+      {
+        num: '03',
+        type: 'Hybrid Managed',
+        color: '#3B82F6',
+        desc: 'The best of both worlds. A managed control plane in the cloud with tool execution and resource connectors remaining deep within your local network.'
+      },
+    ],
+  },
+}
+
