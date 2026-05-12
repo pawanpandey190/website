@@ -3,49 +3,42 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { CheckCircle2, ArrowRight } from 'lucide-react'
 import { useCases } from '../lib/content'
 
-const tabColors = ['#6D28D9', '#0891B2', '#059669', '#F59E0B']
-
 export default function UseCases() {
   const [active, setActive] = useState(0)
   const uc = useCases[active]
 
   return (
-    <section id="usecases" className="py-24">
-      <div className="max-w-7xl mx-auto px-6">
+    <section id="usecases" className="py-40 bg-white border-b border-black/5">
+      <div className="max-w-[1400px] mx-auto px-6">
         <motion.div
-          className="text-center mb-14"
-          initial={{ opacity: 0, y: 24 }}
+          className="text-center mb-24"
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="section-eyebrow">Use Cases</span>
-          <h2 className="section-heading max-w-2xl mx-auto mb-4">
-            Real applications. Measurable outcomes.
+          <span className="section-eyebrow">Solutions</span>
+          <h2 className="section-heading mb-8 leading-[0.9]">
+            Built for your specific role.
           </h2>
-          <p className="section-subtext max-w-xl mx-auto">
-            Built from actual enterprise deployments — not theoretical scenarios.
+          <p className="section-subtext">
+            Discover how different departments leverage NXπ to eliminate decision latency.
           </p>
         </motion.div>
 
         {/* Tabs */}
-        <div className="flex flex-wrap gap-2 justify-center mb-10">
-          {useCases.map((uc, i) => (
+        <div className="flex flex-wrap justify-center gap-3 mb-24">
+          {useCases.map((ucItem, i) => (
             <button
               key={i}
               onClick={() => setActive(i)}
-              className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 ${
+              className={`px-10 py-4 text-[11px] font-bold transition-all rounded-full border uppercase tracking-[0.2em] font-mono ${
                 active === i
-                  ? 'text-navy font-bold'
-                  : 'text-g400 bg-navy2 border border-white/8 hover:text-white'
+                  ? 'bg-black text-white border-black shadow-[0_10px_30px_rgba(0,0,0,0.1)]'
+                  : 'text-black/30 border-black/5 hover:border-black/20 hover:text-black'
               }`}
-              style={
-                active === i
-                  ? { background: tabColors[i], color: '#fff' }
-                  : {}
-              }
             >
-              {uc.label}
+              {ucItem.label}
             </button>
           ))}
         </div>
@@ -54,78 +47,55 @@ export default function UseCases() {
         <AnimatePresence mode="wait">
           <motion.div
             key={active}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.3 }}
-            className="bg-navy2 border border-white/8 rounded-2xl overflow-hidden"
-            style={{ boxShadow: 'var(--shadow-elevated)' }}
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.98 }}
+            transition={{ duration: 0.4 }}
+            className="bg-white rounded-[3rem] border border-black/5 overflow-hidden max-w-6xl mx-auto shadow-[0_20px_60px_rgba(0,0,0,0.03)]"
           >
             <div className="grid grid-cols-1 lg:grid-cols-2">
               {/* Left: info */}
-              <div className="p-8 lg:p-10">
-                <div
-                  className="inline-block text-xs font-bold tracking-widest uppercase px-2.5 py-1 rounded mb-4"
-                  style={{
-                    color: tabColors[active],
-                    background: `${tabColors[active]}15`,
-                    border: `1px solid ${tabColors[active]}30`,
-                  }}
-                >
+              <div className="p-16 lg:p-24">
+                <div className="text-[11px] font-bold text-black/30 uppercase tracking-[0.3em] mb-12 font-mono">
                   {uc.label}
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-4 leading-snug">{uc.title}</h3>
-                <p className="text-g400 text-base leading-relaxed mb-8">{uc.body}</p>
+                <h3 className="text-5xl font-bold text-black mb-10 tracking-tight leading-[0.8]">{uc.title}</h3>
+                <p className="text-zinc-500 text-lg leading-relaxed mb-20 font-medium">{uc.body}</p>
 
-                <div className="space-y-3">
-                  <div className="text-xs font-bold text-g500 uppercase tracking-widest mb-3">Outcomes</div>
+                <div className="space-y-10">
+                  <div className="text-[11px] font-bold text-black/20 uppercase tracking-[0.3em] mb-8 font-mono">Measurable Outcomes</div>
                   {uc.outcomes.map((o, i) => (
-                    <div key={i} className="flex items-start gap-3">
-                      <CheckCircle2 size={16} className="flex-shrink-0 mt-0.5" style={{ color: tabColors[active] }} />
-                      <span className="text-sm text-g400">{o}</span>
+                    <div key={i} className="flex items-start gap-8">
+                      <CheckCircle2 size={24} className="text-black mt-1 shrink-0" />
+                      <span className="text-lg font-medium text-zinc-500 leading-tight">{o}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Right: workflow visualization */}
-              <div
-                className="p-8 lg:p-10 flex flex-col justify-center"
-                style={{ background: 'rgba(0,0,0,0.2)', borderLeft: '1px solid rgba(255,255,255,0.06)' }}
-              >
-                <div className="text-xs font-bold text-g500 uppercase tracking-widest mb-6">Workflow Pipeline</div>
-                <div className="space-y-3">
+              <div className="p-16 lg:p-24 bg-black/[0.01] border-l border-black/5 flex flex-col justify-center">
+                <div className="text-[11px] font-bold text-black/20 uppercase tracking-[0.3em] mb-16 font-mono">Pipeline Architecture</div>
+                <div className="space-y-10 relative">
+                  {/* Connecting Line */}
+                  <div className="absolute left-[31px] top-6 bottom-6 w-px bg-black/10 z-0" />
+                  
                   {uc.workflow.map((step, i) => (
-                    <div key={i} className="flex items-center gap-3">
+                    <div key={i} className="flex items-center gap-10 relative z-10">
                       {/* Node */}
-                      <div
-                        className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-black flex-shrink-0"
-                        style={{
-                          background: `${tabColors[active]}20`,
-                          color: tabColors[active],
-                          border: `1px solid ${tabColors[active]}40`,
-                        }}
-                      >
+                      <div className="w-16 h-16 rounded-full flex items-center justify-center text-lg font-bold flex-shrink-0 bg-white border border-black/10 text-black shadow-lg">
                         {i + 1}
                       </div>
-                      <div className="flex-1 text-sm font-medium text-white">{step}</div>
-                      {i < uc.workflow.length - 1 && (
-                        <ArrowRight size={14} className="text-g600" />
-                      )}
+                      <div className="flex-1 text-lg font-bold text-black bg-white border border-black/5 p-6 rounded-2xl shadow-sm">
+                        {step}
+                      </div>
                     </div>
                   ))}
                 </div>
 
-                <div
-                  className="mt-8 p-4 rounded-lg text-sm"
-                  style={{
-                    background: `${tabColors[active]}10`,
-                    border: `1px solid ${tabColors[active]}25`,
-                    color: tabColors[active],
-                  }}
-                >
-                  <span className="font-bold">Fully configurable</span> in the Visual Workflow Builder — no code required.
-                </div>
+                <a href="#learn-more" className="mt-20 flex items-center gap-4 text-[11px] font-bold text-black/40 uppercase tracking-[0.2em] hover:text-black hover:gap-6 transition-all font-mono">
+                  Documentation <ArrowRight size={16} />
+                </a>
               </div>
             </div>
           </motion.div>

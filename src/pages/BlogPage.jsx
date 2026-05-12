@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Rss, Clock, ArrowRight, Tag } from 'lucide-react'
+import { Clock, ArrowRight, Tag } from 'lucide-react'
 import { blogContent as c } from '../lib/pages-content'
 
 export default function BlogPage() {
@@ -8,33 +8,33 @@ export default function BlogPage() {
   const [submitted, setSubmitted] = useState(false)
 
   return (
-    <div className="bg-navy min-h-screen">
+    <div className="bg-white min-h-screen text-black">
 
       {/* Hero */}
-      <section className="relative pt-24 pb-16 md:pt-32 md:pb-20 overflow-hidden">
-        <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
-        <div className="absolute" style={{ width: '500px', height: '500px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(8,145,178,0.12) 0%, transparent 65%)', top: '0', left: '50%', transform: 'translateX(-50%)' }} />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 text-center">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="inline-flex items-center gap-2 border border-cyan/30 rounded-full px-4 py-1.5 mb-6">
-              <Rss size={12} className="text-cyan" />
-              <span className="text-xs font-bold text-cyan tracking-widest uppercase">{c.hero.eyebrow}</span>
-            </div>
-            <h1 className="section-heading max-w-2xl mx-auto mb-6">{c.hero.headline}</h1>
-            <p className="section-subtext max-w-xl mx-auto">{c.hero.subtext}</p>
+      <section className="relative pt-48 pb-32 overflow-hidden border-b border-black/5">
+        <div className="absolute inset-0 opacity-5 pointer-events-none" style={{ backgroundImage: 'radial-gradient(rgba(0,0,0,0.1) 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
+        <div className="relative z-10 max-w-[1400px] mx-auto px-6 text-center">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+            <span className="section-eyebrow">{c.hero.eyebrow}</span>
+            <h1 className="section-heading mb-12">
+              {c.hero.headline}
+            </h1>
+            <p className="section-subtext">
+              {c.hero.subtext}
+            </p>
           </motion.div>
         </div>
       </section>
 
       {/* Topic tags */}
-      <section className="py-8 md:py-12 bg-navy2">
-        <div className="max-w-7xl mx-auto px-6">
-          <p className="text-xs font-bold text-g500 uppercase tracking-widest mb-5 text-center">Topics we cover</p>
-          <div className="flex flex-wrap gap-2 justify-center">
+      <section className="py-24 border-b border-black/5">
+        <div className="max-w-[1400px] mx-auto px-6">
+          <div className="text-[10px] font-bold text-black/30 uppercase tracking-[0.3em] mb-12 text-center font-mono">Featured Topics</div>
+          <div className="flex flex-wrap gap-6 justify-center">
             {c.tags.map((tag, i) => (
               <motion.span
                 key={i}
-                className="text-sm font-medium text-g400 bg-navy3 border border-white/8 rounded-full px-4 py-1.5 hover:text-white hover:border-white/20 transition-colors cursor-default"
+                className="text-[11px] font-bold text-black/50 bg-white border border-black/5 rounded-full px-10 py-4 hover:text-black hover:border-black/20 transition-all cursor-default tracking-widest uppercase font-mono shadow-[0_8px_30px_rgb(0,0,0,0.02)]"
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
@@ -48,49 +48,44 @@ export default function BlogPage() {
       </section>
 
       {/* Posts grid */}
-      <section className="py-14 md:py-24">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <section className="py-32 border-b border-black/5">
+        <div className="max-w-[1400px] mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
             {c.posts.map((post, i) => (
               <motion.article
                 key={i}
-                className="bg-navy2 border border-white/8 rounded-xl p-6 flex flex-col gap-4 hover:border-white/20 transition-colors group cursor-pointer"
-                initial={{ opacity: 0, y: 24 }}
+                className="p-12 rounded-[2.5rem] bg-white border border-black/5 flex flex-col gap-10 hover:border-black/10 transition-all group cursor-pointer shadow-[0_8px_30px_rgb(0,0,0,0.02)]"
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.06 }}
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
               >
-                {/* Top accent bar */}
-                <div className="h-0.5 w-12 rounded-full" style={{ background: post.color }} />
-
                 {/* Tag + read time */}
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded-full border"
-                    style={{ color: post.color, borderColor: post.color + '40', background: post.color + '12' }}
-                  >
-                    <Tag size={10} />
+                <div className="flex items-center justify-between gap-4">
+                  <span className="inline-flex items-center gap-3 text-[10px] font-bold text-black/40 uppercase tracking-[0.2em] font-mono">
+                    <Tag size={16} />
                     {post.tag}
                   </span>
-                  <span className="flex items-center gap-1 text-xs text-g500">
-                    <Clock size={11} />
+                  <span className="flex items-center gap-2 text-[10px] font-bold text-black/20 uppercase tracking-[0.1em] font-mono">
+                    <Clock size={16} />
                     {post.readTime}
                   </span>
                 </div>
 
                 {/* Title */}
-                <h2 className="text-white font-bold text-base leading-snug group-hover:text-white/90 transition-colors flex-1">
+                <h2 className="text-3xl font-bold text-black leading-tight tracking-tight group-hover:text-black transition-colors decoration-black/10 group-hover:underline underline-offset-8">
                   {post.title}
                 </h2>
 
                 {/* Teaser */}
-                <p className="text-g400 text-sm leading-relaxed">{post.teaser}</p>
+                <p className="text-zinc-500 text-lg leading-relaxed font-medium flex-1">
+                  {post.teaser}
+                </p>
 
                 {/* Read more */}
-                <div className="flex items-center gap-1.5 text-xs font-semibold mt-auto pt-2 border-t border-white/6" style={{ color: post.color }}>
-                  <span>Coming soon</span>
-                  <ArrowRight size={12} />
+                <div className="flex items-center gap-4 text-[10px] font-bold text-black/40 tracking-[0.3em] uppercase pt-10 border-t border-black/5 font-mono">
+                  <span className="group-hover:text-black transition-colors">Coming soon</span>
+                  <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform" />
                 </div>
               </motion.article>
             ))}
@@ -99,35 +94,36 @@ export default function BlogPage() {
       </section>
 
       {/* Subscribe */}
-      <section className="py-12 md:py-20 bg-navy2">
-        <div className="max-w-xl mx-auto px-6 text-center">
+      <section className="py-40 bg-black text-white">
+        <div className="max-w-4xl mx-auto px-6 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            className="p-20 rounded-[3rem] border border-white/10 relative overflow-hidden shadow-2xl"
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <p className="text-base font-bold text-white mb-1">{c.subscribe.heading}</p>
-            <p className="text-sm text-g500 mb-6">{c.subscribe.subtext}</p>
+            <h2 className="text-4xl font-bold text-white mb-8 tracking-tight leading-[0.9]">{c.subscribe.heading}</h2>
+            <p className="text-white/50 text-xl mb-16 leading-relaxed font-medium max-w-2xl mx-auto">{c.subscribe.subtext}</p>
+            
             {submitted ? (
-              <div className="bg-teal/10 border border-teal/30 rounded-xl px-5 py-3 text-sm text-teal font-medium">
+              <div className="bg-white text-black font-bold rounded-[1.5rem] px-12 py-6 text-lg animate-in fade-in slide-in-from-bottom-4 shadow-2xl">
                 You're on the list. We'll reach out when we publish.
               </div>
             ) : (
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex flex-col sm:flex-row gap-6 max-w-2xl mx-auto">
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={c.subscribe.placeholder}
-                  className="flex-1 bg-navy3 border border-white/12 rounded-xl px-4 py-3 text-white text-sm placeholder-g500 focus:outline-none focus:border-cyan/50 transition-colors"
+                  className="flex-1 bg-white/5 border border-white/10 rounded-[1.5rem] px-10 py-6 text-white text-lg placeholder-white/20 focus:outline-none focus:border-white/40 transition-all font-medium"
                 />
                 <button
                   onClick={() => email && setSubmitted(true)}
-                  className="bg-cyan text-white font-bold px-5 py-3 rounded-xl text-sm hover:bg-cyanL transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
+                  className="bg-white text-black px-12 py-6 rounded-[1.5rem] font-bold text-xs tracking-[0.2em] uppercase hover:bg-zinc-200 transition-all active:scale-95 shadow-xl"
                 >
                   {c.subscribe.cta}
-                  <ArrowRight size={14} />
                 </button>
               </div>
             )}

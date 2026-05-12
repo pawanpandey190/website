@@ -13,14 +13,14 @@ export default {
         g600:   'var(--g600)',
         g700:   'var(--g700)',
         g800:   'var(--g800)',
-        // Static accent colors — same in both themes
+        // Static accent colors
         purple: '#6D28D9',
         purM:   '#7C3AED',
         purL:   '#8B5CF6',
         violet: '#4F46E5',
-        gold:   '#F59E0B',
-        goldL:  '#FCD34D',
-        goldD:  '#D97706',
+        gold:   '#00A1DF', // Redefined gold class to MuleSoft Blue for easy transition
+        goldL:  '#33B4E5',
+        goldD:  '#007EA6',
         cyan:   '#0891B2',
         cyanL:  '#22D3EE',
         teal:   '#059669',
@@ -32,7 +32,7 @@ export default {
       backgroundImage: {
         'dot-grid': 'radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px)',
         'glow-purple': 'radial-gradient(circle, rgba(109,40,217,0.25) 0%, rgba(109,40,217,0.06) 50%, transparent 70%)',
-        'glow-gold': 'radial-gradient(circle, rgba(245,158,11,0.15) 0%, transparent 60%)',
+        'glow-gold': 'radial-gradient(circle, rgba(0,161,223,0.15) 0%, transparent 60%)', // Updated to blue
       },
       backgroundSize: {
         'dot-30': '30px 30px',

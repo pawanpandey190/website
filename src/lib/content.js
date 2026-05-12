@@ -290,6 +290,116 @@ export const pricing = [
   },
 ]
 
+export const universalConnector = {
+  eyebrow: 'Universal Connector',
+  heading: 'Connect any signal.',
+  subtext: '400+ pre-built enterprise connectors. From ERP logs to live event streams, every signal is normalized.',
+  features: [
+    'Bi-directional SAP/Salesforce sync',
+    'Real-time document ingestion (PDF, MD)',
+    'Direct SQL database CDC streaming',
+    'Custom API schema discovery'
+  ],
+  videoPlaceholder: {
+    title: 'Platform Demonstration',
+    duration: '2:45',
+    thumbnail: 'https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&q=80&w=1000'
+  }
+}
+
+export const enterprisePlatform = {
+  eyebrow: 'The NXπ Platform',
+  heading: 'NXPI Enterprise Platform',
+  tiles: [
+    {
+      title: 'Zero Data Lake',
+      strongLine: 'Reason directly over existing silos without ETL overhead.',
+      image: '/assets/tiles/data_navy.png',
+      link: '/#platform'
+    },
+    {
+      title: 'Autonomous Reasoning',
+      strongLine: 'Millisecond signal-to-action intelligence loops.',
+      image: '/assets/tiles/reasoning_navy.png',
+      link: '/#capabilities'
+    },
+    {
+      title: 'Enterprise Security',
+      strongLine: 'Military-grade RBAC and full compliance audit logs.',
+      image: '/assets/tiles/security_navy.png',
+      link: '/security'
+    },
+    {
+      title: 'Universal Model Hub',
+      strongLine: 'Switch between 40+ LLMs without re-architecting.',
+      image: '/assets/tiles/model_navy.png',
+      link: '/#platform'
+    }
+  ]
+}
+
+export const integratedPlatform = {
+  eyebrow: 'Unified Ecosystem',
+  heading: 'How it all works together',
+  subtext: 'NXπ leverages the Model Context Protocol (MCP) to unify every data silo, model, and action into a single autonomous loop.',
+  tiles: [
+    {
+      title: 'MCP Connectivity',
+      body: 'Standardize intelligence with the Model Context Protocol. Connect local files, remote DBs, and SaaS APIs instantly.',
+      image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800',
+      tag: 'Connectivity'
+    },
+    {
+      title: 'Federated Reasoning',
+      body: 'Reason across distributed sources without moving data. NXπ connects the dots while data stays in your VPC.',
+      image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800',
+      tag: 'Intelligence'
+    },
+    {
+      title: 'Unified Action Layer',
+      body: 'One secure interface to trigger actions across 400+ tools. From sending emails to executing SQL queries.',
+      image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800',
+      tag: 'Automation'
+    },
+    {
+      title: 'Continuous Optimization',
+      body: 'NXπ learns from every interaction, refining reasoning paths and connector efficiency in real-time.',
+      image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=800',
+      tag: 'Ecosystem'
+    }
+  ]
+}
+
+export const appEcosystem = {
+  eyebrow: 'Integrations',
+  heading: 'Works with the apps you already use.',
+  subtext: 'NXπ connects to your entire enterprise stack via the Model Context Protocol. No custom code required.',
+  apps: [
+    { name: 'SAP', logo: 'https://upload.wikimedia.org/wikipedia/commons/5/59/SAP_2011_logo.svg' },
+    { name: 'Salesforce', logo: 'https://upload.wikimedia.org/wikipedia/commons/f/f9/Salesforce.com_logo.svg' },
+    { name: 'Slack', logo: 'https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg' },
+    { name: 'Jira', logo: 'https://upload.wikimedia.org/wikipedia/commons/8/8a/Jira_Logo.svg' },
+    { name: 'GitHub', logo: 'https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg' },
+    { name: 'AWS', logo: 'https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg' },
+    { name: 'Google Drive', logo: 'https://upload.wikimedia.org/wikipedia/commons/1/12/Google_Drive_icon_%282020%29.svg' },
+    { name: 'Microsoft Teams', logo: 'https://upload.wikimedia.org/wikipedia/commons/c/c9/Microsoft_Office_Teams_%282018%E2%80%93present%29.svg' },
+    { name: 'ServiceNow', logo: 'https://upload.wikimedia.org/wikipedia/commons/5/56/ServiceNow_logo.svg' },
+    { name: 'Notion', logo: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Notion_app_logo.png' }
+  ]
+}
+
+export const moreThanPlatform = {
+  eyebrow: 'Full Governance',
+  heading: 'More than a platform.',
+  subtext: 'NXπ gives you total control of your enterprise software stack. One command center, every signal streamlined.',
+  points: [
+    { text: 'On-Prem Deployment', link: '/deployment' },
+    { text: 'No Data Lake Requirement', link: '/platform' },
+    { text: 'Full Audit & Compliance', link: '/security' },
+    { text: 'Multi-App Extraction', link: '/integrations' }
+  ]
+}
+
 export const cta = {
   eyebrow: 'Ready to eliminate decision latency?',
   heading: 'See NXπ reasoning over your data — in 30 minutes.',

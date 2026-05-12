@@ -1,63 +1,66 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Zap, Target, Shield, Landmark, Lightbulb, Users, Globe, History, Scale, ZapOff, Network, Activity, Terminal, Cpu, Brain } from 'lucide-react'
+import { ArrowRight, Shield, Landmark, Zap, Globe, Target, Network, Activity, Terminal, Cpu, Brain } from 'lucide-react'
 import { aboutContent as c } from '../lib/pages-content'
 
 export default function AboutPage() {
   const serviceIcons = {
-    network: <Network className="text-gold" />,
-    activity: <Activity className="text-gold" />,
-    terminal: <Terminal className="text-gold" />,
-    cpu: <Cpu className="text-gold" />,
-    brain: <Brain className="text-gold" />,
-    shield: <Shield className="text-gold" />
+    network: <Network className="text-black" />,
+    activity: <Activity className="text-black" />,
+    terminal: <Terminal className="text-black" />,
+    cpu: <Cpu className="text-black" />,
+    brain: <Brain className="text-black" />,
+    shield: <Shield className="text-black" />
   }
 
   return (
-    <div className="bg-navy min-h-screen">
+    <div className="bg-white min-h-screen text-black">
 
       {/* Hero */}
-      <section className="relative pt-24 pb-16 md:pt-32 md:pb-20 overflow-hidden">
-        <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
-        <div className="absolute" style={{ width: '600px', height: '600px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(109,40,217,0.15) 0%, transparent 65%)', top: '0', left: '50%', transform: 'translateX(-50%)' }} />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 text-center">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+      <section className="relative pt-48 pb-32 overflow-hidden border-b border-black/5">
+        <div className="absolute inset-0 opacity-5 pointer-events-none" style={{ backgroundImage: 'radial-gradient(rgba(0,0,0,0.1) 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
+        <div className="relative z-10 max-w-[1400px] mx-auto px-6 text-center">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
             <span className="section-eyebrow">{c.hero.eyebrow}</span>
-            <h1 className="section-heading max-w-5xl mx-auto mb-6 whitespace-pre-line">{c.hero.headline}</h1>
-            <p className="section-subtext max-w-2xl mx-auto whitespace-pre-line">{c.hero.subtext}</p>
+            <h1 className="section-heading mb-12">
+              {c.hero.headline}
+            </h1>
+            <p className="section-subtext">
+              {c.hero.subtext}
+            </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Strategic Framework (Deep Roots) */}
-      <section className="py-24 bg-navy2 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <motion.div className="text-center mb-16" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <span className="section-eyebrow">{c.framework.eyebrow}</span>
-            <h2 className="section-heading">{c.framework.title}</h2>
+      {/* Strategic Framework */}
+      <section className="py-32 border-b border-black/5">
+        <div className="max-w-[1400px] mx-auto px-6">
+          <motion.div className="mb-32 text-center" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <div className="text-[10px] font-bold text-black/30 uppercase tracking-[0.3em] mb-6">{c.framework.eyebrow}</div>
+            <h2 className="text-3xl md:text-5xl font-bold text-black tracking-tight leading-[1]">{c.framework.title}</h2>
           </motion.div>
-          <div className={`grid grid-cols-1 ${Object.keys(c.framework.items).length > 1 ? 'md:grid-cols-2' : 'max-w-2xl mx-auto'} gap-8`}>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {Object.entries(c.framework.items).map(([key, item], i) => {
               const icons = {
-                name: <Landmark className="text-gold" />,
-                purpose: <Zap className="text-gold" />,
-                vision: <Globe className="text-gold" />,
-                mission: <Target className="text-gold" />
+                name: <Landmark size={24} />,
+                purpose: <Zap size={24} />,
+                vision: <Globe size={24} />,
+                mission: <Target size={24} />
               }
               return (
                 <motion.div
                   key={key}
-                  className="bg-navy3 border border-white/5 rounded-2xl p-8 hover:border-white/20 transition-all group"
+                  className="p-10 rounded-[2.5rem] bg-white border border-black/5 hover:border-black/10 transition-all group shadow-[0_8px_30px_rgb(0,0,0,0.02)]"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
                 >
-                  <div className="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <div className="w-14 h-14 rounded-2xl bg-black/5 border border-black/10 flex items-center justify-center mb-10 group-hover:bg-black group-hover:text-white transition-all">
                     {icons[key]}
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-4">{item.title}</h3>
-                  <p className="text-g400 text-sm leading-relaxed">{item.body}</p>
+                  <h3 className="text-lg font-bold text-black mb-3 tracking-tight">{item.title}</h3>
+                  <p className="text-zinc-500 text-sm leading-relaxed font-medium">{item.body}</p>
                 </motion.div>
               )
             })}
@@ -65,60 +68,57 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Founding Principles (Our Code) */}
-      <section className="py-24 bg-navy">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div className="text-center mb-16" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <span className="section-eyebrow">{c.principles.eyebrow}</span>
-            <h2 className="section-heading">{c.principles.title}</h2>
+      {/* Founding Principles */}
+      <section className="py-32 border-b border-black/5">
+        <div className="max-w-[1400px] mx-auto px-6">
+          <motion.div className="mb-32 text-center" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <div className="text-[10px] font-bold text-black/30 uppercase tracking-[0.3em] mb-6">{c.principles.eyebrow}</div>
+            <h2 className="text-3xl md:text-5xl font-bold text-black tracking-tight leading-[1]">{c.principles.title}</h2>
           </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {c.principles.items.map((p, i) => (
               <motion.div
                 key={i}
-                className="bg-navy3 border border-white/5 rounded-xl p-6 relative overflow-hidden group"
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                className="p-10 rounded-[2.5rem] bg-white border border-black/5 hover:border-black/10 transition-all group shadow-[0_8px_30px_rgb(0,0,0,0.02)]"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.05 }}
               >
-                <div className="text-4xl font-black mb-4 opacity-10 group-hover:opacity-30 transition-opacity" style={{ color: p.color }}>{p.num}</div>
-                <h3 className="text-base font-bold text-white mb-3">{p.title}</h3>
-                <p className="text-g400 text-xs leading-relaxed">{p.body}</p>
+                <div className="text-[11px] font-bold text-black/20 font-mono mb-10 tracking-widest group-hover:text-black/40 transition-colors">
+                  {p.num}
+                </div>
+                <h3 className="text-xl font-bold text-black mb-4 tracking-tight">{p.title}</h3>
+                <p className="text-zinc-500 text-sm leading-relaxed font-medium">{p.body}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Services (What We Do) */}
-      <section className="py-24 bg-navy2">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div className="text-center mb-14" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-            <span className="section-eyebrow">{c.services.eyebrow}</span>
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-black text-white leading-tight tracking-tight max-w-3xl mx-auto mb-4 text-center">
-              {c.services.heading.split('\n').map((line, i) => (
-                <span key={i} className="block">{line}</span>
-              ))}
-            </h2>
-            {c.services.subtext && <p className="text-g400 text-lg max-w-3xl mx-auto whitespace-pre-line leading-relaxed pb-4 pt-2">{c.services.subtext}</p>}
+      {/* Services */}
+      <section className="py-32 border-b border-black/5">
+        <div className="max-w-[1400px] mx-auto px-6">
+          <motion.div className="mb-32 text-center" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <div className="text-[10px] font-bold text-black/30 uppercase tracking-[0.3em] mb-6">{c.services.eyebrow}</div>
+            <h2 className="text-3xl md:text-5xl font-bold text-black tracking-tight mb-8 leading-[1]">{c.services.heading}</h2>
+            {c.services.subtext && <p className="text-base text-zinc-500 font-medium max-w-2xl mx-auto">{c.services.subtext}</p>}
           </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {c.services.items.map((svc, i) => (
               <motion.div
                 key={i}
-                className="bg-navy3 border border-white/8 rounded-xl p-6 hover:border-white/20 transition-colors"
-                initial={{ opacity: 0, y: 24 }}
+                className="p-10 rounded-[2.5rem] bg-white border border-black/5 hover:border-black/10 transition-all group shadow-[0_8px_30px_rgb(0,0,0,0.02)]"
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
               >
-                <div className="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <div className="w-14 h-14 rounded-2xl bg-black/5 border border-black/10 flex items-center justify-center mb-10 group-hover:bg-black group-hover:text-white transition-all">
                   {serviceIcons[svc.icon]}
                 </div>
-                <h3 className="text-base font-bold text-white mb-2">{svc.title}</h3>
-                <p className="text-g400 text-sm leading-relaxed whitespace-pre-line">{svc.body}</p>
+                <h3 className="text-lg font-bold text-black mb-3 tracking-tight">{svc.title}</h3>
+                <p className="text-zinc-500 text-sm leading-relaxed font-medium">{svc.body}</p>
               </motion.div>
             ))}
           </div>
@@ -126,41 +126,39 @@ export default function AboutPage() {
       </section>
 
       {/* Leadership Section */}
-      <section className="py-24 bg-navy relative">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div className="mb-20 text-center" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            {c.leadership.founders.eyebrow && <span className="section-eyebrow">{c.leadership.founders.eyebrow}</span>}
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-black mb-6 bg-gradient-to-r from-white via-gold to-white bg-clip-text text-transparent tracking-tight">
-              {c.leadership.founders.heading}
-            </h2>
-            <p className="text-g400 text-lg max-w-3xl mx-auto leading-relaxed">{c.leadership.founders.story}</p>
+      <section className="py-32 border-b border-black/5 bg-black/[0.01]">
+        <div className="max-w-[1400px] mx-auto px-6">
+          <motion.div className="mb-24 text-center" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <div className="text-[10px] font-bold text-black/30 uppercase tracking-[0.2em] mb-4">{c.leadership.founders.eyebrow}</div>
+            <h2 className="text-3xl font-bold text-black tracking-tight mb-6">{c.leadership.founders.heading}</h2>
+            <p className="text-base text-zinc-500 font-medium max-w-2xl mx-auto">{c.leadership.founders.story}</p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-32">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-40">
             {c.leadership.founders.items.map((f, i) => (
               <motion.div
                 key={i}
                 className="group"
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
               >
-                <div className="aspect-[4/5] rounded-2xl overflow-hidden mb-6 border border-white/10 grayscale hover:grayscale-0 transition-all duration-700">
-                  <img src={f.image} alt={f.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div className="aspect-[4/5] rounded-3xl overflow-hidden mb-8 border border-black/5 grayscale hover:grayscale-0 transition-all duration-700 bg-black/[0.02]">
+                  <img src={f.image} alt={f.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" />
                 </div>
-                <h3 className="text-xl font-bold text-white mb-1">{f.name}</h3>
-                <p className="text-gold text-sm font-medium uppercase tracking-wider">{f.designation}</p>
+                <h3 className="text-2xl font-bold text-black mb-2 tracking-tight">{f.name}</h3>
+                <p className="text-black/40 text-[10px] font-bold tracking-[0.3em] uppercase font-mono">{f.designation}</p>
               </motion.div>
             ))}
           </div>
 
           {/* Advisory Board */}
-          <motion.div className="mb-16 text-center" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <span className="section-eyebrow">{c.leadership.advisors.eyebrow}</span>
-            <h2 className="section-heading">{c.leadership.advisors.heading}</h2>
+          <motion.div className="mb-20 text-center" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <div className="text-[10px] font-bold text-black/30 uppercase tracking-[0.2em] mb-4">{c.leadership.advisors.eyebrow}</div>
+            <h2 className="text-3xl font-bold text-black tracking-tight">{c.leadership.advisors.heading}</h2>
           </motion.div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-12 max-w-5xl mx-auto">
             {c.leadership.advisors.items.map((adv, i) => (
               <motion.div
                 key={i}
@@ -170,35 +168,34 @@ export default function AboutPage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
               >
-                <div className="w-32 h-32 mx-auto rounded-full overflow-hidden mb-4 border-2 border-white/5 grayscale group-hover:grayscale-0 group-hover:border-gold/30 transition-all duration-500">
-                  <img src={adv.image} alt={adv.name} className="w-full h-full object-cover" />
+                <div className="w-32 h-32 mx-auto rounded-full overflow-hidden mb-6 border border-black/5 grayscale group-hover:grayscale-0 transition-all duration-500 bg-black/[0.02]">
+                  <img src={adv.image} alt={adv.name} className="w-full h-full object-cover opacity-70 group-hover:opacity-100" />
                 </div>
-                <h4 className="text-white font-bold text-sm mb-1">{adv.name}</h4>
-                <p className="text-g500 text-[10px] uppercase tracking-widest">{adv.designation}</p>
+                <h4 className="text-black font-bold text-base mb-2">{adv.name}</h4>
+                <p className="text-black/40 text-[10px] font-bold tracking-[0.2em] uppercase font-mono">{adv.designation}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Product callout */}
-      <section className="py-24 bg-navy2">
-        <div className="max-w-4xl mx-auto px-6">
+      {/* Product Callout */}
+      <section className="py-40">
+        <div className="max-w-[1400px] mx-auto px-6">
           <motion.div
-            className="bg-navy3 border border-purple/30 rounded-2xl p-6 md:p-10 text-center relative overflow-hidden"
-            initial={{ opacity: 0, y: 24 }}
+            className="p-24 rounded-[3rem] bg-white border border-black/5 text-center relative overflow-hidden shadow-[0_40px_100px_rgba(0,0,0,0.05)]"
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="absolute inset-0" style={{ background: 'radial-gradient(circle at 50% 0%, rgba(109,40,217,0.12) 0%, transparent 60%)' }} />
-            <div className="relative z-10">
-              <span className="section-eyebrow">{c.product.eyebrow}</span>
-              <h2 className="text-2xl md:text-3xl font-black text-white mb-4 leading-tight">{c.product.heading}</h2>
-              <p className="text-g400 text-base leading-relaxed mb-8 max-w-2xl mx-auto">{c.product.body}</p>
-              <Link to={c.product.ctaHref} className="btn-primary inline-flex items-center gap-2">
+            <div className="relative z-10 max-w-3xl mx-auto">
+              <div className="text-[10px] font-bold text-black/30 uppercase tracking-[0.2em] mb-8 font-mono">{c.product.eyebrow}</div>
+              <h2 className="text-3xl md:text-5xl font-bold text-black tracking-tight mb-8 leading-[1]">{c.product.heading}</h2>
+              <p className="text-base text-zinc-500 font-medium mb-12 leading-relaxed">{c.product.body}</p>
+              <Link to={c.product.ctaHref} className="bg-black text-white px-12 py-6 rounded-full font-bold text-sm tracking-widest uppercase hover:bg-zinc-800 transition-all inline-flex items-center gap-4 shadow-xl">
                 {c.product.cta}
-                <ArrowRight size={16} />
+                <ArrowRight size={20} />
               </Link>
             </div>
           </motion.div>

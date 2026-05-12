@@ -5,7 +5,7 @@ const ThemeContext = createContext()
 function getInitialTheme() {
   const saved = localStorage.getItem('theme')
   if (saved) return saved
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  return 'light' // Default to light mode for enterprise feel
 }
 
 export function ThemeProvider({ children }) {

@@ -1,15 +1,13 @@
 import { Github, Twitter, Linkedin } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 
-// Platform links point to on-page section anchors
-// Company/Docs/Legal point to negentrophi.ai pages or relevant on-page destinations
 const footerLinks = [
   {
     group: 'Platform',
     links: [
       { label: 'Capabilities', route: '/#capabilities' },
       { label: 'Use Cases', route: '/#usecases' },
-      { label: 'How It Works', route: '/#platform' }, // Linked to platform layer
+      { label: 'How It Works', route: '/#platform' },
       { label: 'Pricing', route: '/#pricing' },
     ],
   },
@@ -23,12 +21,12 @@ const footerLinks = [
     ],
   },
   {
-    group: 'Docs',
+    group: 'Resources',
     links: [
-      { label: 'Platform Foundations', route: '/docs/foundations' },
-      { label: 'Connector Ecosystem', route: '/docs/ecosystem' },
-      { label: 'Governance & Security', route: '/docs/security' },
-      { label: 'Deployment Options', route: '/docs/deployment' },
+      { label: 'Documentation', route: '/docs' },
+      { label: 'Security', route: '/security' },
+      { label: 'Trust Center', route: '/security' },
+      { label: 'Release Notes', route: '/blog' },
     ],
   },
   {
@@ -36,8 +34,8 @@ const footerLinks = [
     links: [
       { label: 'Privacy Policy', route: '/privacy' },
       { label: 'Terms of Service', route: '/terms' },
-      { label: 'Security', route: '/security' },
-      { label: 'Compliance', route: '/compliance' },
+      { label: 'Compliance', route: '/security' },
+      { label: 'Cookie Policy', route: '/privacy' },
     ],
   },
 ]
@@ -52,7 +50,6 @@ export default function Footer() {
   const { pathname, hash } = useLocation()
 
   const handleLinkClick = (to) => {
-    // If navigating to the exact same place (path + hash), manually scroll
     const [path, h] = to.split('#')
     const targetHash = h ? '#' + h : ''
 
@@ -67,19 +64,19 @@ export default function Footer() {
   }
 
   return (
-    <footer className="bg-navy border-t border-white/8">
-      <div className="max-w-7xl mx-auto px-6 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-10 mb-12">
+    <footer className="bg-[var(--color-navy)] text-white pt-24 pb-12">
+      <div className="max-w-[1400px] mx-auto px-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-16 mb-20">
           {/* Brand */}
-          <div className="md:col-span-1">
-            <Link to="/" onClick={() => handleLinkClick('/')} className="flex items-baseline gap-0.5 mb-3">
-              <span className="text-xl font-black text-white tracking-tight">NX</span>
-              <span className="text-xl font-black text-gold">π</span>
+          <div className="col-span-2 lg:col-span-1">
+            <Link to="/" onClick={() => handleLinkClick('/')} className="flex items-baseline gap-0.5 mb-8">
+              <span className="text-2xl font-bold text-white tracking-tighter">NX</span>
+              <span className="text-2xl font-bold text-white">π</span>
             </Link>
-            <p className="text-g500 text-xs leading-relaxed mb-4">
+            <p className="text-white/60 text-sm leading-relaxed mb-10 max-w-xs font-medium">
               Zero-Latency Intelligence for the Enterprise. Built by Negentrophi AI.
             </p>
-            <div className="flex gap-3">
+            <div className="flex gap-6">
               {socialLinks.map(({ Icon, href, label }) => (
                 <a
                   key={label}
@@ -87,15 +84,9 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="w-8 h-8 rounded-lg border flex items-center justify-center text-g400 hover:text-white hover:border-white/20 transition-all duration-200"
-                  style={{
-                    background: 'var(--glass-bg)',
-                    backdropFilter: 'var(--glass-blur)',
-                    WebkitBackdropFilter: 'var(--glass-blur)',
-                    borderColor: 'var(--glass-border)',
-                  }}
+                  className="text-white/40 hover:text-white transition-colors"
                 >
-                  <Icon size={14} />
+                  <Icon size={20} />
                 </a>
               ))}
             </div>
@@ -104,27 +95,17 @@ export default function Footer() {
           {/* Link groups */}
           {footerLinks.map(({ group, links }) => (
             <div key={group}>
-              <div className="text-xs font-bold text-g500 uppercase tracking-widest mb-4">{group}</div>
-              <ul className="space-y-2.5">
-                {links.map(({ label, href, external, route }) => (
+              <div className="text-[11px] font-bold text-white/40 uppercase tracking-widest mb-8">{group}</div>
+              <ul className="space-y-4">
+                {links.map(({ label, route }) => (
                   <li key={label}>
-                    {route ? (
-                      <Link
-                        to={route}
-                        onClick={() => handleLinkClick(route)}
-                        className="text-g500 hover:text-white text-sm transition-colors"
-                      >
-                        {label}
-                      </Link>
-                    ) : (
-                      <a
-                        href={href}
-                        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                        className="text-g500 hover:text-white text-sm transition-colors"
-                      >
-                        {label}
-                      </a>
-                    )}
+                    <Link
+                      to={route}
+                      onClick={() => handleLinkClick(route)}
+                      className="text-white/60 hover:text-white text-sm font-medium transition-colors"
+                    >
+                      {label}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -133,13 +114,21 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-white/8 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
-          <p className="text-g500 text-xs">
-            © 2026 Negentrophi AI. All rights reserved. NXπ is a product of Negentrophi Inc.
-          </p>
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 rounded-full bg-teal animate-pulse" />
-            <span className="text-xs text-g500">All systems operational</span>
+        <div className="pt-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-8">
+          <div className="flex flex-col md:flex-row items-center gap-4 md:gap-12">
+            <p className="text-white/30 text-xs font-medium">
+              © 2026 Negentrophi AI. All rights reserved.
+            </p>
+            <div className="flex items-center gap-3">
+              <div className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)] animate-pulse" />
+              <span className="text-[10px] font-bold text-white/30 uppercase tracking-widest">All systems operational</span>
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-8">
+            <Link to="/privacy" className="text-white/30 hover:text-white text-xs font-medium transition-colors">Privacy</Link>
+            <Link to="/terms" className="text-white/30 hover:text-white text-xs font-medium transition-colors">Terms</Link>
+            <Link to="/security" className="text-white/30 hover:text-white text-xs font-medium transition-colors">Security</Link>
           </div>
         </div>
       </div>

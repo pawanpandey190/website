@@ -3,7 +3,7 @@ import { Shield, Database, Share2, UserCheck, Globe, Cookie, Mail, RefreshCw } f
 import { privacyContent as c } from '../lib/pages-content'
 
 const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 24 },
+  initial: { opacity: 0, y: 20 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true },
   transition: { duration: 0.5, delay },
@@ -13,20 +13,18 @@ const useIcons = [Shield, Database, Shield, Globe, Mail, UserCheck]
 
 export default function PrivacyPage() {
   return (
-    <div className="bg-navy min-h-screen">
-
+    <div className="bg-white min-h-screen text-black pt-20">
       {/* Hero */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
-        <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
-        <div className="absolute" style={{ width: '600px', height: '600px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(5,150,105,0.12) 0%, transparent 65%)', top: '0', left: '50%', transform: 'translateX(-50%)' }} />
-        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-          <motion.div {...fadeUp()}>
+      <section className="relative pt-48 pb-32 overflow-hidden border-b border-black/5">
+        <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(rgba(0,0,0,0.1) 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
+        <div className="relative z-10 max-w-[1400px] mx-auto px-6 text-center">
+          <motion.div {...fadeUp()} className="max-w-4xl mx-auto">
             <span className="section-eyebrow">{c.hero.eyebrow}</span>
-            <h1 className="section-heading mb-6">{c.hero.headline}</h1>
-            <p className="section-subtext mb-8">{c.hero.subtext}</p>
-            <div className="flex flex-wrap justify-center gap-3">
+            <h1 className="section-heading mb-12">{c.hero.headline}</h1>
+            <p className="section-subtext mb-12">{c.hero.subtext}</p>
+            <div className="flex flex-wrap justify-center gap-6">
               {[c.hero.effectiveDate, c.hero.jurisdiction].map((chip, i) => (
-                <span key={i} className="text-xs font-medium px-3 py-1.5 rounded-full bg-teal/10 text-teal border border-teal/30">{chip}</span>
+                <span key={i} className="text-[11px] font-bold px-8 py-3 rounded-full bg-black/5 text-black/50 border border-black/10 uppercase tracking-[0.2em] font-mono">{chip}</span>
               ))}
             </div>
           </motion.div>
@@ -34,18 +32,17 @@ export default function PrivacyPage() {
       </section>
 
       {/* Scope */}
-      <section className="py-16 bg-navy2">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div className="text-center mb-10" {...fadeUp()}>
+      <section className="py-32 border-b border-black/5">
+        <div className="max-w-[1400px] mx-auto px-6">
+          <motion.div className="text-center mb-32" {...fadeUp()}>
             <span className="section-eyebrow">{c.scope.eyebrow}</span>
-            <h2 className="section-heading">{c.scope.heading}</h2>
+            <h2 className="section-heading mb-8 leading-[0.9]">{c.scope.heading}</h2>
           </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {c.scope.items.map((item, i) => (
-              <motion.div key={i} className="bg-navy3 border border-white/8 rounded-xl p-7 relative overflow-hidden" {...fadeUp(i * 0.1)}>
-                <div className="absolute top-0 left-0 right-0 h-0.5" style={{ background: item.color }} />
-                <div className="text-sm font-bold mb-3" style={{ color: item.color }}>{item.title}</div>
-                <p className="text-g400 text-sm leading-relaxed">{item.body}</p>
+              <motion.div key={i} className="bg-white border border-black/5 rounded-[2.5rem] p-12 hover:border-black/10 transition-all group shadow-[0_8px_30px_rgb(0,0,0,0.02)]" {...fadeUp(i * 0.1)}>
+                <div className="text-[11px] font-bold text-black/30 uppercase tracking-[0.3em] mb-10 pb-6 border-b border-black/5 font-mono group-hover:text-black/50 transition-colors">{item.title}</div>
+                <p className="text-zinc-500 text-sm leading-relaxed font-medium">{item.body}</p>
               </motion.div>
             ))}
           </div>
@@ -53,55 +50,56 @@ export default function PrivacyPage() {
       </section>
 
       {/* Data We Collect */}
-      <section className="py-16 bg-navy">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div className="text-center mb-10" {...fadeUp()}>
+      <section className="py-32 border-b border-black/5">
+        <div className="max-w-[1400px] mx-auto px-6">
+          <motion.div className="text-center mb-32" {...fadeUp()}>
             <span className="section-eyebrow">{c.dataTable.eyebrow}</span>
-            <h2 className="section-heading">{c.dataTable.heading}</h2>
-            <p className="section-subtext max-w-2xl mx-auto">{c.dataTable.subtext}</p>
+            <h2 className="section-heading mb-8 leading-[0.9]">{c.dataTable.heading}</h2>
+            <p className="section-subtext">{c.dataTable.subtext}</p>
           </motion.div>
-          <motion.div className="overflow-x-auto rounded-xl border border-white/8" {...fadeUp(0.1)}>
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="bg-navy3 border-b border-white/8">
-                  {['Category', 'Examples', 'Legal Basis', 'Retention'].map(h => (
-                    <th key={h} className="text-xs font-bold uppercase tracking-wider text-g500 px-4 py-3 text-left">{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {c.dataTable.rows.map((row, i) => (
-                  <tr key={i} className={i % 2 === 1 ? 'bg-navy3/30' : ''}>
-                    <td className="text-white font-medium px-4 py-3 border-b border-white/5">{row.category}</td>
-                    <td className="text-g400 px-4 py-3 border-b border-white/5">{row.examples}</td>
-                    <td className="text-g400 px-4 py-3 border-b border-white/5">{row.basis}</td>
-                    <td className="text-g400 px-4 py-3 border-b border-white/5">{row.retention}</td>
+          <motion.div className="bg-white border border-black/5 rounded-[3rem] overflow-hidden max-w-6xl mx-auto shadow-[0_40px_100px_rgba(0,0,0,0.05)]" {...fadeUp(0.1)}>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="bg-black/[0.02] border-b border-black/5">
+                    {['Category', 'Examples', 'Legal Basis', 'Retention'].map(h => (
+                      <th key={h} className="text-[11px] font-bold uppercase tracking-[0.3em] text-black/30 px-10 py-6 text-left font-mono">{h}</th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {c.dataTable.rows.map((row, i) => (
+                    <tr key={i} className="border-b border-black/5 last:border-0 hover:bg-black/[0.01] transition-colors">
+                      <td className="text-black font-bold px-10 py-8 align-top whitespace-nowrap">{row.category}</td>
+                      <td className="text-zinc-500 px-10 py-8 leading-relaxed align-top">{row.examples}</td>
+                      <td className="text-zinc-500 px-10 py-8 leading-relaxed italic align-top">{row.basis}</td>
+                      <td className="text-zinc-400 px-10 py-8 leading-relaxed align-top whitespace-nowrap">{row.retention}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </motion.div>
         </div>
       </section>
 
       {/* How We Use Data */}
-      <section className="py-16 bg-navy2">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div className="text-center mb-10" {...fadeUp()}>
+      <section className="py-24 border-b border-black/5">
+        <div className="max-w-[1400px] mx-auto px-6">
+          <motion.div className="text-center mb-16" {...fadeUp()}>
             <span className="section-eyebrow">{c.uses.eyebrow}</span>
             <h2 className="section-heading">{c.uses.heading}</h2>
           </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {c.uses.items.map((item, i) => {
               const Icon = useIcons[i]
               return (
-                <motion.div key={i} className="bg-navy3 border border-white/8 rounded-xl p-6 relative overflow-hidden" {...fadeUp(i * 0.08)}>
-                  <div className="absolute top-0 left-0 right-0 h-0.5" style={{ background: item.color }} />
-                  <div className="w-9 h-9 rounded-lg flex items-center justify-center mb-4" style={{ background: `${item.color}18` }}>
-                    <Icon size={16} style={{ color: item.color }} />
+                <motion.div key={i} className="bg-white border border-black/5 rounded-[2rem] p-10 transition-all hover:border-black/10 shadow-[0_8px_30px_rgb(0,0,0,0.02)]" {...fadeUp(i * 0.08)}>
+                  <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-8 bg-black text-white shadow-lg">
+                    <Icon size={20} />
                   </div>
-                  <div className="text-sm font-bold text-white mb-2">{item.title}</div>
-                  <p className="text-g400 text-sm leading-relaxed">{item.body}</p>
+                  <div className="text-lg font-bold text-black mb-3 tracking-tight">{item.title}</div>
+                  <p className="text-zinc-500 text-xs leading-relaxed font-medium">{item.body}</p>
                 </motion.div>
               )
             })}
@@ -110,130 +108,136 @@ export default function PrivacyPage() {
       </section>
 
       {/* Sub-processors */}
-      <section className="py-16 bg-navy">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div className="mb-8" {...fadeUp()}>
+      <section className="py-24 border-b border-black/5">
+        <div className="max-w-[1400px] mx-auto px-6">
+          <motion.div className="mb-12 text-center" {...fadeUp()}>
             <span className="section-eyebrow">{c.subprocessors.eyebrow}</span>
             <h2 className="section-heading">{c.subprocessors.heading}</h2>
             <p className="section-subtext">{c.subprocessors.subtext}</p>
           </motion.div>
-          <motion.div className="overflow-x-auto rounded-xl border border-white/8" {...fadeUp(0.1)}>
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="bg-navy3 border-b border-white/8">
-                  {['Sub-processor', 'Purpose', 'Location', 'Safeguard'].map(h => (
-                    <th key={h} className="text-xs font-bold uppercase tracking-wider text-g500 px-4 py-3 text-left">{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {c.subprocessors.rows.map((row, i) => (
-                  <tr key={i} className={i % 2 === 1 ? 'bg-navy3/30' : ''}>
-                    <td className="text-white font-medium px-4 py-3 border-b border-white/5">{row.name}</td>
-                    <td className="text-g400 px-4 py-3 border-b border-white/5">{row.purpose}</td>
-                    <td className="text-g400 px-4 py-3 border-b border-white/5">{row.location}</td>
-                    <td className="text-g400 px-4 py-3 border-b border-white/5">{row.safeguard}</td>
+          <motion.div className="bg-white border border-black/5 rounded-[3rem] overflow-hidden max-w-6xl mx-auto shadow-[0_40px_100px_rgba(0,0,0,0.05)]" {...fadeUp(0.1)}>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="bg-black/[0.02] border-b border-black/5">
+                    {['Sub-processor', 'Purpose', 'Location', 'Safeguard'].map(h => (
+                      <th key={h} className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/40 px-10 py-6 text-left font-mono">{h}</th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {c.subprocessors.rows.map((row, i) => (
+                    <tr key={i} className="border-b border-black/5 last:border-0 hover:bg-black/[0.01] transition-colors">
+                      <td className="text-black font-bold px-10 py-8">{row.name}</td>
+                      <td className="text-zinc-500 px-10 py-8">{row.purpose}</td>
+                      <td className="text-zinc-400 px-10 py-8">{row.location}</td>
+                      <td className="text-zinc-500 px-10 py-8 italic">{row.safeguard}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </motion.div>
         </div>
       </section>
 
       {/* Your Rights */}
-      <section className="py-16 bg-navy2">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div className="text-center mb-10" {...fadeUp()}>
+      <section className="py-24 border-b border-black/5">
+        <div className="max-w-[1400px] mx-auto px-6">
+          <motion.div className="text-center mb-16" {...fadeUp()}>
             <span className="section-eyebrow">{c.rights.eyebrow}</span>
             <h2 className="section-heading">{c.rights.heading}</h2>
           </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 max-w-6xl mx-auto">
             {[c.rights.gdpr, c.rights.dpdp].map((col, ci) => (
-              <motion.div key={ci} className="bg-navy3 border border-white/8 rounded-xl p-7" {...fadeUp(ci * 0.1)}>
-                <div className="text-xs font-bold uppercase tracking-widest text-cyan mb-5">{col.label}</div>
-                <ul className="space-y-3">
+              <motion.div key={ci} className="bg-white border border-black/5 rounded-[2.5rem] p-12 shadow-[0_8px_30px_rgb(0,0,0,0.02)]" {...fadeUp(ci * 0.1)}>
+                <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-8 font-mono">{col.label}</div>
+                <ul className="space-y-6">
                   {col.items.map((item, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <span className="w-5 h-5 rounded-full bg-cyan/10 border border-cyan/20 flex items-center justify-center shrink-0 mt-0.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-cyan" />
+                    <li key={i} className="flex items-start gap-4">
+                      <div className="w-1.5 h-1.5 rounded-full bg-black mt-2.5 shrink-0 opacity-20" />
+                      <span className="text-zinc-500 text-sm leading-relaxed font-medium">
+                        {item.title} <span className="text-zinc-400 ml-2 font-mono text-xs">({item.ref})</span>
                       </span>
-                      <span className="text-g400 text-sm">{item.title} <span className="text-g500">({item.ref})</span></span>
                     </li>
                   ))}
                 </ul>
               </motion.div>
             ))}
           </div>
-          <motion.div className="bg-navy3 border border-teal/20 rounded-xl p-5 flex items-center gap-4" {...fadeUp(0.2)}>
-            <Mail size={18} className="text-teal shrink-0" />
-            <span className="text-g400 text-sm">To exercise your rights, email <a href={`mailto:${c.rights.contact}`} className="text-teal hover:underline">{c.rights.contact}</a>. {c.rights.responseTime}</span>
+          <motion.div className="bg-black text-white rounded-[2rem] p-10 flex items-center gap-8 max-w-4xl mx-auto shadow-2xl" {...fadeUp(0.2)}>
+            <Mail size={32} className="text-white/40 shrink-0" />
+            <span className="text-white/70 text-base font-medium">
+              To exercise your rights, email <a href={`mailto:${c.rights.contact}`} className="text-white hover:underline font-bold decoration-white/30 underline-offset-4">{c.rights.contact}</a>. {c.rights.responseTime}
+            </span>
           </motion.div>
         </div>
       </section>
 
       {/* International Transfers */}
-      <section className="py-16 bg-navy">
+      <section className="py-24 border-b border-black/5">
         <div className="max-w-4xl mx-auto px-6">
-          <motion.div className="bg-navy2 border border-white/8 rounded-xl p-8" {...fadeUp()}>
-            <span className="section-eyebrow">{c.transfers.eyebrow}</span>
-            <h2 className="text-xl font-bold text-white mb-4">{c.transfers.heading}</h2>
-            <p className="text-g400 text-sm leading-relaxed">{c.transfers.body}</p>
+          <motion.div className="bg-black text-white rounded-[2.5rem] p-12 shadow-2xl" {...fadeUp()}>
+            <div className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em] mb-8 font-mono">{c.transfers.eyebrow}</div>
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 tracking-tight leading-[1]">{c.transfers.heading}</h2>
+            <p className="text-white/60 text-base leading-relaxed font-medium">{c.transfers.body}</p>
           </motion.div>
         </div>
       </section>
 
       {/* Cookies */}
-      <section className="py-16 bg-navy2">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div className="mb-8" {...fadeUp()}>
+      <section className="py-24 border-b border-black/5">
+        <div className="max-w-[1400px] mx-auto px-6">
+          <motion.div className="mb-12 text-center" {...fadeUp()}>
             <span className="section-eyebrow">{c.cookies.eyebrow}</span>
             <h2 className="section-heading">{c.cookies.heading}</h2>
           </motion.div>
-          <motion.div className="overflow-x-auto rounded-xl border border-white/8 mb-4" {...fadeUp(0.1)}>
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="bg-navy3 border-b border-white/8">
-                  {['Cookie', 'Type', 'Purpose', 'Duration'].map(h => (
-                    <th key={h} className="text-xs font-bold uppercase tracking-wider text-g500 px-4 py-3 text-left">{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {c.cookies.rows.map((row, i) => (
-                  <tr key={i} className={i % 2 === 1 ? 'bg-navy3/30' : ''}>
-                    <td className="text-white font-mono text-xs px-4 py-3 border-b border-white/5">{row.name}</td>
-                    <td className="text-g400 px-4 py-3 border-b border-white/5">{row.type}</td>
-                    <td className="text-g400 px-4 py-3 border-b border-white/5">{row.purpose}</td>
-                    <td className="text-g400 px-4 py-3 border-b border-white/5">{row.duration}</td>
+          <motion.div className="bg-white border border-black/5 rounded-[3rem] overflow-hidden max-w-6xl mx-auto mb-10 shadow-[0_40px_100px_rgba(0,0,0,0.05)]" {...fadeUp(0.1)}>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="bg-black/[0.02] border-b border-black/5">
+                    {['Cookie', 'Type', 'Purpose', 'Duration'].map(h => (
+                      <th key={h} className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/40 px-10 py-6 text-left font-mono">{h}</th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {c.cookies.rows.map((row, i) => (
+                    <tr key={i} className="border-b border-black/5 last:border-0 hover:bg-black/[0.01] transition-colors">
+                      <td className="text-black font-mono text-xs px-10 py-8">{row.name}</td>
+                      <td className="text-zinc-500 px-10 py-8">{row.type}</td>
+                      <td className="text-zinc-500 px-10 py-8 leading-relaxed">{row.purpose}</td>
+                      <td className="text-zinc-400 px-10 py-8 font-mono text-xs">{row.duration}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </motion.div>
-          <p className="text-g500 text-xs">{c.cookies.optOut}</p>
+          <p className="text-zinc-400 text-xs text-center font-medium font-mono">{c.cookies.optOut}</p>
         </div>
       </section>
 
       {/* Contact */}
-      <section className="py-16 bg-navy">
+      <section className="py-24 border-b border-black/5">
         <div className="max-w-4xl mx-auto px-6">
-          <motion.div className="bg-navy2 border border-white/8 rounded-xl p-8" {...fadeUp()}>
-            <span className="section-eyebrow">{c.contact.eyebrow}</span>
-            <h2 className="text-xl font-bold text-white mb-6">{c.contact.heading}</h2>
-            <div className="space-y-3">
+          <motion.div className="bg-white border border-black/5 rounded-[2.5rem] p-12 shadow-[0_8px_30px_rgb(0,0,0,0.02)]" {...fadeUp()}>
+            <div className="text-[10px] font-bold text-black/40 uppercase tracking-[0.2em] mb-10 font-mono">{c.contact.eyebrow}</div>
+            <h2 className="text-2xl font-bold text-black mb-10 tracking-tight leading-[1]">{c.contact.heading}</h2>
+            <div className="space-y-6">
               {[
                 { label: 'Privacy Officer', value: c.contact.privacyEmail, href: `mailto:${c.contact.privacyEmail}` },
-                { label: 'Grievance (DPDP Act)', value: c.contact.grievanceOfficer },
-                { label: 'Supervisory Authority', value: c.contact.dpa },
-                { label: 'Registered Address', value: c.contact.address },
+                { label: 'Grievance', value: c.contact.grievanceOfficer },
+                { label: 'Authority', value: c.contact.dpa },
+                { label: 'Address', value: c.contact.address },
               ].map(({ label, value, href }) => (
-                <div key={label} className="flex flex-col sm:flex-row sm:gap-4 border-b border-white/5 pb-3">
-                  <span className="text-xs font-bold uppercase tracking-wider text-g500 sm:w-48 shrink-0">{label}</span>
+                <div key={label} className="flex flex-col sm:flex-row sm:gap-16 border-b border-black/5 pb-6 last:border-0">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-black/30 sm:w-48 shrink-0 font-mono">{label}</span>
                   {href ? (
-                    <a href={href} className="text-teal text-sm hover:underline">{value}</a>
+                    <a href={href} className="text-black text-sm font-bold hover:underline decoration-black/20 underline-offset-4">{value}</a>
                   ) : (
-                    <span className="text-g400 text-sm">{value}</span>
+                    <span className="text-zinc-500 text-sm font-medium leading-relaxed">{value}</span>
                   )}
                 </div>
               ))}
@@ -243,18 +247,17 @@ export default function PrivacyPage() {
       </section>
 
       {/* Changes */}
-      <section className="py-16 bg-navy2">
+      <section className="py-24 pb-48">
         <div className="max-w-4xl mx-auto px-6">
-          <motion.div className="bg-navy3 border border-white/8 rounded-xl p-8 flex gap-5" {...fadeUp()}>
-            <RefreshCw size={20} className="text-gold shrink-0 mt-0.5" />
+          <motion.div className="bg-black text-white rounded-[2.5rem] p-12 flex gap-10 items-center shadow-2xl" {...fadeUp()}>
+            <RefreshCw size={40} className="text-white/20 shrink-0" />
             <div>
-              <h3 className="text-white font-bold mb-2">{c.changes.heading}</h3>
-              <p className="text-g400 text-sm leading-relaxed">{c.changes.body}</p>
+              <h3 className="text-xl font-bold text-white mb-3 tracking-tight">{c.changes.heading}</h3>
+              <p className="text-white/60 text-base leading-relaxed font-medium">{c.changes.body}</p>
             </div>
           </motion.div>
         </div>
       </section>
-
     </div>
   )
 }

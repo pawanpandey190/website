@@ -1,87 +1,57 @@
 import { motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
 import { solution } from '../lib/content'
-
-const stepColors = ['#6D28D9', '#F59E0B', '#0891B2', '#059669']
 
 export default function Solution() {
   return (
-    <section className="py-24 bg-navy2 relative overflow-hidden">
+    <section id="solution" className="py-40 bg-white relative overflow-hidden border-b border-black/5">
       {/* Subtle dot grid */}
       <div
-        className="absolute inset-0 opacity-40"
+        className="absolute inset-0 opacity-10 pointer-events-none"
         style={{
-          backgroundImage: 'radial-gradient(var(--dot-grid-color, rgba(255,255,255,0.025)) 1px, transparent 1px)',
-          backgroundSize: '24px 24px',
+          backgroundImage: 'radial-gradient(rgba(0,0,0,0.1) 1px, transparent 1px)',
+          backgroundSize: '32px 32px',
         }}
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6">
         <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 24 }}
+          className="mb-32 text-center"
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="section-eyebrow">{solution.eyebrow}</span>
-          <h2 className="section-heading max-w-3xl mx-auto mb-4">{solution.heading}</h2>
-          <p className="section-subtext max-w-xl mx-auto">{solution.subtext}</p>
+          <div className="text-[10px] font-bold text-black/30 uppercase tracking-[0.3em] mb-6">{solution.eyebrow}</div>
+          <h2 className="text-4xl md:text-5xl lg:text-7xl font-bold text-black tracking-tight mb-10 max-w-5xl mx-auto leading-[0.9]">{solution.heading}</h2>
+          <p className="text-xl text-zinc-500 font-medium max-w-3xl mx-auto">{solution.subtext}</p>
         </motion.div>
 
         {/* Pipeline steps */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 relative">
-          {/* Connecting line (desktop) */}
-          <div className="absolute hidden lg:block top-8 left-[12.5%] right-[12.5%] h-px bg-gradient-to-r from-purple via-gold via-cyan to-teal opacity-30" />
-
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {solution.steps.map((step, i) => (
             <motion.div
               key={i}
-              className="relative"
-              initial={{ opacity: 0, y: 24 }}
+              className="p-12 rounded-[2.5rem] bg-white border border-black/5 hover:border-black/10 transition-all duration-300 group shadow-[0_8px_30px_rgb(0,0,0,0.02)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.05)]"
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.15 }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
             >
-              <div
-                className="rounded-xl p-6 h-full transition-all duration-300"
-                style={{
-                  background: 'var(--surface-1)',
-                  border: '1px solid var(--glass-border)',
-                  boxShadow: 'var(--shadow-card)',
-                }}
-              >
-                {/* Step number + arrow */}
-                <div className="flex items-center justify-between mb-4">
-                  <div
-                    className="w-10 h-10 rounded-lg flex items-center justify-center text-sm font-black"
-                    style={{
-                      background: `${stepColors[i]}20`,
-                      color: stepColors[i],
-                      border: `1px solid ${stepColors[i]}40`,
-                    }}
-                  >
-                    {step.id}
-                  </div>
-                  {i < solution.steps.length - 1 && (
-                    <ArrowRight size={16} className="text-g600 hidden lg:block" />
-                  )}
+              <div className="flex items-center gap-4 mb-12">
+                <div className="text-sm font-bold text-black/20 border border-black/10 rounded-lg w-12 h-12 flex items-center justify-center font-mono group-hover:text-black group-hover:border-black/30 transition-colors">
+                  {step.id}
                 </div>
-
-                {/* Label badge */}
-                <div
-                  className="inline-block text-xs font-bold tracking-widest uppercase px-2 py-0.5 rounded mb-3"
-                  style={{
-                    color: stepColors[i],
-                    background: `${stepColors[i]}15`,
-                  }}
-                >
+                <div className="text-[10px] font-bold text-black/30 tracking-[0.2em] uppercase font-mono">
                   {step.label}
                 </div>
-
-                <h3 className="text-base font-bold mb-2" style={{ color: 'var(--color-text)' }}>{step.title}</h3>
-                <p className="text-g400 text-sm leading-relaxed">{step.body}</p>
               </div>
+
+              <h3 className="text-2xl font-bold text-black mb-4 tracking-tight">
+                {step.title}
+              </h3>
+              <p className="text-zinc-500 text-sm leading-relaxed font-medium">
+                {step.body}
+              </p>
             </motion.div>
           ))}
         </div>

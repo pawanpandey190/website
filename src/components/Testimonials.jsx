@@ -1,64 +1,46 @@
 import { motion } from 'framer-motion'
 import { testimonials } from '../lib/content'
 
-const stars = '★★★★★'
-
 export default function Testimonials() {
   return (
-    <section className="py-24 bg-navy2">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="py-40 bg-zinc-50 border-b border-black/5">
+      <div className="max-w-[1400px] mx-auto px-6">
         <motion.div
-          className="text-center mb-14"
-          initial={{ opacity: 0, y: 24 }}
+          className="text-center mb-32"
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
           <span className="section-eyebrow">Customer Stories</span>
-          <h2 className="section-heading max-w-2xl mx-auto mb-4">
+          <h2 className="section-heading mb-8 leading-[0.9]">
             Deployed in production. Trusted by enterprise teams.
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {testimonials.map((t, i) => (
             <motion.div
               key={i}
-              className="bg-navy3 border border-white/8 rounded-xl p-6 flex flex-col relative overflow-hidden"
-              style={{ boxShadow: 'var(--shadow-card)' }}
-              initial={{ opacity: 0, y: 24 }}
+              className="bg-white border border-black/5 rounded-[2.5rem] p-12 flex flex-col hover:border-black/10 transition-all group shadow-[0_8px_30px_rgb(0,0,0,0.02)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.05)]"
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.12 }}
-              whileHover={{ y: -4, transition: { duration: 0.2 } }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
             >
-              {/* Decorative quote mark */}
-              <div
-                className="absolute top-3 right-4 text-6xl font-black leading-none select-none"
-                style={{ color: `${t.color}10`, fontFamily: 'Georgia, serif' }}
-              >
-                "
-              </div>
-
-              {/* Stars */}
-              <div className="text-gold text-sm mb-4 tracking-wider">{stars}</div>
-
               {/* Quote */}
-              <p className="text-g400 text-sm leading-relaxed italic flex-1 mb-6">
+              <p className="text-black text-lg leading-relaxed font-medium flex-1 mb-12 italic opacity-70">
                 "{t.quote}"
               </p>
 
               {/* Author */}
-              <div className="flex items-center gap-3 border-t border-white/8 pt-4">
-                <div
-                  className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-black text-white flex-shrink-0"
-                  style={{ background: t.color }}
-                >
+              <div className="flex items-center gap-6 border-t border-black/5 pt-10">
+                <div className="w-14 h-14 rounded-full bg-black text-white flex items-center justify-center font-bold text-sm shadow-lg">
                   {t.initials}
                 </div>
                 <div>
-                  <div className="text-sm font-bold text-white">{t.name}</div>
-                  <div className="text-xs text-g500 mt-0.5">{t.role}</div>
+                  <div className="text-lg font-bold text-black tracking-tight">{t.name}</div>
+                  <div className="text-[11px] font-bold text-black/30 uppercase tracking-[0.2em] mt-1 font-mono">{t.role}</div>
                 </div>
               </div>
             </motion.div>
@@ -67,31 +49,24 @@ export default function Testimonials() {
 
         {/* Metrics strip */}
         <motion.div
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12"
+          className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-24"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.4 }}
         >
           {[
-            { n: '< 500ms', l: 'Average RAG retrieval time' },
-            { n: '99.9%', l: 'Platform uptime SLA' },
-            { n: '10x', l: 'Faster than manual analysis' },
-            { n: 'SOC 2', l: 'Compliance-ready architecture' },
+            { n: '< 500ms', l: 'RAG Retrieval' },
+            { n: '99.9%', l: 'Uptime SLA' },
+            { n: '10x', l: 'Efficiency' },
+            { n: 'SOC 2', l: 'Compliance' },
           ].map((m, i) => (
             <div
               key={i}
-              className="rounded-xl p-5 text-center"
-              style={{
-                background: 'var(--glass-bg)',
-                backdropFilter: 'var(--glass-blur)',
-                WebkitBackdropFilter: 'var(--glass-blur)',
-                border: '1px solid var(--glass-border)',
-                boxShadow: 'var(--shadow-card)',
-              }}
+              className="bg-white border border-black/5 rounded-3xl p-12 text-center hover:border-black/10 transition-all group shadow-sm hover:shadow-md"
             >
-              <div className="text-2xl font-black text-gold mb-1">{m.n}</div>
-              <div className="text-xs text-g500 font-medium">{m.l}</div>
+              <div className="text-5xl font-bold text-black mb-4 tracking-tighter group-hover:scale-110 transition-transform">{m.n}</div>
+              <div className="text-[11px] font-bold text-black/30 uppercase tracking-[0.3em] font-mono">{m.l}</div>
             </div>
           ))}
         </motion.div>

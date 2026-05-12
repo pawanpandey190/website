@@ -4,92 +4,64 @@ import { pricing } from '../lib/content'
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="py-24">
-      <div className="max-w-7xl mx-auto px-6">
+    <section id="pricing" className="py-40 bg-white border-b border-black/5">
+      <div className="max-w-[1400px] mx-auto px-6">
         <motion.div
-          className="text-center mb-14"
-          initial={{ opacity: 0, y: 24 }}
+          className="text-center mb-32"
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
           <span className="section-eyebrow">Pricing</span>
-          <h2 className="section-heading max-w-2xl mx-auto mb-4">
+          <h2 className="section-heading mb-8 leading-[0.9]">
             Straightforward pricing for every scale
           </h2>
-          <p className="section-subtext max-w-xl mx-auto">
+          <p className="section-subtext">
             From first proof-of-concept to full enterprise deployment. No hidden model fees — you pay for NXπ, you bring your own API keys.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {pricing.map((tier, i) => (
             <motion.div
               key={i}
-              className={`rounded-2xl overflow-hidden flex flex-col ${
-                tier.highlight
-                  ? 'border-2 border-gold relative'
-                  : 'border border-white/8'
-              }`}
-              style={{
-                background: tier.highlight ? 'var(--navy2)' : 'var(--navy)',
-                boxShadow: tier.highlight ? 'var(--glow-gold)' : 'var(--shadow-card)',
-              }}
-              initial={{ opacity: 0, y: 24 }}
+              className={`p-1 rounded-[2.5rem] transition-all duration-500 ${tier.highlight ? 'bg-black shadow-[0_40px_80px_rgba(0,0,0,0.2)]' : 'bg-black/5 shadow-[0_8px_30px_rgb(0,0,0,0.02)] hover:bg-black/10'}`}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.12 }}
-              whileHover={{ y: -4, transition: { duration: 0.2 } }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
             >
-              {/* Popular badge */}
-              {tier.highlight && (
-                <div className="bg-gold text-navy text-xs font-black text-center py-1.5 tracking-widest uppercase">
-                  Most Popular
+              <div className={`rounded-[2.4rem] p-12 h-full flex flex-col group transition-all ${tier.highlight ? 'bg-black' : 'bg-white'}`}>
+                <div className={`text-[11px] font-bold uppercase tracking-[0.3em] mb-8 font-mono ${tier.highlight ? 'text-white/40' : 'text-black/30'}`}>
+                  {tier.tier}
                 </div>
-              )}
-
-              <div className="p-7 flex flex-col flex-1">
-                {/* Tier header */}
-                <div className="mb-6">
-                  <div className="text-xs font-bold text-g500 uppercase tracking-widest mb-2">
-                    {tier.tier}
-                  </div>
-                  <div className="flex items-baseline gap-1 mb-2">
-                    <span className={`text-4xl font-black ${tier.highlight ? 'text-gold' : 'text-white'}`}>
-                      {tier.price}
-                    </span>
-                    {tier.period && (
-                      <span className="text-g500 text-sm">{tier.period}</span>
-                    )}
-                  </div>
-                  <p className="text-g400 text-sm leading-relaxed">{tier.desc}</p>
+                
+                <div className="flex items-baseline gap-3 mb-10">
+                  <span className={`text-6xl font-bold tracking-tighter ${tier.highlight ? 'text-white' : 'text-black'}`}>
+                    {tier.price}
+                  </span>
+                  {tier.period && (
+                    <span className={`text-base font-medium ${tier.highlight ? 'text-white/40' : 'text-black/30'}`}>{tier.period}</span>
+                  )}
                 </div>
+                
+                <p className={`text-base leading-relaxed mb-16 flex-1 font-medium ${tier.highlight ? 'text-white/60' : 'text-zinc-500'}`}>
+                  {tier.desc}
+                </p>
 
-                {/* Features */}
-                <div className="space-y-3 flex-1 mb-8">
+                <div className="space-y-8 mb-20">
                   {tier.features.map((feature, j) => (
-                    <div key={j} className="flex items-start gap-2.5">
-                      <CheckCircle2
-                        size={15}
-                        className="flex-shrink-0 mt-0.5"
-                        style={{ color: tier.highlight ? '#F59E0B' : '#059669' }}
-                      />
-                      <span className="text-sm text-g400">{feature}</span>
+                    <div key={j} className="flex items-start gap-6">
+                      <CheckCircle2 size={20} className={`mt-1 shrink-0 ${tier.highlight ? 'text-white' : 'text-black'}`} />
+                      <span className={`text-base leading-relaxed font-medium ${tier.highlight ? 'text-white/60' : 'text-zinc-500'}`}>{feature}</span>
                     </div>
                   ))}
                 </div>
 
-                {/* CTA */}
                 <a
                   href="#cta"
-                  className={`w-full text-center py-3 rounded-xl text-sm font-bold transition-all duration-300 ${
-                    tier.highlight
-                      ? 'bg-gold text-navy hover:bg-goldL'
-                      : 'border border-white/15 text-white hover:bg-white/5'
-                  }`}
-                  style={tier.highlight ? {
-                    boxShadow: '0 0 18px rgba(245,158,11,0.30)',
-                  } : {}}
+                  className={tier.highlight ? 'bg-white text-black py-5 rounded-full font-bold text-sm tracking-widest uppercase hover:bg-zinc-200 transition-all text-center shadow-[0_10px_20px_rgba(255,255,255,0.1)]' : 'bg-black text-white py-5 rounded-full font-bold text-sm tracking-widest uppercase hover:bg-zinc-800 transition-all text-center shadow-[0_10px_20px_rgba(0,0,0,0.1)]'}
                 >
                   {tier.cta}
                 </a>
@@ -99,7 +71,7 @@ export default function Pricing() {
         </div>
 
         <motion.p
-          className="text-center text-g500 text-sm mt-8"
+          className="text-center text-black/20 text-[11px] font-bold mt-20 tracking-[0.2em] uppercase font-mono"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
