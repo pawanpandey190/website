@@ -667,12 +667,10 @@ export const securityContent = {
     eyebrow: 'Infrastructure',
     heading: 'Infrastructure Security Controls',
     items: [
-      { title: 'Cloud Infrastructure', body: 'Hosted on AWS ap-south-1 (Mumbai) within a private VPC. No database or internal services are directly reachable from the public internet.', color: '#6D28D9' },
-      { title: 'Encryption at Rest', body: 'AES-256 encryption applied to all stored data, including vector embeddings, document stores, and database backups.', color: '#0891B2' },
-      { title: 'Encryption in Transit', body: 'TLS 1.2+ enforced on all endpoints. HSTS preloading active. No plaintext API traffic is accepted.', color: '#059669' },
-      { title: 'Network Controls', body: 'Web Application Firewall (WAF) in front of all public endpoints. DDoS protection and rate limiting enforced per IP and per API key.', color: '#F59E0B' },
-      { title: 'Secrets Management', body: 'All credentials and API keys stored in AWS Secrets Manager. Never stored in environment files, source code, or CI/CD logs.', color: '#0891B2' },
-      { title: 'Patch Management', body: 'OS and dependency patches applied within 30 days of release. Critical security patches applied within 72 hours.', color: '#6D28D9' },
+      { title: 'Hybrid Deployment Architecture', body: 'Support for both VPC-resident Cloud (AWS/Azure/GCP) and 100% Air-gapped On-Premise infrastructure. Total control over data residency.', color: '#6D28D9' },
+      { title: 'Full-Spectrum Encryption', body: 'AES-256 encryption at rest and TLS 1.3 in transit. Every signal, embedding, and document is secured with enterprise-grade cryptographic standards.', color: '#0891B2' },
+      { title: 'Perimeter & Network Control', body: 'Web Application Firewall (WAF), DDoS protection, and rate limiting. No internal services or databases are reachable from the public internet.', color: '#059669' },
+      { title: 'Secure Identity & Secrets', body: 'Unified SSO with hardware MFA. All API keys and credentials managed via AWS Secrets Manager with zero standing production access.', color: '#F59E0B' },
     ],
   },
   isolation: {
@@ -935,22 +933,26 @@ export const docsContent = {
         {
           icon: 'building',
           title: 'Enterprise Teams',
-          body: 'Internal AI copilots, knowledge bases, workflow automation, and governance compliance. Replace fragmented SaaS tools with one governed platform.'
+          body: 'Internal AI copilots, knowledge bases, workflow automation, and governance compliance. Replace fragmented SaaS tools with one governed platform.',
+          image: '/images/audience_enterprise_teams_1778583542031.png'
         },
         {
           icon: 'code',
           title: 'Development & Engineering Teams',
-          body: 'LLM experimentation, agent prototyping, MCP integration, Python/Bash/JS code execution in sandboxed environments.'
+          body: 'LLM experimentation, agent prototyping, MCP integration, Python/Bash/JS code execution in sandboxed environments.',
+          image: '/images/audience_dev_teams_1778583569662.png'
         },
         {
           icon: 'activity',
           title: 'Operations & Finance Teams',
-          body: 'Scheduled AI tasks, webhook-driven automation, multi-agent reporting pipelines, and chargeback with internal pricing tiers.'
+          body: 'Scheduled AI tasks, webhook-driven automation, multi-agent reporting pipelines, and chargeback with internal pricing tiers.',
+          image: '/images/audience_ops_finance_1778583591173.png'
         },
         {
           icon: 'shield',
           title: 'Platform & Security Teams',
-          body: 'Self-hosted AI infrastructure with full control over data residency, model access, audit trails, and OWASP-aware security policies.'
+          body: 'Self-hosted AI infrastructure with full control over data residency, model access, audit trails, and OWASP-aware security policies.',
+          image: '/images/audience_security_platform_1778583614739.png'
         }
       ]
     },
