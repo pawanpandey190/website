@@ -13,18 +13,28 @@ const useIcons = [Shield, Database, Shield, Globe, Mail, UserCheck]
 
 export default function PrivacyPage() {
   return (
-    <div className="bg-white min-h-screen text-black pt-20">
+    <div className="bg-white min-h-screen text-black">
       {/* Hero */}
-      <section className="relative pt-48 pb-32 overflow-hidden border-b border-black/5">
-        <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(rgba(0,0,0,0.1) 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
-        <div className="relative z-10 max-w-[1400px] mx-auto px-6 text-center">
+      <section className="relative pt-48 pb-32 overflow-hidden bg-[var(--color-navy)]">
+        {/* Concentric Circle Pattern (Boomi-style) */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[1200px] pointer-events-none opacity-20">
+          {[1, 2, 3, 4, 5].map((i) => (
+            <div 
+              key={i}
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border border-white/10 rounded-full"
+              style={{ width: i * 250, height: i * 250 }}
+            />
+          ))}
+        </div>
+        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
+        <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-20 text-center">
           <motion.div {...fadeUp()} className="max-w-4xl mx-auto">
-            <span className="section-eyebrow">{c.hero.eyebrow}</span>
-            <h1 className="section-heading mb-12">{c.hero.headline}</h1>
-            <p className="section-subtext mb-12">{c.hero.subtext}</p>
+            <span className="text-[11px] font-bold text-[var(--boomi-blue)] tracking-[0.2em] uppercase mb-6 block">{c.hero.eyebrow}</span>
+            <h1 className="text-4xl md:text-7xl font-bold text-white tracking-tighter mb-12 leading-[0.9]">{c.hero.headline}</h1>
+            <p className="text-lg text-white/60 font-medium max-w-2xl mx-auto leading-relaxed mb-12">{c.hero.subtext}</p>
             <div className="flex flex-wrap justify-center gap-6">
               {[c.hero.effectiveDate, c.hero.jurisdiction].map((chip, i) => (
-                <span key={i} className="text-[11px] font-bold px-8 py-3 rounded-full bg-black/5 text-black/50 border border-black/10 uppercase tracking-[0.2em] font-mono">{chip}</span>
+                <span key={i} className="text-[11px] font-bold px-8 py-3 rounded-full bg-white/5 text-white/50 border border-white/10 uppercase tracking-[0.2em] font-mono">{chip}</span>
               ))}
             </div>
           </motion.div>
@@ -50,7 +60,7 @@ export default function PrivacyPage() {
       </section>
 
       {/* Data We Collect */}
-      <section className="py-32 border-b border-black/5">
+      <section className="py-32 bg-zinc-50 border-y border-black/5">
         <div className="max-w-[1400px] mx-auto px-6">
           <motion.div className="text-center mb-32" {...fadeUp()}>
             <span className="section-eyebrow">{c.dataTable.eyebrow}</span>
@@ -108,7 +118,7 @@ export default function PrivacyPage() {
       </section>
 
       {/* Sub-processors */}
-      <section className="py-24 border-b border-black/5">
+      <section className="py-24 bg-zinc-50 border-y border-black/5">
         <div className="max-w-[1400px] mx-auto px-6">
           <motion.div className="mb-12 text-center" {...fadeUp()}>
             <span className="section-eyebrow">{c.subprocessors.eyebrow}</span>
@@ -165,8 +175,8 @@ export default function PrivacyPage() {
               </motion.div>
             ))}
           </div>
-          <motion.div className="bg-black text-white rounded-[2rem] p-10 flex items-center gap-8 max-w-4xl mx-auto shadow-2xl" {...fadeUp(0.2)}>
-            <Mail size={32} className="text-white/40 shrink-0" />
+          <motion.div className="bg-[var(--color-navy)] text-white rounded-[2rem] p-10 flex items-center gap-8 max-w-4xl mx-auto shadow-2xl" {...fadeUp(0.2)}>
+            <Mail size={32} className="text-[var(--boomi-blue)] shrink-0 opacity-40" />
             <span className="text-white/70 text-base font-medium">
               To exercise your rights, email <a href={`mailto:${c.rights.contact}`} className="text-white hover:underline font-bold decoration-white/30 underline-offset-4">{c.rights.contact}</a>. {c.rights.responseTime}
             </span>
@@ -175,9 +185,9 @@ export default function PrivacyPage() {
       </section>
 
       {/* International Transfers */}
-      <section className="py-24 border-b border-black/5">
+      <section className="py-24 bg-zinc-50 border-y border-black/5">
         <div className="max-w-4xl mx-auto px-6">
-          <motion.div className="bg-black text-white rounded-[2.5rem] p-12 shadow-2xl" {...fadeUp()}>
+          <motion.div className="bg-[var(--color-navy)] text-white rounded-[2.5rem] p-12 shadow-2xl" {...fadeUp()}>
             <div className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em] mb-8 font-mono">{c.transfers.eyebrow}</div>
             <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 tracking-tight leading-[1]">{c.transfers.heading}</h2>
             <p className="text-white/60 text-base leading-relaxed font-medium">{c.transfers.body}</p>
@@ -220,7 +230,7 @@ export default function PrivacyPage() {
       </section>
 
       {/* Contact */}
-      <section className="py-24 border-b border-black/5">
+      <section className="py-24 bg-zinc-50 border-y border-black/5">
         <div className="max-w-4xl mx-auto px-6">
           <motion.div className="bg-white border border-black/5 rounded-[2.5rem] p-12 shadow-[0_8px_30px_rgb(0,0,0,0.02)]" {...fadeUp()}>
             <div className="text-[10px] font-bold text-black/40 uppercase tracking-[0.2em] mb-10 font-mono">{c.contact.eyebrow}</div>

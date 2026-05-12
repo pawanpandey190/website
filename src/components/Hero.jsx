@@ -5,6 +5,17 @@ import { hero } from '../lib/content'
 export default function Hero() {
   return (
     <section className="relative min-h-[90vh] flex flex-col justify-center items-center pb-20 pt-32 overflow-hidden bg-[var(--color-navy)]">
+      {/* Concentric Circle Pattern (Boomi-style) */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[1200px] pointer-events-none opacity-20 z-0">
+        {[1, 2, 3, 4, 5].map((i) => (
+          <div 
+            key={i}
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border border-white/10 rounded-full"
+            style={{ width: i * 250, height: i * 250 }}
+          />
+        ))}
+      </div>
+
       {/* Boomi-style subtle gradient glow */}
       <div className="absolute inset-0 z-0 overflow-hidden flex justify-center items-center pointer-events-none">
         <div className="w-[1200px] h-[800px] bg-[var(--boomi-blue)]/20 rounded-full blur-[120px]" />

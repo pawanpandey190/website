@@ -400,6 +400,173 @@ export const moreThanPlatform = {
   ]
 }
 
+export const platformPage = {
+  hero: {
+    eyebrow: 'The Boomi-Inspired Enterprise Architecture',
+    heading: 'The NXπ Enterprise Platform',
+    subtext: 'A unified synaptic protocol designed to connect, mobilize, and govern your global enterprise with autonomous reasoning.',
+    primaryCTA: 'Watch platform demo',
+    secondaryCTA: 'Explore documentation'
+  },
+  trustLogos: [
+    { name: 'Global Tech', logo: 'https://cdn.worldvectorlogo.com/logos/google-2015.svg' },
+    { name: 'Secure Systems', logo: 'https://cdn.worldvectorlogo.com/logos/cisco-2.svg' },
+    { name: 'Enterprise Data', logo: 'https://cdn.worldvectorlogo.com/logos/snowflake-1.svg' },
+    { name: 'App Network', logo: 'https://cdn.worldvectorlogo.com/logos/salesforce-2.svg' },
+    { name: 'Cloud Infra', logo: 'https://cdn.worldvectorlogo.com/logos/aws-2.svg' }
+  ],
+  pillars: [
+    {
+      tag: 'UNIVERSAL CONNECTIVITY',
+      title: 'Connect everything, everywhere.',
+      stat: '400+',
+      statLabel: 'Enterprise Connectors',
+      body: 'Break down data silos with the world\'s most flexible synaptic protocol. NXπ connects your legacy ERPs, modern SaaS, and on-prem databases into a single reasoning fabric.',
+      color: 'from-blue-600 to-indigo-600'
+    },
+    {
+      tag: 'AUTONOMOUS MOBILITY',
+      title: 'Mobilize agents at scale.',
+      stat: '10ms',
+      statLabel: 'Decision Latency',
+      body: 'Deploy specialized reasoning agents that act on your behalf. From complex SQL extractions to multi-app workflow orchestration, NXπ moves at the speed of thought.',
+      color: 'from-purple-600 to-pink-600'
+    },
+    {
+      tag: 'UNIVERSAL OVERSIGHT',
+      title: 'Govern with total transparency.',
+      stat: '100%',
+      statLabel: 'Audit Visibility',
+      body: 'Every reasoning step is logged, verified, and audited. With SOC 2 Type II and FedRAMP readiness, NXπ provides the security the world\'s largest enterprises demand.',
+      color: 'from-emerald-600 to-teal-600'
+    }
+  ],
+  architecture: {
+    title: 'The Synaptic Stack',
+    subtitle: 'A layered approach to autonomous intelligence.',
+    layers: [
+      { name: 'Secure Runtime', desc: 'Encrypted execution environment for synaptic threads.', color: '#072B55' },
+      { name: 'Data Readiness', desc: 'Real-time ingestion and semantic mapping of enterprise signals.', color: '#104484' },
+      { name: 'Reasoning Engine', desc: 'Decentralized protocol for multi-step autonomous logic.', color: '#1E6BB8' },
+      { name: 'Action Gateway', desc: 'Unified API for executing decisions across 400+ apps.', color: '#4B4FE2' }
+    ],
+    processes: ['Order-to-Cash', 'Procure-to-Pay', 'Employee Onboarding', 'Risk Mitigation']
+  },
+  security: {
+    eyebrow: 'TRUSTED BY THE BEST',
+    heading: 'Security & Compliance',
+    comparison: [
+      { feature: 'Encryption at Rest & Transit', nxpi: true, legacy: true },
+      { feature: 'Decentralized Reasoning', nxpi: true, legacy: false },
+      { feature: 'Autonomous Handshake Protocol', nxpi: true, legacy: false },
+      { feature: 'On-Prem / VPC Deployment', nxpi: true, legacy: 'Limited' },
+      { feature: 'Zero-Data Retention Policy', nxpi: true, legacy: false }
+    ]
+  },
+  detailedFeatures: [
+    {
+      tag: 'CONNECT',
+      title: 'A fabric of absolute connectivity.',
+      body: 'NXπ eliminates the friction of integration by providing a universal synaptic protocol that speaks every enterprise language.',
+      image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800',
+      bullets: [
+        'Unified Model Context Protocol (MCP) connectivity for ERP, CRM, and HCM.',
+        'Seamless integration with private custom apps and legacy databases.',
+        'Secure agent-to-software handshakes for absolute data privacy.'
+      ]
+    },
+    {
+      tag: 'REASON',
+      title: 'Intelligence that actually understands.',
+      body: 'Beyond simple LLM wrappers, NXπ uses a decentralized reasoning protocol to ensure logic is consistent, safe, and verifiable.',
+      image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800',
+      bullets: [
+        'Multi-step autonomous logical branching.',
+        'Citation-backed reasoning paths.',
+        'Human-in-the-loop verification gates.'
+      ]
+    }
+  ]
+}
+
+export const innovationPage = {
+  hero: {
+    eyebrow: 'Continuous Reasoning',
+    heading: 'Innovation Loop',
+    subtext: 'The autonomous flywheel of enterprise intelligence. NXπ learns, adapts, and evolves with every decision.',
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=1200'
+  },
+  sections: [
+    {
+      title: 'Feedback-Driven Learning',
+      body: 'NXπ doesn\'t just execute; it observes the outcomes of its actions. This real-world feedback is fed back into the reasoning engine, creating a self-optimizing loop.',
+      image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=800',
+      tag: 'Learning'
+    },
+    {
+      title: 'Autonomous Refinement',
+      body: 'The platform identifies inefficiencies in cross-app workflows and automatically proposes optimized reasoning paths to reduce latency.',
+      image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800',
+      tag: 'Optimization'
+    }
+  ]
+}
+
+export const pricingPage = {
+  hero: {
+    eyebrow: 'Scalable ROI',
+    heading: 'Pricing & ROI',
+    subtext: 'Transparent, value-based pricing designed for enterprise scale. Predictable costs for unpredictable intelligence.',
+  },
+  plans: [
+    {
+      name: 'Pilot',
+      price: '$5k',
+      period: '/mo',
+      desc: 'Perfect for department-level agent POCs.',
+      features: ['5 Connected Apps', '1M Reasoning Steps', 'Standard Support', 'VPC Deployment']
+    },
+    {
+      name: 'Enterprise',
+      price: '$25k',
+      period: '/mo',
+      desc: 'The standard for global autonomous operations.',
+      features: ['Unlimited Apps', 'Unlimited Steps', '24/7 Dedicated Support', 'Custom MCP Connectors', 'On-Prem / Cloud']
+    }
+  ]
+}
+
+export const solutions = {
+  operations: {
+    eyebrow: 'Efficiency Engineering',
+    heading: 'Operations Automation',
+    subtext: 'Automate complex, multi-app operational workflows with autonomous reasoning. Reduce process latency from days to seconds.',
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=1200',
+    tag: 'Operations'
+  },
+  knowledge: {
+    eyebrow: 'Semantic Intelligence',
+    heading: 'Knowledge Intelligence',
+    subtext: 'Turn static enterprise documents into citation-backed answers. NXπ reasons across your knowledge base to surface actionable truth.',
+    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1200',
+    tag: 'Intelligence'
+  },
+  agents: {
+    eyebrow: 'Collaborative AI',
+    heading: 'Multi-Agent Pipelines',
+    subtext: 'Orchestrate teams of specialized agents to solve complex problems. Delegate research, execution, and verification to NXπ.',
+    image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200',
+    tag: 'Collaboration'
+  },
+  analytics: {
+    eyebrow: 'Predictive Reasoning',
+    heading: 'Real-Time Analytics',
+    subtext: 'Monitor live data streams and surface insights before they become problems. Proactive intelligence for the modern enterprise.',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200',
+    tag: 'Analytics'
+  }
+}
+
 export const cta = {
   eyebrow: 'Ready to eliminate decision latency?',
   heading: 'See NXπ reasoning over your data — in 30 minutes.',
@@ -407,4 +574,71 @@ export const cta = {
   placeholder: 'your@company.com',
   button: 'Book Your Demo',
   note: 'No commitment. Runs in your environment or ours.',
+}
+
+export const gapIntelligencePage = {
+  hero: {
+    eyebrow: 'Filling the Enterprise Void',
+    heading: 'GAP-FILLING Intelligence',
+    subtext: 'Traditional AI leaves gaps in security, data sovereignty, and auditability. NXπ is the synaptic bridge that fills those gaps with autonomous precision.',
+    primaryCTA: 'Explore the gap analysis',
+    secondaryCTA: 'View technical specs'
+  },
+  pillars: [
+    {
+      tag: 'SOVEREIGN DEPLOYMENT',
+      title: 'True On-Prem Execution.',
+      stat: '100%',
+      statLabel: 'Data Sovereignty',
+      body: 'Unlike cloud-only LLMs, NXπ deploys fully within your secure perimeter. No data ever leaves your firewall, ensuring absolute compliance with even the strictest security protocols.',
+      color: 'from-blue-600 to-indigo-600'
+    },
+    {
+      tag: 'DIRECT CONNECTIVITY',
+      title: 'Zero Datalake Required.',
+      stat: '0',
+      statLabel: 'ETL Pipelines Needed',
+      body: 'Stop waiting for data migrations. NXπ reasons directly over your existing databases, ERPs, and file systems. We connect to your data where it lives, not where you wish it was.',
+      color: 'from-purple-600 to-pink-600'
+    },
+    {
+      tag: 'TOTAL TRACEABILITY',
+      title: 'The Audit Trail of Truth.',
+      stat: '1ms',
+      statLabel: 'Audit Latency',
+      body: 'Every decision made by an NXπ agent is recorded in a tamper-proof synaptic ledger. Know exactly why, when, and how every action was taken across your entire enterprise.',
+      color: 'from-emerald-600 to-teal-600'
+    }
+  ],
+  detailedFeatures: [
+    {
+      tag: 'CONTROL',
+      title: 'Unified Token Management.',
+      body: 'Manage authentication across 400+ apps from a single pane of glass. NXπ handles rotation, rate-limiting, and granular access control for every agentic thread.',
+      image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc51?auto=format&fit=crop&q=80&w=800',
+      bullets: [
+        'Centralized secret vault integration.',
+        'Dynamic permission scoping per agent.',
+        'Real-time token usage analytics.'
+      ]
+    },
+    {
+      tag: 'CREATION',
+      title: 'Low-Code Agent Foundry.',
+      body: 'Build complex, multi-step reasoning agents in minutes, not months. Our visual canvas allows you to map synaptic logic to business outcomes with zero friction.',
+      image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800',
+      bullets: [
+        'Drag-and-drop logical branching.',
+        'Pre-built reasoning templates.',
+        'Instant deployment to any environment.'
+      ]
+    }
+  ],
+  comparison: [
+    { feature: 'On-Prem / Air-Gapped', nxpi: true, competition: false },
+    { feature: 'Direct DB Reasoning', nxpi: true, competition: 'ETL Required' },
+    { feature: 'Synaptic Audit Ledger', nxpi: true, competition: 'Log Files Only' },
+    { feature: 'Unified Token Vault', nxpi: true, competition: 'Siloed Keys' },
+    { feature: 'Custom Agent Creation', nxpi: true, competition: 'Proprietary Wrappers' }
+  ]
 }

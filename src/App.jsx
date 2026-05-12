@@ -13,6 +13,11 @@ import TermsPage from './pages/TermsPage'
 import SecurityPage from './pages/SecurityPage'
 import CompliancePage from './pages/CompliancePage'
 import DocsPage from './pages/DocsPage'
+import PlatformPage from './pages/PlatformPage'
+import GapIntelligencePage from './pages/GapIntelligencePage'
+import InnovationPage from './pages/InnovationPage'
+import PricingPage from './pages/PricingPage'
+import SolutionDetailPage from './pages/SolutionDetailPage'
 
 // Enhanced navigation observer: handles scroll-to-top AND hash-based scrolling across pages
 function NavigationObserver() {
@@ -56,6 +61,11 @@ function Layout() {
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/security" element={<SecurityPage />} />
           <Route path="/compliance" element={<CompliancePage />} />
+          <Route path="/platform" element={<PlatformPage />} />
+          <Route path="/gap-intelligence" element={<GapIntelligencePage />} />
+          <Route path="/innovation" element={<InnovationPage />} />
+          <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/solutions/:slug" element={<SolutionDetailPage />} />
           <Route path="/docs/:topic" element={<DocsPage />} />
           <Route path="/docs" element={<DocsPage />} />
         </Routes>

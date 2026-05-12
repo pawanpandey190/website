@@ -29,7 +29,7 @@ export default function DocsPage() {
         if (topic === 'ecosystem' && content.connectivityNarrative) {
             const data = content.connectivityNarrative;
             return (
-                <section className="py-24 border-t border-black/5 bg-black/[0.01]">
+                <section className="py-24 bg-zinc-50 border-y border-black/5">
                     <div className="max-w-[1400px] mx-auto px-6">
                         <motion.div
                             className="max-w-4xl"
@@ -67,7 +67,7 @@ export default function DocsPage() {
         if (topic === 'deployment' && content.hybridConnectivity) {
             const data = content.hybridConnectivity;
             return (
-                <section className="py-24 border-t border-black/5 bg-black/[0.01]">
+                <section className="py-24 bg-zinc-50 border-y border-black/5">
                     <div className="max-w-[1400px] mx-auto px-6">
                         <motion.div
                             className="max-w-4xl"
@@ -169,20 +169,30 @@ export default function DocsPage() {
         <DocsLayout>
             <div className="bg-white min-h-screen text-black">
                 {/* Hero Section */}
-                <section className="relative pt-48 pb-32 overflow-hidden border-b border-black/5">
-                    <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(rgba(0,0,0,0.1) 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
+                <section className="relative pt-48 pb-32 overflow-hidden bg-[var(--color-navy)]">
+                    {/* Concentric Circle Pattern (Boomi-style) */}
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[1200px] pointer-events-none opacity-20">
+                        {[1, 2, 3, 4, 5].map((i) => (
+                            <div 
+                                key={i}
+                                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border border-white/10 rounded-full"
+                                style={{ width: i * 250, height: i * 250 }}
+                            />
+                        ))}
+                    </div>
+                    <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
                     
-                    <div className="relative z-10 max-w-[1400px] mx-auto px-6 text-center">
+                    <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-20 text-center">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8 }}
                         >
-                            <span className="section-eyebrow">{content.eyebrow}</span>
-                            <h1 className="section-heading mb-12">
+                            <span className="text-[11px] font-bold text-[var(--boomi-blue)] tracking-[0.2em] uppercase mb-6 block">{content.eyebrow}</span>
+                            <h1 className="text-4xl md:text-7xl font-bold text-white tracking-tighter mb-12 leading-[0.9]">
                                 {content.headline}
                             </h1>
-                            <p className="section-subtext">
+                            <p className="text-lg text-white/60 font-medium max-w-2xl mx-auto leading-relaxed">
                                 {content.introduction}
                             </p>
                         </motion.div>
@@ -224,7 +234,7 @@ export default function DocsPage() {
 
                 {/* 1.5 Built For Section (Foundations Only) */}
                 {topic === 'foundations' && content.audience && (
-                    <section className="py-24 border-b border-black/5">
+                    <section className="py-24 bg-zinc-50 border-y border-black/5">
                         <div className="max-w-[1400px] mx-auto px-6">
                             <div className="text-[10px] font-bold text-black/30 uppercase tracking-[0.2em] mb-4 font-mono">{content.audience.eyebrow}</div>
                             <h2 className="text-3xl font-bold text-black tracking-tight mb-16 leading-[0.9]">
@@ -260,7 +270,7 @@ export default function DocsPage() {
 
                 {/* 1.7 Roadmap Section (Foundations Only) */}
                 {topic === 'foundations' && content.roadmap && (
-                    <section className="py-24 border-b border-black/5 bg-black/[0.01]">
+                    <section className="py-24 bg-white border-b border-black/5">
                         <div className="max-w-[1400px] mx-auto px-6">
                             <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 mb-20">
                                 <div className="max-w-2xl">
@@ -304,7 +314,7 @@ export default function DocsPage() {
 
                 {/* 1.9 Trust Foundation Section (Foundations Only) */}
                 {topic === 'foundations' && content.trust && (
-                    <section className="py-24 border-b border-black/5">
+                    <section className="py-24 bg-zinc-50 border-y border-black/5">
                         <div className="max-w-[1400px] mx-auto px-6">
                             <div className="text-[10px] font-bold text-black/30 uppercase tracking-[0.2em] mb-4 font-mono">{content.trust.eyebrow}</div>
                             <h2 className="text-3xl font-bold text-black tracking-tight mb-16 leading-[0.9]">
@@ -340,7 +350,7 @@ export default function DocsPage() {
 
                 {/* 1.8 MCP Marketplace Section (Ecosystem Only) */}
                 {topic === 'ecosystem' && content.marketplace && (
-                    <section className="py-24 border-b border-black/5">
+                    <section className="py-24 bg-white border-b border-black/5">
                         <div className="max-w-[1400px] mx-auto px-6">
                             <div className="text-[10px] font-bold text-black/30 uppercase tracking-[0.2em] mb-4 font-mono">{content.marketplace.eyebrow}</div>
                             <h2 className="text-3xl font-bold text-black tracking-tight mb-16 leading-[0.9]">

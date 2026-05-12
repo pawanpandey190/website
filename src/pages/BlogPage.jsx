@@ -11,15 +11,25 @@ export default function BlogPage() {
     <div className="bg-white min-h-screen text-black">
 
       {/* Hero */}
-      <section className="relative pt-48 pb-32 overflow-hidden border-b border-black/5">
-        <div className="absolute inset-0 opacity-5 pointer-events-none" style={{ backgroundImage: 'radial-gradient(rgba(0,0,0,0.1) 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
-        <div className="relative z-10 max-w-[1400px] mx-auto px-6 text-center">
+      <section className="relative pt-48 pb-32 overflow-hidden bg-[var(--color-navy)]">
+        {/* Concentric Circle Pattern (Boomi-style) */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[1200px] pointer-events-none opacity-20">
+          {[1, 2, 3, 4, 5].map((i) => (
+            <div 
+              key={i}
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border border-white/10 rounded-full"
+              style={{ width: i * 250, height: i * 250 }}
+            />
+          ))}
+        </div>
+        <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
+        <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-20 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-            <span className="section-eyebrow">{c.hero.eyebrow}</span>
-            <h1 className="section-heading mb-12">
+            <span className="text-[11px] font-bold text-[var(--boomi-blue)] tracking-[0.2em] uppercase mb-6 block">{c.hero.eyebrow}</span>
+            <h1 className="text-4xl md:text-7xl font-bold text-white tracking-tighter mb-12 leading-[0.9]">
               {c.hero.headline}
             </h1>
-            <p className="section-subtext">
+            <p className="text-lg text-white/60 font-medium max-w-2xl mx-auto leading-relaxed">
               {c.hero.subtext}
             </p>
           </motion.div>
@@ -48,7 +58,7 @@ export default function BlogPage() {
       </section>
 
       {/* Posts grid */}
-      <section className="py-32 border-b border-black/5">
+      <section className="py-32 bg-zinc-50 border-y border-black/5">
         <div className="max-w-[1400px] mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
             {c.posts.map((post, i) => (
@@ -94,20 +104,20 @@ export default function BlogPage() {
       </section>
 
       {/* Subscribe */}
-      <section className="py-40 bg-black text-white">
+      <section className="py-40 bg-white">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <motion.div
-            className="p-20 rounded-[3rem] border border-white/10 relative overflow-hidden shadow-2xl"
+            className="p-20 rounded-[3rem] bg-zinc-50 border border-black/5 relative overflow-hidden shadow-2xl"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-4xl font-bold text-white mb-8 tracking-tight leading-[0.9]">{c.subscribe.heading}</h2>
-            <p className="text-white/50 text-xl mb-16 leading-relaxed font-medium max-w-2xl mx-auto">{c.subscribe.subtext}</p>
+            <h2 className="text-4xl font-bold text-black mb-8 tracking-tight leading-[0.9]">{c.subscribe.heading}</h2>
+            <p className="text-black/50 text-xl mb-16 leading-relaxed font-medium max-w-2xl mx-auto">{c.subscribe.subtext}</p>
             
             {submitted ? (
-              <div className="bg-white text-black font-bold rounded-[1.5rem] px-12 py-6 text-lg animate-in fade-in slide-in-from-bottom-4 shadow-2xl">
+              <div className="bg-black text-white font-bold rounded-[1.5rem] px-12 py-6 text-lg animate-in fade-in slide-in-from-bottom-4 shadow-2xl">
                 You're on the list. We'll reach out when we publish.
               </div>
             ) : (
@@ -117,11 +127,11 @@ export default function BlogPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={c.subscribe.placeholder}
-                  className="flex-1 bg-white/5 border border-white/10 rounded-[1.5rem] px-10 py-6 text-white text-lg placeholder-white/20 focus:outline-none focus:border-white/40 transition-all font-medium"
+                  className="flex-1 bg-white border border-black/5 rounded-[1.5rem] px-10 py-6 text-black text-lg placeholder-black/20 focus:outline-none focus:border-[var(--color-primary)] transition-all font-medium"
                 />
                 <button
                   onClick={() => email && setSubmitted(true)}
-                  className="bg-white text-black px-12 py-6 rounded-[1.5rem] font-bold text-xs tracking-[0.2em] uppercase hover:bg-zinc-200 transition-all active:scale-95 shadow-xl"
+                  className="bg-black text-white px-12 py-6 rounded-[1.5rem] font-bold text-xs tracking-[0.2em] uppercase hover:bg-zinc-800 transition-all active:scale-95 shadow-xl"
                 >
                   {c.subscribe.cta}
                 </button>

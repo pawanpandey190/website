@@ -6,19 +6,19 @@ const navItems = [
   {
     label: 'Platform',
     items: [
-      { name: 'About NXπ Platform', href: '/#platform', desc: 'Zero-latency intelligence architecture for the enterprise' },
-      { name: 'GAP-Filling Intelligence', href: '/#capabilities', desc: 'Eliminate the gap between signal and action' },
-      { name: 'Pricing & ROI', href: '/#pricing', desc: 'Flexible enterprise plans for scalable AI deployment' },
-      { name: 'Innovation Loop', href: '/#platform', desc: 'Continuous reasoning and autonomous agent orchestration' },
+      { name: 'NXπ platform', href: '/platform', desc: 'Zero-latency intelligence architecture for the enterprise' },
+      { name: 'GAP-Filling Intelligence', href: '/gap-intelligence', desc: 'Eliminate the gap between signal and action' },
+      { name: 'Pricing & ROI', href: '/pricing', desc: 'Flexible enterprise plans for scalable AI deployment' },
+      { name: 'Innovation Loop', href: '/innovation', desc: 'Continuous reasoning and autonomous agent orchestration' },
     ]
   },
   {
     label: 'Solutions',
     items: [
-      { name: 'Operations Automation', href: '/#usecases', desc: 'Automate complex operational workflows' },
-      { name: 'Knowledge Intelligence', href: '/#usecases', desc: 'Turn documents into cited answers' },
-      { name: 'Multi-Agent Pipelines', href: '/#usecases', desc: 'Delegate tasks to specialist agent teams' },
-      { name: 'Real-Time Analytics', href: '/#usecases', desc: 'Surface insights from live data streams' },
+      { name: 'Operations Automation', href: '/solutions/operations', desc: 'Automate complex operational workflows' },
+      { name: 'Knowledge Intelligence', href: '/solutions/knowledge', desc: 'Turn documents into cited answers' },
+      { name: 'Multi-Agent Pipelines', href: '/solutions/agents', desc: 'Delegate tasks to specialist agent teams' },
+      { name: 'Real-Time Analytics', href: '/solutions/analytics', desc: 'Surface insights from live data streams' },
     ]
   },
   {
@@ -92,12 +92,12 @@ export default function Navbar() {
                 onMouseEnter={() => setActiveDropdown(index)}
                 onMouseLeave={() => setActiveDropdown(null)}
               >
-                <button className={`flex items-center gap-2 px-5 py-2 text-[11px] font-bold tracking-[0.15em] uppercase transition-all duration-300
+                <button className={`flex items-center gap-2 px-5 py-2 text-[11px] font-black tracking-[0.15em] uppercase transition-all duration-300
                   ${activeDropdown === index 
                     ? 'text-[var(--color-primary)]' 
-                    : scrolled ? 'text-black/60 hover:text-[var(--color-primary)]' : 'text-white/60 hover:text-white'}`}>
+                    : scrolled ? 'text-black/80 hover:text-[var(--color-primary)]' : 'text-white/90 hover:text-white'}`}>
                   {item.label}
-                  <ChevronDown size={12} className={`transition-transform duration-300 opacity-30 ${activeDropdown === index ? 'rotate-180 opacity-100 text-[var(--color-primary)]' : ''}`} />
+                  <ChevronDown size={12} className={`transition-transform duration-300 opacity-50 ${activeDropdown === index ? 'rotate-180 opacity-100 text-[var(--color-primary)]' : ''}`} />
                 </button>
                 
                 {/* Dropdown Panel */}
@@ -125,7 +125,7 @@ export default function Navbar() {
             <Link
               to="/#pricing"
               onClick={() => handleLinkClick('/#pricing')}
-              className={`px-5 py-2 text-[11px] font-bold tracking-[0.15em] uppercase transition-all duration-300 ${scrolled ? 'text-black/40 hover:text-black' : 'text-white/40 hover:text-white'}`}
+              className={`px-5 py-2 text-[11px] font-black tracking-[0.15em] uppercase transition-all duration-300 ${scrolled ? 'text-black/80 hover:text-black' : 'text-white/90 hover:text-white'}`}
             >
               Pricing
             </Link>
@@ -137,7 +137,7 @@ export default function Navbar() {
           <Link
             to="/#login"
             onClick={() => handleLinkClick('/#login')}
-            className={`text-[11px] font-bold transition-colors tracking-[0.15em] uppercase px-2 ${scrolled ? 'text-black/40 hover:text-black' : 'text-white/40 hover:text-white'}`}
+            className={`text-[11px] font-black transition-colors tracking-[0.15em] uppercase px-2 ${scrolled ? 'text-black/80 hover:text-black' : 'text-white/90 hover:text-white'}`}
           >
             Log In
           </Link>
