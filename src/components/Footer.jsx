@@ -5,10 +5,10 @@ const footerLinks = [
   {
     group: 'Platform',
     links: [
-      { label: 'Capabilities', route: '/#capabilities' },
-      { label: 'Use Cases', route: '/#usecases' },
-      { label: 'How It Works', route: '/#platform' },
-      { label: 'Pricing', route: '/#pricing' },
+      { label: 'Capabilities', route: '/platform#capabilities' },
+      { label: 'Use Cases', route: '/platform#use-cases' },
+      { label: 'How It Works', route: '/platform#how-it-works' },
+      { label: 'Pricing', route: '/pricing' },
     ],
   },
   {

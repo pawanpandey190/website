@@ -7,7 +7,7 @@ export const hero = {
   subtext:
     'NXπ eliminates decision latency by replacing manual data correlation with a continuous AI reasoning loop — connecting every signal to a prescriptive action in milliseconds.',
   cta_primary: 'Request a Demo',
-  cta_secondary: 'Explore the Platform',
+  cta_secondary: 'Request a Demo',
   stats: [
     { number: '40+', label: 'AI Models' },
     { number: '10', label: 'LLM Providers' },
@@ -400,6 +400,56 @@ export const moreThanPlatform = {
   ]
 }
 
+export const decisionLatency = {
+  eyebrow: 'STRATEGIC AGILITY',
+  heading: 'Zero-Latency Decisions for the C-Suite',
+  subtext: 'Eliminate the weeks of data correlation, meeting cycles, and manual reporting. NXπ delivers continuous intelligence, turning months of deliberation into seconds of action.',
+  roles: [
+    {
+      role: 'CEO',
+      title: 'Global Pivot Velocity',
+      desc: 'Real-time visibility into market shifts and operational throughput allows for strategic adjustments in hours, not quarters.',
+      impact: '10x Faster Strategy',
+      icon: 'Globe',
+      image: '/images/roles/ceo.png'
+    },
+    {
+      role: 'CFO',
+      title: 'Autonomous Margin Discipline',
+      desc: 'Predictive cash flow and automated reconciliation ensure margin integrity without manual oversight.',
+      impact: '90% Less Audit Prep',
+      icon: 'PieChart',
+      image: '/images/roles/cfo.png'
+    },
+    {
+      role: 'CIO',
+      title: 'Unified Stack Governance',
+      desc: 'Connect 400+ apps into a single reasoning fabric with zero data lake overhead and absolute security.',
+      impact: 'Zero Integration Debt',
+      icon: 'Cpu',
+      image: '/images/roles/cio.png'
+    }
+  ],
+  stats: [
+    { label: 'Traditional Decision Cycle', value: '3-6 Weeks', color: 'text-black/30' },
+    { label: 'NXπ Autonomous Reasoning', value: '10ms - 2s', color: 'text-[var(--color-primary)]' }
+  ]
+}
+
+export const ceoVision = {
+  eyebrow: 'BUILT FOR THE VISIONARY',
+  heading: 'Built for the C-suite pioneering the AI-driven enterprise.',
+  subtext: 'Transition from manual oversight to autonomous foresight.',
+  points: [
+    { title: 'Strategic Velocity' },
+    { title: 'Unfettered Governance' },
+    { title: 'Economic Multiplier' }
+  ],
+  images: {
+    composite: '/images/ceo-dual-vision.png'
+  }
+}
+
 export const platformPage = {
   hero: {
     eyebrow: 'The Boomi-Inspired Enterprise Architecture',
@@ -442,15 +492,35 @@ export const platformPage = {
     }
   ],
   architecture: {
-    title: 'The Synaptic Stack',
-    subtitle: 'A layered approach to autonomous intelligence.',
+    title: 'NEOGEN Architecture',
+    subtitle: 'Five layers. One unified platform. NEOGEN is the enterprise-grade backbone of NXπ, built for the demands of real production workloads.',
     layers: [
-      { name: 'Secure Runtime', desc: 'Encrypted execution environment for synaptic threads.', color: '#072B55' },
-      { name: 'Data Readiness', desc: 'Real-time ingestion and semantic mapping of enterprise signals.', color: '#104484' },
-      { name: 'Reasoning Engine', desc: 'Decentralized protocol for multi-step autonomous logic.', color: '#1E6BB8' },
-      { name: 'Action Gateway', desc: 'Unified API for executing decisions across 400+ apps.', color: '#4B4FE2' }
-    ],
-    processes: ['Order-to-Cash', 'Procure-to-Pay', 'Employee Onboarding', 'Risk Mitigation']
+      { 
+        name: 'Experience Layer', 
+        desc: 'Conversational UI, visual analytics dashboards, and workflow canvas — the interface through which teams interact with intelligence.',
+        tech: ['Next.js 16', 'React 19', 'Framer Motion', 'XYFlow']
+      },
+      { 
+        name: 'Decision Layer', 
+        desc: 'Predictive insights, prescriptive recommendations, and automated action triggers based on AI reasoning results.',
+        tech: ['Agent Engine', 'Workflow Orchestrator', 'Cron Scheduler', 'Webhooks']
+      },
+      { 
+        name: 'Processing Layer', 
+        desc: 'Real-time event processing, AI pipeline execution, pattern detection, and multi-agent orchestration.',
+        tech: ['Vercel AI SDK 6', 'MCP SDK 1.22', 'Tool Kit', 'Multi-Agent']
+      },
+      { 
+        name: 'Intelligence Layer', 
+        desc: 'LLMs, NLP engines, embeddings, vector search, and knowledge graphs — reasoning over organizational context at scale.',
+        tech: ['10 LLM Providers', 'pgvector', 'Hybrid RAG', 'Cohere Rerank']
+      },
+      { 
+        name: 'Data Layer', 
+        desc: 'Structured + unstructured ingestion, streaming pipelines, and connectors to enterprise APIs, logs, and document stores.',
+        tech: ['PostgreSQL', 'Drizzle ORM', 'S3/Vercel Blob', 'Redis Cache']
+      }
+    ]
   },
   security: {
     eyebrow: 'TRUSTED BY THE BEST',
@@ -537,33 +607,890 @@ export const pricingPage = {
 }
 
 export const solutions = {
-  operations: {
-    eyebrow: 'Efficiency Engineering',
-    heading: 'Operations Automation',
-    subtext: 'Automate complex, multi-app operational workflows with autonomous reasoning. Reduce process latency from days to seconds.',
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=1200',
-    tag: 'Operations'
+  finance: {
+    hero: {
+      eyebrow: 'ZERO-LATENCY FINANCE',
+      heading: 'Synaptic Intelligence for the Office of the CFO',
+      subtext: 'Eliminate the gap between financial signals and strategic action. NXπ unifies SAP, Oracle, and Salesforce into a single reasoning fabric, reducing decision latency from weeks to milliseconds.',
+      primaryCTA: 'Accelerate Finance',
+      secondaryCTA: 'View SAP Synaptic Link'
+    },
+    proofPoints: [
+      { number: '90%', label: 'Closing Acceleration', icon: 'zap' },
+      { number: '100%', label: 'Audit Traceability', icon: 'shield' },
+      { number: 'Live', label: 'Cash Flow Visibility', icon: 'activity' },
+      { number: 'Zero', label: 'Manual Reconciliation', icon: 'tool' }
+    ],
+    capabilities: [
+      {
+        tag: 'ERP SYNAPTIC LINK',
+        title: 'Unified SAP & Oracle Logic',
+        body: 'Connect directly to your ERP core without complex ETL. NXπ reasons across GL, AP, and AR tables in real-time, delivering prescriptive insights directly to the executive dashboard.',
+        stat: 'Zero',
+        statLabel: 'Integration Debt',
+        color: 'from-blue-600 to-indigo-600'
+      },
+      {
+        tag: 'AUTONOMOUS CLOSING',
+        title: 'Continuous Virtual Close',
+        body: 'Replace the month-end crunch with a continuous intelligence loop. AI agents autonomously reconcile accounts and flag anomalies as they happen, ensuring audit-ready books 24/7.',
+        stat: '10x',
+        statLabel: 'Faster Close',
+        color: 'from-purple-600 to-pink-600'
+      },
+      {
+        tag: 'PRESCRIPTIVE LIQUIDITY',
+        title: 'Intelligent Treasury',
+        body: 'Optimize working capital with autonomous cash flow forecasting. NXπ analyzes cross-enterprise signals to prescribe exact treasury actions that maximize liquidity and yield.',
+        stat: '15%',
+        statLabel: 'Liquidity Lift',
+        color: 'from-emerald-600 to-teal-600'
+      }
+    ],
+    comparison: {
+      title: 'Finance Intelligence Comparison',
+      subtitle: 'NXπ vs. Legacy ERP Wrappers',
+      headers: ['Feature', 'Legacy RPA', 'Point AI Tools', 'NXπ Finance'],
+      rows: [
+        { feature: 'ERP Connectivity', sap: 'Fragile APIs', sf: 'Batch Sync', nxpi: 'Synaptic Link' },
+        { feature: 'Reasoning', sap: 'Rule-based', sf: 'Isolated', nxpi: 'Cross-Silo' },
+        { feature: 'Decision Latency', sap: 'Days/Weeks', sf: 'Hours', nxpi: 'Milliseconds' }
+      ]
+    },
+    useCaseSectionHeading: 'Eliminate Financial Latency. Accelerate Capital Velocity.',
+    useCases: [
+      {
+        industry: 'Procure-to-Pay',
+        title: 'Autonomous P2P',
+        body: 'Automate the entire procurement lifecycle. From risk-adjusted vendor selection to autonomous invoice matching and payment optimization.',
+        icon: 'credit-card',
+        image: '/images/finance/p2p.png'
+      },
+      {
+        industry: 'Order-to-Cash',
+        title: 'Revenue Acceleration',
+        body: 'Synchronize sales and finance silos. Accelerate revenue recognition and optimize collection strategies using real-time customer behavior signals.',
+        icon: 'currency',
+        image: '/images/finance/o2c.png'
+      },
+      {
+        industry: 'Audit & Tax',
+        title: 'Continuous Compliance',
+        body: 'Ensure absolute regulatory integrity. AI agents monitor every transaction against global tax laws and internal policies with full traceability.',
+        icon: 'shield',
+        image: '/images/finance/audit.png'
+      },
+      {
+        industry: 'Regulatory',
+        title: 'Tax Intelligence',
+        body: 'Navigate complex global tax landscapes with autonomous reasoning. Optimize tax positions and automate reporting across jurisdictions.',
+        icon: 'reporting',
+        image: '/images/finance/tax.png'
+      },
+      {
+        industry: 'FP&A',
+        title: 'Budgetary Foresight',
+        body: 'Replace static budgets with dynamic, AI-driven forecasts. Reason across market volatility to ensure strategic alignment at all times.',
+        icon: 'strategy',
+        image: '/images/finance/budget.png'
+      }
+    ],
+    getStarted: {
+      steps: [
+        { title: 'Connect Financial Core', desc: 'Securely link SAP, Oracle, or Microsoft Dynamics via Synaptic Link.' },
+        { title: 'Define Logic Gates', desc: 'Set your treasury policies and human-in-the-loop verification gates.' },
+        { title: 'Accelerate Velocity', desc: 'Deploy your first autonomous finance agent and reduce latency instantly.' }
+      ]
+    }
   },
-  knowledge: {
-    eyebrow: 'Semantic Intelligence',
-    heading: 'Knowledge Intelligence',
-    subtext: 'Turn static enterprise documents into citation-backed answers. NXπ reasons across your knowledge base to surface actionable truth.',
-    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1200',
-    tag: 'Intelligence'
+  hr: {
+    hero: {
+      eyebrow: 'HR WORKFLOW AUTOMATION',
+      heading: 'Intelligent Employee Experience',
+      subtext: 'Modernize the entire employee lifecycle. From autonomous onboarding to intelligent talent management, NXπ unifies HRIS silos into a single reasoning fabric.',
+      primaryCTA: 'Modernize HR',
+      secondaryCTA: 'Explore HR Workflows'
+    },
+    proofPoints: [
+      { number: '75%', label: 'Faster Onboarding', icon: 'zap' },
+      { number: '100%', label: 'Policy Compliance', icon: 'shield' },
+      { number: '24/7', label: 'Agent Support', icon: 'activity' },
+      { number: 'Zero', label: 'ETL Needed', icon: 'tool' }
+    ],
+    capabilities: [
+      {
+        tag: 'AUTONOMOUS ONBOARDING',
+        title: 'Frictionless New Hire Journeys',
+        body: 'Orchestrate equipment provisioning, document signing, and training assignments across ServiceNow, Jira, and Workday automatically.',
+        stat: '4.5hr',
+        statLabel: 'Time Saved/Hire',
+        color: 'from-orange-600 to-red-600'
+      },
+      {
+        tag: 'POLICY INTELLIGENCE',
+        title: 'Grounded Handbook Q&A',
+        body: 'Give employees instant, cited answers to complex policy questions based on your actual handbooks, not training data.',
+        stat: '10k+',
+        statLabel: 'Pages Indexed',
+        color: 'from-blue-600 to-cyan-600'
+      }
+    ],
+    comparison: {
+      title: 'HR Tech Evolution',
+      subtitle: 'Why NXπ is different',
+      headers: ['Feature', 'Workday', 'SuccessFactors', 'NXπ HR'],
+      rows: [
+        { feature: 'Automation', sap: 'Workflow-based', sf: 'Module-centric', nxpi: 'Agent-driven' },
+        { feature: 'Intelligence', sap: 'Deterministic', sf: 'Basic AI', nxpi: 'Reasoning' },
+        { feature: 'Interoperability', sap: 'Walled Garden', sf: 'SAP-only', nxpi: 'Universal MCP' }
+      ]
+    },
+    useCases: [
+      {
+        industry: 'Technology',
+        title: 'Tech Stack Provisioning',
+        body: 'Automatically assign GitHub, AWS, and Slack access based on role and department signals.',
+        tag: 'Access'
+      },
+      {
+        industry: 'Healthcare',
+        title: 'Compliance Tracking',
+        body: 'Ensure every clinician meets certification requirements with autonomous monitoring.',
+        tag: 'Compliance'
+      }
+    ],
+    getStarted: {
+      steps: [
+        { title: 'Map HRIS Systems', desc: 'Identify your sources: Workday, BambooHR, or internal DBs.' },
+        { title: 'Deploy HR Agent', desc: 'Configure your first support or onboarding agent.' },
+        { title: 'Engage Employees', desc: 'Launch the interface to your workforce.' }
+      ]
+    }
   },
-  agents: {
-    eyebrow: 'Collaborative AI',
-    heading: 'Multi-Agent Pipelines',
-    subtext: 'Orchestrate teams of specialized agents to solve complex problems. Delegate research, execution, and verification to NXπ.',
-    image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200',
-    tag: 'Collaboration'
+  integration: {
+    hero: {
+      eyebrow: 'ENTERPRISE INTEGRATION',
+      heading: 'SAP + Salesforce Unified Intelligence Layer',
+      subtext: 'An enterprise-grade solution that connects SAP S/4HANA and Salesforce Sales Cloud through intelligent integration, creating a unified AI workspace. Sales teams can query both systems using natural language, enabling faster insights and eliminating costly integration layers.',
+      primaryCTA: 'Connect Your Stack',
+      secondaryCTA: 'View Connector List'
+    },
+    proofPoints: [
+      { number: '400+', label: 'Pre-built Connectors', icon: 'tool' },
+      { number: 'Zero', label: 'Custom Code', icon: 'zap' },
+      { number: '100%', label: 'Bi-directional', icon: 'activity' },
+      { number: 'Military', label: 'Security Grade', icon: 'shield' }
+    ],
+    capabilities: [
+      {
+        tag: 'MCP ECOSYSTEM',
+        title: 'Model Context Protocol Hub',
+        body: 'The world\'s first enterprise MCP host. Standardize how AI interacts with your data silos without custom API development.',
+        stat: '∞',
+        statLabel: 'Potential Links',
+        color: 'from-indigo-600 to-purple-600'
+      },
+      {
+        tag: 'SYNAPTIC BRIDGE',
+        title: 'Legacy-to-Cloud Sync',
+        body: 'Connect on-prem Mainframes and SQL databases to cloud AI workflows with zero-latency synchronization.',
+        stat: '<1ms',
+        statLabel: 'Sync Latency',
+        color: 'from-emerald-600 to-teal-600'
+      }
+    ],
+    comparison: {
+      title: 'Integration Layer Comparison',
+      subtitle: 'NXπ vs. Legacy iPaaS',
+      headers: ['Feature', 'MuleSoft', 'Boomi', 'NXπ Synaptic'],
+      rows: [
+        { feature: 'Implementation', sap: 'Months', sf: 'Weeks', nxpi: 'Days' },
+        { feature: 'Intelligence', sap: 'None', sf: 'Assisted', nxpi: 'Native' },
+        { feature: 'Architecture', sap: 'Hub-and-Spoke', sf: 'Cloud-Hybrid', nxpi: 'Synaptic Mesh' }
+      ]
+    },
+    useCases: [
+      {
+        industry: 'Enterprise',
+        title: 'SAP-Salesforce Real-time Sync',
+        body: 'Unify your front-office and back-office with intelligent data orchestration.',
+        tag: 'ERP+CRM'
+      },
+      {
+        industry: 'Logistics',
+        title: 'Global API Orchestration',
+        body: 'Coordinate thousands of carrier APIs through a single reasoning gateway.',
+        tag: 'Logistics'
+      }
+    ],
+    getStarted: {
+      steps: [
+        { title: 'Inventory Systems', desc: 'List your critical apps and databases.' },
+        { title: 'Activate Connectors', desc: 'Select from 400+ pre-built synaptic links.' },
+        { title: 'Orchestrate', desc: 'Define your multi-app intelligence flows.' }
+      ]
+    }
   },
   analytics: {
-    eyebrow: 'Predictive Reasoning',
-    heading: 'Real-Time Analytics',
-    subtext: 'Monitor live data streams and surface insights before they become problems. Proactive intelligence for the modern enterprise.',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200',
-    tag: 'Analytics'
+    hero: {
+      eyebrow: 'AI-DRIVEN ANALYTICS',
+      heading: 'Zero-Latency Decision Intelligence',
+      subtext: 'Stop looking at rearview mirror data. NXπ delivers real-time, prescriptive analytics that don\'t just describe the past — they predict the future.',
+      primaryCTA: 'Get Real-time Insights',
+      secondaryCTA: 'See Dashboard Demo'
+    },
+    proofPoints: [
+      { number: '10ms', label: 'Decision Latency', icon: 'zap' },
+      { number: '99%', label: 'Forecast Accuracy', icon: 'activity' },
+      { number: 'Live', label: 'Data Streaming', icon: 'tool' },
+      { number: 'Audit', label: 'Traceability', icon: 'shield' }
+    ],
+    capabilities: [
+      {
+        tag: 'CONTINUOUS REASONING',
+        title: 'Live Signal Analysis',
+        body: 'In-stream reasoning that detects patterns and anomalies as they happen. No batch processing, no delays.',
+        stat: '1M+',
+        statLabel: 'Signals/Sec',
+        color: 'from-blue-600 to-indigo-600'
+      },
+      {
+        tag: 'NATURAL LANGUAGE BI',
+        title: 'Conversational Data Discovery',
+        body: 'Ask complex business questions in natural language and receive instant visualizations backed by raw data citations.',
+        stat: 'Zero',
+        statLabel: 'SQL Knowledge',
+        color: 'from-purple-600 to-pink-600'
+      }
+    ],
+    comparison: {
+      title: 'The Future of Analytics',
+      subtitle: 'Moving beyond static dashboards',
+      headers: ['Feature', 'Tableau/PowerBI', 'ThoughtSpot', 'NXπ Analytics'],
+      rows: [
+        { feature: 'Data State', sap: 'Static/Batch', sf: 'Live-ish', nxpi: 'Synaptic Stream' },
+        { feature: 'Output', sap: 'Descriptive', sf: 'Diagnostic', nxpi: 'Prescriptive' },
+        { feature: 'Interface', sap: 'Dashboard', sf: 'Search', nxpi: 'Reasoning' }
+      ]
+    },
+    useCases: [
+      {
+        industry: 'Finance',
+        title: 'Fraud Detection Stream',
+        body: 'Identify and block fraudulent transactions using real-time reasoning loops.',
+        tag: 'Fraud'
+      },
+      {
+        industry: 'Energy',
+        title: 'Predictive Maintenance',
+        body: 'Analyze sensor data to predict equipment failure before it causes downtime.',
+        tag: 'Predictive'
+      }
+    ],
+    getStarted: {
+      steps: [
+        { title: 'Stream Data', desc: 'Connect your live event streams or databases.' },
+        { title: 'Train Context', desc: 'Provide your business logic and KPIs.' },
+        { title: 'Analyze', desc: 'Start receiving prescriptive insights instantly.' }
+      ]
+    }
+  },
+  operations: {
+    hero: {
+      eyebrow: 'MANUFACTURING & OPS',
+      heading: 'AI Production Line Optimizer',
+      subtext: 'An AI-powered closed-loop production optimizer that continuously analyzes real-time shop floor and ERP data, simulates scenarios, and autonomously adjusts plans to maximize throughput, reduce downtime, and improve overall operational efficiency.',
+      primaryCTA: 'Optimize Operations',
+      secondaryCTA: 'View Shopfloor Case Study'
+    },
+    proofPoints: [
+      { number: '30%', label: 'Throughput Lift', icon: 'zap' },
+      { number: 'Zero', label: 'Unplanned Down', icon: 'shield' },
+      { number: 'Live', label: 'IoT Integration', icon: 'activity' },
+      { number: 'Full', label: 'MES Sync', icon: 'tool' }
+    ],
+    capabilities: [
+      {
+        tag: 'AUTONOMOUS SCHEDULING',
+        title: 'Dynamic Production Planning',
+        body: 'Automatically adjust production schedules based on raw material availability and machine health signals.',
+        stat: '95%',
+        statLabel: 'OTIF Rate',
+        color: 'from-orange-600 to-red-600'
+      },
+      {
+        tag: 'IOT REASONING',
+        title: 'Intelligent Sensor Fusion',
+        body: 'Reason across thousands of IoT data points to identify sub-optimal performance patterns in real-time.',
+        stat: '20%',
+        statLabel: 'Waste Reduction',
+        color: 'from-blue-600 to-indigo-600'
+      },
+      {
+        tag: 'ELASTIC PRODUCTION',
+        title: 'Scale with Infinite Agility',
+        body: 'Streamline multi-site operations and increase production capacity without adding headcount. NXπ enables your manufacturing footprint to scale vertically through autonomous optimization and horizontally across global facilities.',
+        stat: '50%',
+        statLabel: 'Output Scaling',
+        color: 'from-cyan-600 to-teal-600'
+      }
+    ],
+    comparison: {
+      title: 'Operational Intelligence',
+      subtitle: 'Modernizing the MES',
+      headers: ['Feature', 'Legacy MES', 'Standard SCADA', 'NXπ Ops'],
+      rows: [
+        { feature: 'Intelligence', sap: 'Reactive', sf: 'Thresholds', nxpi: 'Autonomous' },
+        { feature: 'ERP Link', sap: 'Batch Sync', sf: 'None', nxpi: 'Synaptic' },
+        { feature: 'Optimization', sap: 'Manual', sf: 'Historical', nxpi: 'Real-time' }
+      ]
+    },
+    useCaseSectionHeading: 'Maximize Throughput. Minimize Downtime.',
+    useCases: [
+      {
+        industry: 'Order-to-Cash',
+        title: 'Synchronize Fulfillment',
+        body: 'Synchronize production and logistics to accelerate fulfillment. Enable AI agents to resolve shipping bottlenecks and optimize freight to maximize delivery-on-time and enterprise liquidity.',
+        icon: 'currency',
+        image: '/images/usecases/order-to-cash.png'
+      },
+      {
+        industry: 'Source-to-Pay',
+        title: 'Procurement Integrity',
+        body: 'Connect procurement and materials management to eliminate disruptions. Automate risk assessments and capture discounts with AI agents to protect margins and material availability.',
+        icon: 'credit-card',
+        image: '/images/usecases/source-to-pay.png'
+      },
+      {
+        industry: 'Shop Floor',
+        title: 'Workforce Readiness',
+        body: 'Integrate HR, time-tracking, and MES to synchronize readiness with production demand. Activate AI agents to automate safety training and continuous upskilling, increasing productivity and engagement.',
+        icon: 'user-focus',
+        image: '/images/usecases/workforce.png'
+      },
+      {
+        industry: 'Maintenance',
+        title: 'Predictive Uptime',
+        body: 'Connect IoT sensors and maintenance logs to maximize uptime. Deploy AI agents to automate predictive service and spare parts procurement, optimizing equipment effectiveness.',
+        icon: 'maintenance',
+        image: '/images/usecases/maintenance.png'
+      },
+      {
+        industry: 'Quality',
+        title: 'Zero-Defect Integrity',
+        body: 'Integrate real-time telemetry and quality systems to shorten lead times. Enable AI agents to detect deviations and trigger corrective actions to increase zero-defect integrity.',
+        icon: 'strategy',
+        image: '/images/usecases/quality.png'
+      },
+      {
+        industry: 'ESG',
+        title: 'Sustainable Compliance',
+        body: 'Consolidate energy usage and supplier carbon data to automate ESG reporting. Empower AI agents to ensure audit-ready transparency and optimize resource consumption.',
+        icon: 'reporting',
+        image: '/images/usecases/esg.png'
+      }
+    ],
+    getStarted: {
+      steps: [
+        { title: 'Map MES & IoT', desc: 'Identify your critical sensors and ERP signals.' },
+        { title: 'Set Optimization Goals', desc: 'Define your targets: waste, speed, or quality.' },
+        { title: 'Deploy Edge Agent', desc: 'Run intelligence locally for zero-latency control.' }
+      ]
+    }
+  },
+  'supply-chain': {
+    hero: {
+      eyebrow: 'SUPPLY CHAIN ORCHESTRATION',
+      heading: 'Autonomous Control Tower for the Global Enterprise',
+      subtext: 'Move from reactive logistics to autonomous orchestration. NXπ unifies global TMS, WMS, and ERP signals into a single synaptic control tower, eliminating supply chain latency and inventory bloat.',
+      primaryCTA: 'Unify My Chain',
+      secondaryCTA: 'View Logistics Logic'
+    },
+    proofPoints: [
+      { number: '25%', label: 'Inventory Reduction', icon: 'zap' },
+      { number: 'Zero', label: 'Manual Tracking', icon: 'activity' },
+      { number: 'Live', label: 'Global Visibility', icon: 'shield' },
+      { number: '100%', label: 'Carrier Sync', icon: 'tool' }
+    ],
+    capabilities: [
+      {
+        tag: 'ERP ORCHESTRATION',
+        title: 'Unified Sourcing Logic',
+        body: 'Connect SAP and Oracle sourcing modules to real-time market signals. AI agents autonomously adjust purchase orders and inventory buffers to protect service levels.',
+        stat: '15%',
+        statLabel: 'Buffer Reduction',
+        color: 'from-emerald-600 to-teal-600'
+      },
+      {
+        tag: 'LOGISTICS AGENTS',
+        title: 'Autonomous Rerouting',
+        body: 'Deploy agents that reason across thousands of carrier APIs and port signals. Automatically reroute global shipments to avoid disruptions before they impact the bottom line.',
+        stat: '<1min',
+        statLabel: 'Reaction Time',
+        color: 'from-blue-600 to-indigo-600'
+      },
+      {
+        tag: 'SINGLE PLATFORM',
+        title: 'End-to-End Visibility',
+        body: 'Unify fragmented warehouse and transport data into a single, queryable intelligence layer. Eliminate the decision gap between the warehouse floor and the executive suite.',
+        stat: 'Zero',
+        statLabel: 'Data Silos',
+        color: 'from-purple-600 to-pink-600'
+      }
+    ],
+    comparison: {
+      title: 'Control Tower Comparison',
+      subtitle: 'Modernizing the Supply Chain',
+      headers: ['Feature', 'Legacy TMS', 'Standard Visibility', 'NXπ Chain'],
+      rows: [
+        { feature: 'Latency', sap: 'Hours/Days', sf: 'Minutes', nxpi: 'Milliseconds' },
+        { feature: 'Connectivity', sap: 'Fragile EDI', sf: 'Cloud APIs', nxpi: 'Synaptic Mesh' },
+        { feature: 'Decisioning', sap: 'Manual', sf: 'Prescriptive', nxpi: 'Autonomous' }
+      ]
+    },
+    useCaseSectionHeading: 'Eliminate Chain Latency. Protect Global Margins.',
+    useCases: [
+      {
+        industry: 'Logistics',
+        title: 'Last-Mile Orchestration',
+        body: 'Reason across urban density and vehicle health to optimize thousands of daily routes autonomously.',
+        icon: 'zap',
+        image: '/images/usecases/order-to-cash.png'
+      },
+      {
+        industry: 'Procurement',
+        title: 'Just-in-Time Inventory',
+        body: 'Synchronize raw material arrival with production demand signals from the MES layer.',
+        icon: 'tool',
+        image: '/images/usecases/source-to-pay.png'
+      },
+      {
+        industry: 'Retail',
+        title: 'Dynamic Fulfillment',
+        body: 'Automatically shift inventory between regional hubs based on predictive consumer demand.',
+        icon: 'activity',
+        image: '/images/usecases/maintenance.png'
+      }
+    ],
+    getStarted: {
+      steps: [
+        { title: 'Connect Logistics Core', desc: 'Link SAP IBP, Oracle GTM, and carrier APIs via Synaptic Link.' },
+        { title: 'Define Resilience Gates', desc: 'Set your risk tolerance and autonomous routing parameters.' },
+        { title: 'Go Live', desc: 'Activate your global control tower and reduce latency instantly.' }
+      ]
+    }
+  },
+  healthcare: {
+    hero: {
+      eyebrow: 'HEALTHCARE INTELLIGENCE',
+      heading: 'Synaptic Intelligence for Patient Outcomes',
+      subtext: 'Unify fragmented clinical, operational, and patient data into a single reasoning fabric. NXπ connects Epic, Cerner, and legacy EMRs to deliver real-time care coordination without compromising HIPAA compliance.',
+      primaryCTA: 'Secure My Data',
+      secondaryCTA: 'View Care Logic'
+    },
+    proofPoints: [
+      { number: 'Zero', label: 'PII Exposure', icon: 'shield' },
+      { number: '100%', label: 'HIPAA Compliant', icon: 'zap' },
+      { number: 'Live', label: 'EHR Connectivity', icon: 'activity' },
+      { number: '40%', label: 'Ops Efficiency', icon: 'tool' }
+    ],
+    capabilities: [
+      {
+        tag: 'EMR SYNAPTIC LINK',
+        title: 'Unified Clinical Reasoning',
+        body: 'Connect directly to Epic and Cerner cores. AI agents reason across patient histories and clinical signals to identify adverse trends before they escalate.',
+        stat: 'Zero',
+        statLabel: 'Data Movement',
+        color: 'from-blue-600 to-cyan-600'
+      },
+      {
+        tag: 'PATIENT FLOW',
+        title: 'Autonomous Care Coordination',
+        body: 'Eliminate discharge delays and bed bottlenecks. AI agents coordinate across nursing, labs, and transport to maximize patient throughput and care quality.',
+        stat: '30%',
+        statLabel: 'Throughput Lift',
+        color: 'from-teal-600 to-emerald-600'
+      },
+      {
+        tag: 'SECURE COMPLIANCE',
+        title: 'Privacy-First Intelligence',
+        body: 'Reason across sensitive data within your secure perimeter. NXπ ensures no patient data ever leaves your VPC, maintaining absolute sovereignty.',
+        stat: '100%',
+        statLabel: 'Sovereignty',
+        color: 'from-purple-600 to-indigo-600'
+      }
+    ],
+    comparison: {
+      title: 'Healthcare Intelligence',
+      subtitle: 'Modernizing the Care Stack',
+      headers: ['Feature', 'Legacy HL7', 'Cloud AI', 'NXπ Health'],
+      rows: [
+        { feature: 'Privacy', sap: 'Fragile VPNs', sf: 'Third-Party Cloud', nxpi: 'In-Silo Reasoning' },
+        { feature: 'Connectivity', sap: 'Batch/Legacy', sf: 'Standard APIs', nxpi: 'Synaptic Handshake' },
+        { feature: 'Speed', sap: 'Hours/Days', sf: 'Seconds', nxpi: 'Milliseconds' }
+      ]
+    },
+    useCaseSectionHeading: 'Eliminate Care Latency. Maximize Patient Outcomes.',
+    useCases: [
+      {
+        industry: 'Clinical Ops',
+        title: 'Autonomous Flow',
+        body: 'Predict bed availability and coordinate discharge workflows autonomously across the entire hospital network.',
+        icon: 'activity',
+        image: '/images/usecases/quality.png'
+      },
+      {
+        industry: 'Compliance',
+        title: 'Continuous HIPAA Audit',
+        body: 'Monitor every data access point and reasoning path with full, tamper-proof traceability for audit readiness.',
+        icon: 'shield',
+        image: '/images/finance/audit.png'
+      },
+      {
+        industry: 'Life Sciences',
+        title: 'Trial Optimization',
+        body: 'Synchronize global clinical trial signals to identify adverse events and enrollment gaps in real-time.',
+        icon: 'zap',
+        image: '/images/usecases/esg.png'
+      }
+    ],
+    getStarted: {
+      steps: [
+        { title: 'Secure VPC Setup', desc: 'Deploy NXπ within your existing healthcare security perimeter.' },
+        { title: 'Connect EHR Core', desc: 'Link Epic or Cerner via secure Synaptic Link.' },
+        { title: 'Launch Care Agents', desc: 'Deploy your first coordination agents to the clinical floor.' }
+      ]
+    }
+  },
+  'order-to-cash': {
+    hero: {
+      eyebrow: 'BUSINESS USE CASE',
+      heading: 'Autonomous Order-to-Cash',
+      subtext: 'Eliminate manual bottlenecks in your revenue cycle. From order ingestion to final payment, NXπ orchestrates the entire process across SAP, Salesforce, and your banking layer.',
+      primaryCTA: 'Accelerate Revenue',
+      secondaryCTA: 'View O2C Workflow'
+    },
+    proofPoints: [
+      { number: '80%', label: 'Faster Cycles', icon: 'zap' },
+      { number: '99%', label: 'Billing Accuracy', icon: 'shield' },
+      { number: 'Live', label: 'Ledger Sync', icon: 'activity' },
+      { number: 'Zero', label: 'Manual Entry', icon: 'tool' }
+    ],
+    capabilities: [
+      {
+        tag: 'REVENUE ORCHESTRATION',
+        title: 'Intelligent Billing & Collection',
+        body: 'Automatically match purchase orders to invoices and trigger collection sequences based on real-time payment signals.',
+        stat: '15 Days',
+        statLabel: 'DSO Reduction',
+        color: 'from-blue-600 to-indigo-600'
+      },
+      {
+        tag: 'ORDER INTELLIGENCE',
+        title: 'Autonomous Order Validation',
+        body: 'Identify pricing discrepancies and inventory shortages before they reach the warehouse.',
+        stat: 'Zero',
+        statLabel: 'Order Errors',
+        color: 'from-purple-600 to-pink-600'
+      }
+    ],
+    comparison: {
+      title: 'O2C Transformation',
+      subtitle: 'Beyond standard automation',
+      headers: ['Feature', 'Legacy RPA', 'Standard ERP', 'NXπ O2C'],
+      rows: [
+        { feature: 'Logic', sap: 'Deterministic', sf: 'Built-in', nxpi: 'Reasoning' },
+        { feature: 'Interoperability', sap: 'Limited', sf: 'Siloed', nxpi: 'Universal MCP' },
+        { feature: 'Adaptability', sap: 'Low', sf: 'Medium', nxpi: 'Autonomous' }
+      ]
+    },
+    useCases: [
+      {
+        industry: 'Enterprise',
+        title: 'Global Invoicing Loop',
+        body: 'Manage complex multi-currency billing across 50+ regions autonomously.',
+        tag: 'Billing'
+      },
+      {
+        industry: 'Logistics',
+        title: 'Fulfillment Handshake',
+        body: 'Coordinate order release with real-time carrier availability signals.',
+        tag: 'Fulfillment'
+      }
+    ],
+    getStarted: {
+      steps: [
+        { title: 'Map Revenue Flow', desc: 'Identify order sources and ledger destinations.' },
+        { title: 'Deploy O2C Agent', desc: 'Configure your revenue orchestration logic.' },
+        { title: 'Optimize Cash Flow', desc: 'Monitor and refine your revenue cycle in real-time.' }
+      ]
+    }
+  },
+  'hire-to-retire': {
+    hero: {
+      eyebrow: 'HCM ORCHESTRATION',
+      heading: 'Synaptic Intelligence for the Modern Workforce',
+      subtext: 'Unify the employee lifecycle from interview to exit. NXπ connects Workday, ServiceNow, and IT cores into a single autonomous loop, eliminating HR friction and provisioning latency.',
+      primaryCTA: 'Accelerate My Workforce',
+      secondaryCTA: 'View HR Logic'
+    },
+    proofPoints: [
+      { number: '90%', label: 'Auto-Provisioning', icon: 'zap' },
+      { number: 'Zero', label: 'Manual Sync', icon: 'activity' },
+      { number: '100%', label: 'Record Integrity', icon: 'shield' },
+      { number: '24/7', label: 'Support Coverage', icon: 'tool' }
+    ],
+    capabilities: [
+      {
+        tag: 'WORKDAY LINK',
+        title: 'Unified Talent Logic',
+        body: 'Connect directly to your HCM core. AI agents autonomously trigger provisioning, training, and reviews based on real-time performance and organizational signals.',
+        stat: '25%',
+        statLabel: 'Retention Lift',
+        color: 'from-orange-600 to-red-600'
+      },
+      {
+        tag: 'SECURE PROVISIONING',
+        title: 'Autonomous IT Handshake',
+        body: 'Eliminate the ticket backlog. NXπ coordinates immediate access and hardware workflows across 400+ apps in milliseconds, ensuring day-one readiness.',
+        stat: '<10ms',
+        statLabel: 'Security Latency',
+        color: 'from-blue-600 to-indigo-600'
+      },
+      {
+        tag: 'EMPLOYEE EXPERIENCE',
+        title: 'Self-Service Intelligence',
+        body: 'Empower your workforce with 24/7 intelligent support that reasons across internal wikis, payroll, and benefits data without human intervention.',
+        stat: 'Zero',
+        statLabel: 'Support Lag',
+        color: 'from-purple-600 to-pink-600'
+      }
+    ],
+    comparison: {
+      title: 'HR Lifecycle Comparison',
+      subtitle: 'Modernizing the Employee Journey',
+      headers: ['Feature', 'Standard HRIS', 'Manual Ticket Ops', 'NXπ HR'],
+      rows: [
+        { feature: 'Onboarding', sap: 'Days/Weeks', sf: 'Days', nxpi: 'Milliseconds' },
+        { feature: 'Lifecycle', sap: 'Siloed', sf: 'Manual Sync', nxpi: 'Unified Loop' },
+        { feature: 'Visibility', sap: 'Static Reports', sf: 'Batch Sync', nxpi: 'Synaptic Live' }
+      ]
+    },
+    useCaseSectionHeading: 'Eliminate Workforce Latency. Maximize Talent Velocity.',
+    useCases: [
+      {
+        industry: 'Operations',
+        title: 'Day-One Readiness',
+        body: 'Automatically provision all software, hardware, and training for 100+ employees weekly with zero manual intervention.',
+        icon: 'zap',
+        image: '/images/usecases/workforce.png'
+      },
+      {
+        industry: 'Security',
+        title: 'Intelligent Offboarding',
+        body: 'Coordinate immediate access revocation and asset recovery across global teams in milliseconds upon exit signal.',
+        icon: 'shield',
+        image: '/images/finance/audit.png'
+      },
+      {
+        industry: 'Support',
+        title: 'Global Employee Desk',
+        body: 'Provide 24/7 intelligent reasoning across benefits, payroll, and internal policies in 50+ languages.',
+        icon: 'activity',
+        image: '/images/usecases/quality.png'
+      }
+    ],
+    getStarted: {
+      steps: [
+        { title: 'Audit HCM Stack', desc: 'Connect Workday, SuccessFactors, or ServiceNow via Synaptic Link.' },
+        { title: 'Map Lifecycle Logic', desc: 'Define your critical onboarding and provisioning gates.' },
+        { title: 'Enable Autonomy', desc: 'Let NXπ handle the manual orchestration across your HR stack.' }
+      ]
+    }
+  },
+  'erp-modernization': {
+    hero: {
+      eyebrow: 'ERP MODERNIZATION',
+      heading: 'Autonomous Modernization. Zero Migration.',
+      subtext: 'Bridge the gap between legacy SAP/Oracle and the modern cloud. NXπ allows you to reason over legacy ERP data without costly migrations, data lakes, or ETL pipelines.',
+      primaryCTA: 'Modernize My Stack',
+      secondaryCTA: 'View Synaptic Guide'
+    },
+    proofPoints: [
+      { number: 'Zero', label: 'Data Migration', icon: 'zap' },
+      { number: '400+', label: 'ERP Tables', icon: 'tool' },
+      { number: 'Live', label: 'Legacy Sync', icon: 'activity' },
+      { number: 'Secure', label: 'On-Prem Link', icon: 'shield' }
+    ],
+    capabilities: [
+      {
+        tag: 'SYNAPTIC BRIDGE',
+        title: 'Legacy-to-AI Reasoning',
+        body: 'Deploy modern AI agents directly on top of SAP R/3 or Oracle EBS. NXπ understands legacy schemas and translates them into actionable cloud-speed intelligence.',
+        stat: '10x',
+        statLabel: 'Agility Lift',
+        color: 'from-indigo-600 to-purple-600'
+      },
+      {
+        tag: 'NO-ETL FABRIC',
+        title: 'Zero Data Movement',
+        body: 'Stop building fragile data lakes. NXπ reasons over your core tables where they live, ensuring absolute data sovereignty and eliminating sync latency.',
+        stat: 'Zero',
+        statLabel: 'ETL Overhead',
+        color: 'from-emerald-600 to-teal-600'
+      },
+      {
+        tag: 'ORCHESTRATION LAYER',
+        title: 'Unified ERP Mesh',
+        body: 'Reason across multiple legacy ERP instances as a single, unified fabric. Eliminate the cross-silo decision gap that plagues the global enterprise.',
+        stat: 'Single',
+        statLabel: 'Logic Layer',
+        color: 'from-blue-600 to-cyan-600'
+      }
+    ],
+    comparison: {
+      title: 'Modernization Comparison',
+      subtitle: 'Why Synaptic beats Full Migration',
+      headers: ['Feature', 'Full Migration', 'Point AI Wrappers', 'NXπ Synaptic'],
+      rows: [
+        { feature: 'Cost', sap: 'Millions', sf: 'High Ops', nxpi: 'Fractional' },
+        { feature: 'Risk', sap: 'Catastrophic', sf: 'Data Drift', nxpi: 'Minimal' },
+        { feature: 'Agility', sap: 'Years to change', sf: 'Months', nxpi: 'Weeks' }
+      ]
+    },
+    useCaseSectionHeading: 'Modernize Your Legacy. Accelerate Your Future.',
+    useCases: [
+      {
+        industry: 'Manufacturing',
+        title: 'SAP R/3 Intelligence',
+        body: 'Surface real-time production insights from legacy 1990s SAP systems without migrating to S/4HANA.',
+        icon: 'activity',
+        image: '/images/usecases/maintenance.png'
+      },
+      {
+        industry: 'Retail',
+        title: 'Oracle EBS Sync',
+        body: 'Connect legacy Oracle inventory data to modern e-commerce demand signals in milliseconds.',
+        icon: 'zap',
+        image: '/images/usecases/quality.png'
+      },
+      {
+        industry: 'Compliance',
+        title: 'Legacy Audit Trail',
+        body: 'Create a modern, searchable audit trail across legacy financial records with full reasoning traceability.',
+        icon: 'shield',
+        image: '/images/finance/audit.png'
+      }
+    ],
+    getStarted: {
+      steps: [
+        { title: 'Inventory Legacy Stack', desc: 'Identify your critical ERP tables and legacy signals.' },
+        { title: 'Deploy Synaptic Link', desc: 'Securely bridge your on-prem data to the NXπ reasoning layer.' },
+        { title: 'Build New Value', desc: 'Deploy your first autonomous agents on top of your legacy core.' }
+      ]
+    }
+  },
+  nxpi: {
+    hero: {
+      eyebrow: 'THE UNIFIED AI PLATFORM',
+      heading: 'NXπ: Ask. Understand. Act.',
+      subtext: 'Next-generation enterprise AI infrastructure. Unified, self-hosted, and vendor-neutral platform replacing fragmented tools with one secure execution layer.',
+      primaryCTA: 'Request a Demo',
+      secondaryCTA: 'Request a Demo'
+    },
+    proofPoints: [
+      { number: '40+', label: 'LLM Models', icon: 'zap' },
+      { number: '8+', label: 'AI Tools', icon: 'tool' },
+      { number: '50', label: 'Agent Steps', icon: 'activity' },
+      { number: '100%', label: 'Self-Hosted', icon: 'shield' }
+    ],
+    capabilities: [
+      {
+        tag: 'CORE CHAT',
+        title: 'Persistent Thread-Based Conversations',
+        body: 'Connect with 40+ LLM models through shared exports, file attachments, and @mentions. One workspace for every provider.',
+        stat: '40+',
+        statLabel: 'LLM Providers',
+        color: 'from-blue-600 to-indigo-600'
+      },
+      {
+        tag: 'CUSTOM AGENTS',
+        title: 'Build Autonomous AI Agents',
+        body: 'Custom tools, LLM selection, and 1–50 step orchestration in 3 execution modes. Unlimited agents, zero per-use fees.',
+        stat: '1-50',
+        statLabel: 'Step Orchestration',
+        color: 'from-purple-600 to-pink-600'
+      },
+      {
+        tag: 'VISUAL WORKFLOWS',
+        title: 'Drag-and-Drop Workflow Builder',
+        body: 'Visual React Flow builder with conditional branches, tool nodes, and REST API deployment. Replace manual multi-step processes.',
+        stat: '9',
+        statLabel: 'Node Types',
+        color: 'from-emerald-600 to-teal-600'
+      },
+      {
+        tag: 'RAG ENGINE',
+        title: 'Knowledge-Grounded AI',
+        body: 'Hybrid vector + full-text retrieval. Auto-ingest PDFs, CSVs, and text files for grounded reasoning without hallucination.',
+        stat: '100%',
+        statLabel: 'Data Sovereignty',
+        color: 'from-orange-600 to-red-600'
+      },
+      {
+        tag: 'MCP INTEGRATION',
+        title: 'Zero-Code External Access',
+        body: 'Connect any MCP server for instant access to SAP, Salesforce, databases, and external APIs with zero code.',
+        stat: '∞',
+        statLabel: 'Integrations',
+        color: 'from-cyan-600 to-blue-600'
+      }
+    ],
+    comparison: {
+      title: 'Platform Comparison',
+      subtitle: 'NXπ vs. Legacy Enterprise AI',
+      headers: ['Feature', 'SAP Joule', 'Agentforce', 'NXπ'],
+      rows: [
+        { feature: 'LLM Providers', sap: 'SAP only', sf: 'Einstein', nxpi: '40+ Open' },
+        { feature: 'Agent Limits', sap: 'SAP-defined', sf: 'Max 20', nxpi: 'Unlimited' },
+        { feature: 'Pricing Model', sap: '€700/yr min', sf: '$2/convo', nxpi: 'Zero Per-Use' },
+        { feature: 'Deployment', sap: 'Cloud only', sf: 'SF Cloud', nxpi: '100% Self-Hosted' },
+        { feature: 'Integrations', sap: 'M365 only', sf: '$50K Mule', nxpi: 'MCP (Free)' }
+      ]
+    },
+    useCases: [
+      {
+        industry: 'Manufacturing',
+        title: 'AI Production Line Optimizer',
+        body: 'Analyze real-time shopfloor and ERP data to maximize throughput and reduce downtime.',
+        tag: 'Operations'
+      },
+      {
+        industry: 'Sales & CRM',
+        title: 'SAP + Salesforce Unified Layer',
+        body: 'Query both systems in natural language, replacing expensive integration platforms.',
+        tag: 'Intelligence'
+      },
+      {
+        industry: 'Supply Chain & ERP',
+        title: 'Autonomous Control Tower',
+        body: 'Predictive multi-agent intelligence to optimize decisions and provide real-time visibility.',
+        tag: 'Logistics'
+      },
+      {
+        industry: 'Finance',
+        title: 'AI CFO Co-Pilot',
+        body: 'Integrate financial and operational data for real-time insights and data-driven strategy.',
+        tag: 'Finance'
+      }
+    ],
+    getStarted: {
+      steps: [
+        { title: 'Request a Demo', desc: 'Schedule a tailored walkthrough for your ERP or compliance needs.' },
+        { title: 'Deploy on Your Infra', desc: 'Typical time-to-deploy under 4 weeks on any cloud or on-prem.' },
+        { title: 'Ship Results', desc: 'First intelligent automation in production within your first week.' }
+      ]
+    }
   }
 }
 
@@ -581,7 +1508,7 @@ export const gapIntelligencePage = {
     eyebrow: 'Filling the Enterprise Void',
     heading: 'GAP-FILLING Intelligence',
     subtext: 'Traditional AI leaves gaps in security, data sovereignty, and auditability. NXπ is the synaptic bridge that fills those gaps with autonomous precision.',
-    primaryCTA: 'Explore the gap analysis',
+    primaryCTA: 'Request a Demo',
     secondaryCTA: 'View technical specs'
   },
   pillars: [
@@ -641,4 +1568,100 @@ export const gapIntelligencePage = {
     { feature: 'Unified Token Vault', nxpi: true, competition: 'Siloed Keys' },
     { feature: 'Custom Agent Creation', nxpi: true, competition: 'Proprietary Wrappers' }
   ]
+}
+export const integrationsPage = {
+  hero: {
+    eyebrow: 'CONNECTIVITY',
+    heading: 'The Universal Adapter Powered by MCP',
+    subtext: 'NXπ is built on the Model Context Protocol (MCP), a standardized interface that replaces custom-coded integrations with a single, synaptic bridge. Reason across your entire enterprise stack with zero-latency overhead.',
+    primaryCTA: 'Deploy Connectors',
+    secondaryCTA: 'View MCP Specs'
+  },
+  proofPoints: [
+    { number: '400+', label: 'Pre-built Links', icon: 'zap' },
+    { number: 'Zero', label: 'Custom Plumbing', icon: 'tool' },
+    { number: '1ms', label: 'Latency Overhead', icon: 'activity' },
+    { number: 'Secure', label: 'VPC Handshake', icon: 'shield' }
+  ],
+  capabilities: [
+    {
+      tag: 'SECURE INGESTION',
+      title: 'Zero-Knowledge Connectivity',
+      body: 'Connect any MCP server instantly with scoped RBAC policies. NXπ supports both stdio-based local processes and SSE remote services securely without data exposure.',
+      stat: 'Zero',
+      statLabel: 'Data Exposure',
+      color: 'from-blue-600 to-indigo-600'
+    },
+    {
+      tag: 'SYNAPTIC LOGIC',
+      title: 'Cross-Silo Reasoning',
+      body: 'Intelligence synthesizes data from disparate silos. Agents can query a PostgreSQL database and a Salesforce record in one single reasoning step.',
+      stat: '∞',
+      statLabel: 'Interop Depth',
+      color: 'from-purple-600 to-pink-600'
+    },
+    {
+      tag: 'PROTOCOL DEPTH',
+      title: 'VPC-Native Handshake',
+      body: 'We build on top of the open MCP standard to provide a unified interface for data and tools, enabling models to interact with the real world without custom ETL.',
+      stat: '100%',
+      statLabel: 'Sovereignty',
+      color: 'from-emerald-600 to-teal-600'
+    }
+  ],
+  comparison: {
+    title: 'Connectivity Comparison',
+    subtitle: 'Why Synaptic beats API Wrappers',
+    headers: ['Feature', 'Legacy RPA', 'Point Solutions', 'NXπ MCP'],
+    rows: [
+      { feature: 'Architecture', sap: 'Fragile Scripts', sf: 'API Callouts', nxpi: 'Synaptic Mesh' },
+      { feature: 'Governance', sap: 'Opaque', sf: 'Token-based', nxpi: 'Scoped RBAC' },
+      { feature: 'Maintenance', sap: 'High/Constant', sf: 'Medium', nxpi: 'Standardized' }
+    ]
+  },
+  useCaseSectionHeading: 'Connectivity Catalog. Standardized Enterprise Interop.',
+  useCases: [
+    {
+      industry: 'Business & ERP',
+      title: 'Enterprise Core',
+      body: 'SAP S/4HANA, Salesforce, ServiceNow, Microsoft Dynamics.',
+      icon: 'currency',
+      image: '/images/finance/o2c.png'
+    },
+    {
+      industry: 'Knowledge & Data',
+      title: 'Context Layer',
+      body: 'Notion, Confluence, SharePoint, PostgreSQL, Snowflake.',
+      icon: 'strategy',
+      image: '/images/finance/budget.png'
+    },
+    {
+      industry: 'Engineering & Dev',
+      title: 'System Lifecycle',
+      body: 'GitHub, Jira, GitLab, Linear, Sentry.',
+      icon: 'tool',
+      image: '/images/usecases/maintenance.png'
+    },
+    {
+      industry: 'Agentic Utilities',
+      title: 'Tool Expansion',
+      body: 'Web Search (Exa), Browser Automation, Python Sandbox, Google Maps.',
+      icon: 'zap',
+      image: '/images/usecases/order-to-cash.png'
+    },
+    {
+      industry: 'Compliance',
+      title: 'Governance Link',
+      body: 'VPC Native secure links to internal audit and monitoring stacks.',
+      icon: 'shield',
+      image: '/images/finance/audit.png'
+    }
+  ],
+  getStarted: {
+    steps: [
+      { title: 'Discovery', desc: 'Models discover available tools and resources via the MCP manifest.' },
+      { title: 'Negotiation', desc: 'NXπ handles the authentication and transport negotiation via stdio or SSE.' },
+      { title: 'Execution', desc: 'The tool is invoked within the secure VPC perimeter and result is streamed.' }
+    ]
+  }
 }

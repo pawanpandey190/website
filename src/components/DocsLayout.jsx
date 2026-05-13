@@ -7,7 +7,7 @@ export default function DocsLayout({ children }) {
 
     return (
         <div className="bg-white min-h-screen">
-            <main className="pt-20">
+            <main>
                 <motion.div
                     key={location.pathname}
                     initial={{ opacity: 0, y: 20 }}

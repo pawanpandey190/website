@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { CheckCircle2 } from 'lucide-react'
+import { CheckCircle2, ArrowRight } from 'lucide-react'
 import { moreThanPlatform } from '../lib/content'
 
 export default function StreamlinedData() {
@@ -36,7 +36,7 @@ export default function StreamlinedData() {
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 className="group relative p-[1.5px] rounded-[2.5rem] bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 hover:scale-[1.03] transition-all duration-500"
               >
-                <div className="bg-white p-8 rounded-[2.4rem] h-full flex flex-col justify-between gap-6">
+                <div className="bg-white p-8 rounded-[2.4rem] h-full flex flex-col gap-6">
                   <div className="flex flex-col gap-6">
                     <div className="w-12 h-12 rounded-2xl bg-zinc-50 border border-black/5 flex items-center justify-center shadow-sm group-hover:bg-[var(--color-primary)] group-hover:text-white transition-all duration-500">
                       <CheckCircle2 size={20} />
@@ -45,13 +45,13 @@ export default function StreamlinedData() {
                       {point.text}
                     </span>
                   </div>
-                  
+
                   <a 
                     href={point.link}
-                    className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-black/30 group-hover:text-[var(--color-primary)] transition-colors"
+                    className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-black/30 group-hover:text-[var(--color-primary)] transition-all"
                   >
-                    Explore More
-                    <div className="w-4 h-px bg-current opacity-20 group-hover:w-8 transition-all" />
+                    Explore
+                    <ArrowRight size={14} />
                   </a>
                 </div>
               </motion.div>

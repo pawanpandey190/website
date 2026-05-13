@@ -6,19 +6,24 @@ const navItems = [
   {
     label: 'Platform',
     items: [
-      { name: 'NXπ platform', href: '/platform', desc: 'Zero-latency intelligence architecture for the enterprise' },
+      { name: 'NXπ platform', href: '/platform', desc: 'Unified zero-latency intelligence architecture' },
       { name: 'GAP-Filling Intelligence', href: '/gap-intelligence', desc: 'Eliminate the gap between signal and action' },
-      { name: 'Pricing & ROI', href: '/pricing', desc: 'Flexible enterprise plans for scalable AI deployment' },
-      { name: 'Innovation Loop', href: '/innovation', desc: 'Continuous reasoning and autonomous agent orchestration' },
+      { name: 'Capabilities', href: '/platform#capabilities', desc: '17 integrated modules for production workloads' },
+      { name: 'Use Cases', href: '/platform#use-cases', desc: 'Real enterprise deployments and outcomes' },
+      { name: 'How It Works', href: '/platform#how-it-works', desc: '8-step traceable RAG pipeline architecture' },
+      { name: 'Connector Ecosystem', href: '/integrations', desc: '400+ pre-built synaptic links to any enterprise app' },
     ]
   },
   {
     label: 'Solutions',
     items: [
-      { name: 'Operations Automation', href: '/solutions/operations', desc: 'Automate complex operational workflows' },
-      { name: 'Knowledge Intelligence', href: '/solutions/knowledge', desc: 'Turn documents into cited answers' },
-      { name: 'Multi-Agent Pipelines', href: '/solutions/agents', desc: 'Delegate tasks to specialist agent teams' },
-      { name: 'Real-Time Analytics', href: '/solutions/analytics', desc: 'Surface insights from live data streams' },
+      { name: 'Finance Automation', href: '/solutions/finance', desc: 'AI CFO Co-Pilot and autonomous financial operations' },
+      { name: 'Manufacturing Intelligence', href: '/solutions/operations', desc: 'Industry 5.0 production line optimization' },
+      { name: 'Supply Chain Orchestration', href: '/solutions/supply-chain', desc: 'Autonomous control tower for global logistics' },
+      { name: 'Healthcare Intelligence', href: '/solutions/healthcare', desc: 'HIPAA-compliant patient data reasoning' },
+      { name: 'Order-to-Cash', href: '/solutions/order-to-cash', desc: 'Accelerate revenue cycles with multi-agent logic' },
+      { name: 'Hire-to-Retire', href: '/solutions/hire-to-retire', desc: 'Unified employee lifecycle management' },
+      { name: 'ERP Modernization', href: '/solutions/erp-modernization', desc: 'Modernize SAP/Oracle without data migration' },
     ]
   },
   {
@@ -64,42 +69,64 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  useEffect(() => { 
-    setOpen(false) 
+  useEffect(() => {
+    setOpen(false)
     setActiveDropdown(null)
   }, [pathname])
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b ${
-        scrolled ? 'bg-white/80 backdrop-blur-xl border-black/5' : 'bg-transparent border-transparent'
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b ${scrolled ? 'bg-white/80 backdrop-blur-xl border-black/5' : 'bg-transparent border-transparent'
+        }`}
     >
       <nav className="max-w-[1400px] mx-auto px-6 h-20 flex items-center justify-between">
         <div className="flex items-center gap-16">
           {/* Logo */}
-          <Link to="/" onClick={() => handleLinkClick('/')} className="flex items-baseline gap-0.5 group">
-            <span className={`text-2xl font-bold tracking-tighter leading-none transition-colors ${scrolled ? 'text-black' : 'text-white'}`}>NX</span>
-            <span className={`text-2xl font-bold leading-none transition-colors ${scrolled ? 'text-black' : 'text-white'}`}>π</span>
+          <Link to="/" onClick={() => handleLinkClick('/')} className="flex items-center gap-4 group">
+            <div className="flex items-center gap-3">
+              {/* Official Logo Image */}
+              <div className="relative h-10 w-auto shrink-0">
+                <img 
+                  src="/images/logo-official.png" 
+                  alt="Negentrophi" 
+                  className={`h-full w-auto object-contain transition-all duration-500 ${
+                    !scrolled ? 'brightness-0 invert' : ''
+                  }`}
+                />
+              </div>
+            </div>
+
+            {/* Vertical Divider */}
+            <div className={`h-6 w-px ${scrolled ? 'bg-black/10' : 'bg-white/20'} transition-colors duration-500`} />
+
+            {/* Platform Shorthand - Multi-Tier Style */}
+            <div className="flex flex-col">
+              <div className={`flex items-baseline font-black transition-colors duration-500 ${scrolled ? 'text-[var(--color-primary)]' : 'text-white'}`} style={{ fontFamily: "'Poppins', sans-serif" }}>
+                <span className="text-xl tracking-tight">NXπ</span>
+              </div>
+              <div className={`text-[8px] font-bold uppercase tracking-[0.2em] transition-colors duration-500 ${scrolled ? 'text-black/30' : 'text-white/30'}`}>
+                Platform
+              </div>
+            </div>
           </Link>
 
           {/* Desktop Nav */}
           <div className="hidden lg:flex items-center gap-2">
             {navItems.map((item, index) => (
-              <div 
+              <div
                 key={item.label}
                 className="relative group"
                 onMouseEnter={() => setActiveDropdown(index)}
                 onMouseLeave={() => setActiveDropdown(null)}
               >
                 <button className={`flex items-center gap-2 px-5 py-2 text-[11px] font-black tracking-[0.15em] uppercase transition-all duration-300
-                  ${activeDropdown === index 
-                    ? 'text-[var(--color-primary)]' 
+                  ${activeDropdown === index
+                    ? 'text-[var(--color-primary)]'
                     : scrolled ? 'text-black/80 hover:text-[var(--color-primary)]' : 'text-white/90 hover:text-white'}`}>
                   {item.label}
                   <ChevronDown size={12} className={`transition-transform duration-300 opacity-50 ${activeDropdown === index ? 'rotate-180 opacity-100 text-[var(--color-primary)]' : ''}`} />
                 </button>
-                
+
                 {/* Dropdown Panel */}
                 <div className={`absolute top-full left-0 w-[22rem] pt-6 transition-all duration-300 origin-top-left
                   ${activeDropdown === index ? 'opacity-100 scale-100 pointer-events-auto translate-y-0' : 'opacity-0 scale-95 pointer-events-none -translate-y-2'}`}>
@@ -123,8 +150,8 @@ export default function Navbar() {
               </div>
             ))}
             <Link
-              to="/#pricing"
-              onClick={() => handleLinkClick('/#pricing')}
+              to="/pricing"
+              onClick={() => handleLinkClick('/pricing')}
               className={`px-5 py-2 text-[11px] font-black tracking-[0.15em] uppercase transition-all duration-300 ${scrolled ? 'text-black/80 hover:text-black' : 'text-white/90 hover:text-white'}`}
             >
               Pricing
@@ -143,9 +170,8 @@ export default function Navbar() {
           </Link>
           <Link
             to="/contact"
-            className={`px-8 py-3.5 rounded-full font-bold text-[11px] tracking-[0.15em] uppercase transition-all ${
-              scrolled ? 'bg-black text-white hover:bg-zinc-800' : 'bg-white text-black hover:bg-zinc-100'
-            }`}
+            className={`px-8 py-3.5 rounded-full font-bold text-[11px] tracking-[0.15em] uppercase transition-all ${scrolled ? 'bg-black text-white hover:bg-zinc-800' : 'bg-white text-black hover:bg-zinc-100'
+              }`}
           >
             Contact Sales
           </Link>

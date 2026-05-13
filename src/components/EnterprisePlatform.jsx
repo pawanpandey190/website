@@ -43,8 +43,8 @@ export default function EnterprisePlatform() {
               </div>
 
               {/* 30% Text Section */}
-              <div className="h-[30%] p-6 flex flex-col justify-between bg-white group-hover:bg-[var(--boomi-blue-light)]/30 transition-colors duration-500">
-                <div>
+              <div className="flex-1 p-6 flex flex-col bg-white group-hover:bg-[var(--boomi-blue-light)]/30 transition-colors duration-500">
+                <div className="mb-4">
                   <h3 className="text-[15px] font-bold text-black mb-1 group-hover:text-[var(--color-primary)] transition-colors">
                     {tile.title}
                   </h3>
@@ -55,9 +55,9 @@ export default function EnterprisePlatform() {
                 
                 <a 
                   href={tile.link} 
-                  className="text-[10px] font-bold text-[var(--color-primary)] uppercase tracking-wider flex items-center gap-2 mt-2 group/link"
+                  className="btn-premium-blue !py-1 !px-3 !text-[10px] self-start mt-auto"
                 >
-                  Explore <ArrowRight size={12} className="group-hover/link:translate-x-1 transition-transform" />
+                  Request a Demo <ArrowRight size={8} />
                 </a>
               </div>
             </motion.div>

@@ -49,8 +49,8 @@ export default function PlatformOverview() {
                   ))}
                 </div>
 
-                <a href="#learn-more" className="text-xs font-bold text-[var(--color-primary)] uppercase tracking-wider flex items-center gap-2 group-hover:gap-3 transition-all pt-6 border-t border-[var(--color-border)]">
-                  Explore <ArrowRight size={14} />
+                <a href="#learn-more" className="btn-premium-blue !py-3 !px-6 !text-[9px] self-start mt-6">
+                  Request a Demo <ArrowRight size={12} />
                 </a>
               </motion.div>
             )

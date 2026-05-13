@@ -203,7 +203,7 @@ export const aboutContent = {
     eyebrow: 'Our Flagship Product',
     heading: 'NXπ — Built on everything we know about enterprise AI',
     body: 'NXπ is the culmination of Negentrophi\'s expertise distilled into a single, enterprise-ready platform. It eliminates decision latency by replacing manual data correlation with a continuous AI reasoning loop — connecting every signal to a prescriptive action in milliseconds.',
-    cta: 'Explore the Platform',
+    cta: 'Request a Demo',
     ctaHref: '/',
   },
 }
@@ -221,7 +221,7 @@ export const blogContent = {
       title: 'Why Enterprises Are Stuck Between Too Many Systems and Too Little Execution',
       tag: 'Enterprise Architecture',
       readTime: '7 min read',
-      teaser: "Most enterprises don't lack tools. They lack a way to connect them. Explore why the gap between data and decisions keeps growing — and how to close it.",
+      teaser: "Most enterprises don't lack tools. They lack a way to connect them. Request a Demo why the gap between data and decisions keeps growing — and how to close it.",
       color: '#6D28D9',
     },
     {

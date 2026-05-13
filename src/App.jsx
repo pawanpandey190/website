@@ -18,6 +18,7 @@ import GapIntelligencePage from './pages/GapIntelligencePage'
 import InnovationPage from './pages/InnovationPage'
 import PricingPage from './pages/PricingPage'
 import SolutionDetailPage from './pages/SolutionDetailPage'
+import IntegrationsPage from './pages/IntegrationsPage'
 
 // Enhanced navigation observer: handles scroll-to-top AND hash-based scrolling across pages
 function NavigationObserver() {
@@ -65,6 +66,7 @@ function Layout() {
           <Route path="/gap-intelligence" element={<GapIntelligencePage />} />
           <Route path="/innovation" element={<InnovationPage />} />
           <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/integrations" element={<IntegrationsPage />} />
           <Route path="/solutions/:slug" element={<SolutionDetailPage />} />
           <Route path="/docs/:topic" element={<DocsPage />} />
           <Route path="/docs" element={<DocsPage />} />
