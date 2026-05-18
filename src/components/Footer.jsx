@@ -7,7 +7,7 @@ const footerLinks = [
     links: [
       { label: 'Platform Pillars', route: '/pillars' },
       { label: 'How It Works', route: '/platform#how-it-works' },
-      { label: 'Connector Ecosystem', route: '/integrations' },
+      { label: 'Integrations', route: '/integrations' },
     ],
   },
   {

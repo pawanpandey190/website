@@ -22,7 +22,7 @@ const navItems = [
         ]
       },
       { name: 'How It Works', href: '/platform#how-it-works', desc: '8-step traceable RAG pipeline architecture' },
-      { name: 'Connector Ecosystem', href: '/integrations', desc: '400+ pre-built synaptic links to any enterprise app' },
+      { name: 'Integrations', href: '/integrations', desc: '60+ integrations across ERP, CRM, databases, cloud, and LLM providers' },
     ]
   },
   {
