@@ -187,7 +187,7 @@ export default function DocsPage() {
         <DocsLayout>
             <div className="bg-white min-h-screen text-black">
                 {/* Hero Section */}
-                <section className="relative pt-48 pb-32 overflow-hidden bg-[var(--color-navy)]">
+                <section className="relative min-h-[90vh] flex flex-col justify-center items-center pb-20 pt-32 overflow-hidden bg-[var(--color-navy)]">
                     {/* Concentric Circle Pattern (Boomi-style) */}
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[1200px] pointer-events-none opacity-20">
                         {[1, 2, 3, 4, 5].map((i) => (

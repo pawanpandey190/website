@@ -6,9 +6,11 @@ import {
 } from 'lucide-react'
 import { integrationsPage } from '../lib/content'
 import CTA from '../components/CTA'
+import { useDemoModal } from '../context/DemoModalContext'
 
 export default function IntegrationsPage() {
   const c = integrationsPage
+  const { openDemoModal } = useDemoModal()
   const [activeTab, setActiveTab] = useState('Overview')
   const [isSticky, setIsSticky] = useState(false)
   const navRef = useRef(null)
@@ -65,7 +67,7 @@ export default function IntegrationsPage() {
     <div className="bg-white min-h-screen text-black">
       
       {/* Hero Section */}
-      <section ref={sectionRefs.Overview} className="relative pt-64 pb-48 overflow-hidden bg-[var(--color-navy)] text-center">
+      <section ref={sectionRefs.Overview} className="relative min-h-[90vh] flex flex-col justify-center items-center pb-20 pt-32 overflow-hidden bg-[var(--color-navy)] text-center">
         {/* Concentric Circle Pattern */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[1200px] pointer-events-none opacity-20">
           {[1, 2, 3, 4, 5].map((i) => (
@@ -184,7 +186,7 @@ export default function IntegrationsPage() {
                     <p className="text-black/50 text-lg leading-relaxed font-medium mb-8">
                       {cap.body}
                     </p>
-                    <button className="btn-premium-blue !py-4 !px-8 self-start mt-6">
+                    <button onClick={openDemoModal} className="btn-premium-blue !py-4 !px-8 self-start mt-6">
                       Request a Demo
                       <ArrowRight size={14} />
                     </button>

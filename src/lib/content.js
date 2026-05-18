@@ -7,7 +7,7 @@ export const hero = {
   subtext:
     'NXπ eliminates decision latency by replacing manual data correlation with a continuous AI reasoning loop — connecting every signal to a prescriptive action in milliseconds.',
   cta_primary: 'Request a Demo',
-  cta_secondary: 'Request a Demo',
+  cta_secondary: 'Contact Sales',
   stats: [
     { number: '40+', label: 'AI Models' },
     { number: '10', label: 'LLM Providers' },

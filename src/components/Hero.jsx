@@ -1,8 +1,11 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, Box } from 'lucide-react'
 import { hero } from '../lib/content'
+import { useDemoModal } from '../context/DemoModalContext'
 
 export default function Hero() {
+  const { openDemoModal } = useDemoModal()
+
   return (
     <section className="relative min-h-[90vh] flex flex-col justify-center items-center pb-20 pt-32 overflow-hidden bg-[var(--color-navy)]">
       {/* Concentric Circle Pattern (Boomi-style) */}
@@ -51,9 +54,9 @@ export default function Hero() {
 
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-            <a href="#cta" className="btn-primary w-full sm:w-auto text-center">
+            <button onClick={openDemoModal} className="btn-primary w-full sm:w-auto text-center">
               {hero.cta_primary}
-            </a>
+            </button>
             <a href="#platform" className="px-8 py-3.5 rounded-full border border-white/20 text-white font-semibold text-sm hover:bg-white/10 transition-all w-full sm:w-auto text-center">
               {hero.cta_secondary}
             </a>

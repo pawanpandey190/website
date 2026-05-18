@@ -79,7 +79,7 @@ export default function PricingPage() {
   return (
     <div className="bg-white min-h-screen text-black">
       {/* Hero Section */}
-      <section className="relative pt-64 pb-48 overflow-hidden bg-[var(--color-navy)]">
+      <section className="relative min-h-[90vh] flex flex-col justify-center items-center pb-20 pt-32 overflow-hidden bg-[var(--color-navy)]">
         {/* Animated Orbs */}
         <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-[var(--boomi-blue)]/10 rounded-full blur-[120px] animate-pulse" />
         <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[100px] animate-pulse delay-700" />

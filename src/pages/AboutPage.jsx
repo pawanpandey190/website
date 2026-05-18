@@ -58,7 +58,7 @@ export default function AboutPage() {
     <div className="bg-white min-h-screen text-black">
       
       {/* Hero Section - Centered Navy */}
-      <section className="relative pt-64 pb-48 overflow-hidden bg-[var(--color-navy)] text-center">
+      <section className="relative min-h-[90vh] flex flex-col justify-center items-center pb-20 pt-32 overflow-hidden bg-[var(--color-navy)] text-center">
         {/* Concentric Circle Pattern */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[1200px] pointer-events-none opacity-20">
           {[1, 2, 3, 4, 5].map((i) => (

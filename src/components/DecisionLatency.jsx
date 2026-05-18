@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Globe, PieChart, Cpu, ArrowRight, Activity } from 'lucide-react'
 import { decisionLatency as c } from '../lib/content'
+import { useDemoModal } from '../context/DemoModalContext'
 
 const iconMap = {
   Globe,
@@ -9,6 +10,8 @@ const iconMap = {
 }
 
 export default function DecisionLatency() {
+  const { openDemoModal } = useDemoModal()
+
   return (
     <section className="py-40 bg-zinc-50">
       <div className="max-w-[1400px] mx-auto px-6 md:px-20">
@@ -89,7 +92,7 @@ export default function DecisionLatency() {
                       </div>
                     </div>
 
-                    <button className="btn-premium-blue !py-4 !px-8 self-start">
+                    <button onClick={openDemoModal} className="btn-premium-blue !py-4 !px-8 self-start">
                       Request a Demo
                       <ArrowRight size={14} />
                     </button>

@@ -1,10 +1,13 @@
 import { motion } from 'framer-motion'
 import { platform } from '../lib/content'
 import { ArrowRight, Layers, Bot, GitMerge, Database, Cpu } from 'lucide-react'
+import { useDemoModal } from '../context/DemoModalContext'
 
 const icons = [Layers, Cpu, GitMerge, Bot, Database]
 
 export default function PlatformOverview() {
+  const { openDemoModal } = useDemoModal()
+
   return (
     <section id="platform" className="py-24 bg-zinc-50 border-b border-[var(--color-border)]">
       <div className="max-w-[1400px] mx-auto px-6">
@@ -49,9 +52,9 @@ export default function PlatformOverview() {
                   ))}
                 </div>
 
-                <a href="#learn-more" className="btn-premium-blue !py-3 !px-6 !text-[9px] self-start mt-6">
+                <button onClick={openDemoModal} className="btn-premium-blue !py-3 !px-6 !text-[9px] self-start mt-6">
                   Request a Demo <ArrowRight size={12} />
-                </a>
+                </button>
               </motion.div>
             )
           })}

@@ -1,0 +1,23 @@
+Page Name,URL,Key Features & Updates,Status,Review Notes
+Home Page,/,High-fidelity hero section with official NXπ logo; synaptic layer visuals; zero-latency value prop; streamlined navigation.,Ready for Review,Check logo inversion on scroll (Dark to Light transition)
+About Negentrophi,/about,Modernized content: Mission; Vision; Founding Principles; and Leadership vision sections.,Ready for Review,Verify bio consistency with latest corporate messaging
+Platform Overview,/platform,Unified stack presentation; STICKY STACKED Capabilities cards; AUTO-PLAYING Use Case carousel; 8-step RAG Architecture infographic.,Ready for Review,Test carousel hover-pause and card stacking performance
+GAP-Filling Intelligence,/gap-intelligence,Strategic deep-dive into eliminating decision latency between signal and action.,Ready for Review,Verify technical diagrams rendering
+Connector Ecosystem,/integrations,Showcase of 400+ pre-built synaptic links to enterprise apps (SAP; Oracle; etc.).,Ready for Review,Check responsive grid alignment
+Pricing & ROI,/pricing,Monte Carlo simulation-based pricing engine; interactive ROI calculator; enterprise plan breakdown.,Ready for Review,Test ROI slider logic and multiple calculations
+Innovation,/innovation,Forward-looking R&D and platform evolution notes.,Ready for Review,Verify content relevance
+Solutions: Finance,/solutions/finance,AI CFO Co-Pilot; autonomous financial operations; high-fidelity role-based visuals.,Ready for Review,Verify industry-specific terminology
+Solutions: Manufacturing,/solutions/operations,Industry 5.0 production line optimization; maintenance and quality control use cases.,Ready for Review,Check 3D asset rendering
+Solutions: Supply Chain,/solutions/supply-chain,Autonomous control tower for global logistics; real-time tracking visualization.,Ready for Review,Verify logistics terminology
+Solutions: Healthcare,/solutions/healthcare,HIPAA-compliant patient data reasoning; medical research acceleration.,Ready for Review,Check compliance tagging
+Solutions: Order-to-Cash,/solutions/order-to-cash,Revenue cycle acceleration with multi-agent logic; autonomous collections.,Ready for Review,Verify billing workflow visuals
+Solutions: Hire-to-Retire,/solutions/hire-to-retire,Unified employee lifecycle management; HR process automation.,Ready for Review,Check employee journey flow
+Solutions: ERP Modernization,/solutions/erp-modernization,Modernize SAP/Oracle without data migration; semantic overlay logic.,Ready for Review,Verify integration architecture
+Security Architecture,/security,Data governance; encryption protocols; multi-tenancy logic; zero-trust foundations.,Ready for Review,Technical security audit recommended
+Compliance & Security,/compliance,Institutional trust center; SOC 2 & GDPR roadmaps; status indicators; roadmap grids.,Ready for Review,Verify status badge colors against brand palette
+Privacy Policy,/privacy,Standardized enterprise legal structure; monochrome institutional aesthetic; C-suite readable layout.,Ready for Review,Legal counsel audit required for text content
+Terms of Service,/terms,Standardized enterprise legal structure; harmonized vertical rhythm (py-40); premium card aesthetics.,Ready for Review,Legal counsel audit required for text content
+Blog & Insights,/blog,Modernized grid for release notes and technical insights.,Ready for Review,Ensure thumbnail aspect ratios are consistent
+Careers,/careers,Talent acquisition and core culture values presentation.,Ready for Review,Verify job board integration
+Documentation,/docs,Architectural guides and API references with high-fidelity layout.,Ready for Review,Check sidebar navigation depth
+Contact & Demo,/contact,Lead-generation optimized form; unified enterprise request funnel.,Ready for Review,Test form submission triggers

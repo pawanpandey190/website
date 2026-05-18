@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { ThemeProvider } from './context/ThemeContext'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import DemoModal from './components/DemoModal'
 import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
 import BlogPage from './pages/BlogPage'
@@ -17,8 +18,11 @@ import PlatformPage from './pages/PlatformPage'
 import GapIntelligencePage from './pages/GapIntelligencePage'
 import InnovationPage from './pages/InnovationPage'
 import PricingPage from './pages/PricingPage'
+import PartnersPage from './pages/PartnersPage'
 import SolutionDetailPage from './pages/SolutionDetailPage'
 import IntegrationsPage from './pages/IntegrationsPage'
+import PillarsPage from './pages/PillarsPage'
+import { DemoModalProvider } from './context/DemoModalContext'
 
 // Enhanced navigation observer: handles scroll-to-top AND hash-based scrolling across pages
 function NavigationObserver() {
@@ -66,13 +70,16 @@ function Layout() {
           <Route path="/gap-intelligence" element={<GapIntelligencePage />} />
           <Route path="/innovation" element={<InnovationPage />} />
           <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/partners" element={<PartnersPage />} />
           <Route path="/integrations" element={<IntegrationsPage />} />
+          <Route path="/pillars" element={<PillarsPage />} />
           <Route path="/solutions/:slug" element={<SolutionDetailPage />} />
           <Route path="/docs/:topic" element={<DocsPage />} />
           <Route path="/docs" element={<DocsPage />} />
         </Routes>
       </main>
       <Footer />
+      <DemoModal />
     </div>
   )
 }
@@ -80,9 +87,11 @@ function Layout() {
 export default function App() {
   return (
     <ThemeProvider>
-      <BrowserRouter>
-        <Layout />
-      </BrowserRouter>
+      <DemoModalProvider>
+        <BrowserRouter>
+          <Layout />
+        </BrowserRouter>
+      </DemoModalProvider>
     </ThemeProvider>
   )
 }

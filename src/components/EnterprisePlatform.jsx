@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Database, Bot, ShieldCheck, Cpu, ArrowRight } from 'lucide-react'
 import { enterprisePlatform } from '../lib/content'
+import { useDemoModal } from '../context/DemoModalContext'
 
 const iconMap = {
   Database,
@@ -10,6 +11,8 @@ const iconMap = {
 }
 
 export default function EnterprisePlatform() {
+  const { openDemoModal } = useDemoModal()
+
   return (
     <section className="py-24 bg-zinc-50 overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-20">
@@ -53,12 +56,12 @@ export default function EnterprisePlatform() {
                   </p>
                 </div>
                 
-                <a 
-                  href={tile.link} 
+                <button 
+                  onClick={openDemoModal}
                   className="btn-premium-blue !py-1 !px-3 !text-[10px] self-start mt-auto"
                 >
                   Request a Demo <ArrowRight size={8} />
-                </a>
+                </button>
               </div>
             </motion.div>
           ))}

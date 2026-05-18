@@ -1183,3 +1183,159 @@ export const docsContent = {
   },
 }
 
+export const pillarsContent = {
+  hero: {
+    eyebrow: 'Platform Foundations',
+    headline: 'Platform Pillars',
+    subtext: 'Built for the regulated enterprise. Engineered for zero-latency execution. NXπ is anchored by six architectural pillars that transform fragmented disorder into a single, intelligent operating system.',
+    primaryCTA: 'Watch Synaptic Demo',
+    secondaryCTA: 'Request a Demo'
+  },
+  pillars: [
+    {
+      id: 'pillar-1',
+      num: '01',
+      title: 'MCP Integration Fabric',
+      intro: 'NXπ is a first-class Model Context Protocol host. Every major system, from SAP to Salesforce, plugs into the same governed control plane.',
+      cards: [
+        {
+          title: 'Universal Connector Fabric',
+          tagline: 'every system, one protocol.',
+          description: 'Plug into 17,000+ community MCP servers and every major enterprise system through a single governed control plane. SSE, stdio, and WebSocket transports included.',
+          stats: ['17k+ Servers', 'SSE & stdio', 'Auto-Reconnect', 'Dynamic Discovery'],
+          image: '/images/mcp_fabric_viz_1778829695632.png',
+          color: 'from-blue-600 to-indigo-600'
+        },
+        {
+          title: 'Enterprise Security Layer',
+          tagline: 'governed, federated access.',
+          description: 'OAuth federation with token refresh for SAP BTP and Salesforce Connected Apps. Per-user MCP access via label policies ensures finance sees SAP FI, sales sees Salesforce.',
+          stats: ['OAuth 2.0', 'Token Refresh', 'Label Policies', 'RBAC Scoping'],
+          image: '/images/mcp_security_viz_1778830733513.png',
+          color: 'from-indigo-600 to-blue-600'
+        }
+      ]
+    },
+    {
+      id: 'pillar-2',
+      num: '02',
+      title: 'Multi-Agent Orchestration',
+      intro: 'Build specialized agents that delegate, escalate, and synthesize. NXπ’s engine orchestrates complex business processes with absolute auditability.',
+      cards: [
+        {
+          title: 'Agent Builder & Logic',
+          tagline: 'agents that collaborate like teams.',
+          description: 'Build a single agent in five minutes. Compose a multi-agent pipeline with a complete call tree, per-step token accounting, and a marketplace for reuse.',
+          stats: ['No-Code Builder', 'Call Trees', 'Token Accounting', 'Model Pinning'],
+          image: '/images/multi_agent_viz_1778829712029.png',
+          color: 'from-purple-600 to-pink-600'
+        },
+        {
+          title: 'Collaborative Marketplace',
+          tagline: 'share, rate, and reuse.',
+          description: 'The Agent Marketplace allows cross-unit reuse with versioning, ratings, and import/export. 80% of enterprise agents are created without writing a line of code.',
+          stats: ['Marketplace', 'Versioning', '80% No-Code', 'Ratings System'],
+          image: '/images/agent_marketplace_viz_1778830754851.png',
+          color: 'from-pink-600 to-rose-600'
+        }
+      ]
+    },
+    {
+      id: 'pillar-3',
+      num: '03',
+      title: 'Hybrid RAG',
+      intro: 'Hallucinations are a grounding problem. NXπ’s hybrid retrieval combines vector similarity and keyword matching for 91%+ accuracy.',
+      cards: [
+        {
+          title: 'Hybrid Retrieval Engine',
+          tagline: 'your knowledge, treated as a runtime.',
+          description: 'Dual indexing with pgvector + tsvector. Hybrid retrieval combines vector similarity and BM25 matching to push recall to 91%+ on enterprise benchmarks.',
+          stats: ['91%+ Recall', 'Dual Indexing', 'BM25 Matching', 'Source Provenance'],
+          image: '/images/hybrid_rag_viz_1778829728718.png',
+          color: 'from-emerald-600 to-teal-600'
+        },
+        {
+          title: 'Intelligent Ingestion',
+          tagline: 'multi-format, multi-scope.',
+          description: 'LangChain ingestion across 20+ formats (PDF, DOCX, XLSX). PII detection and masking before any chunk reaches the LLM context window.',
+          stats: ['20+ Formats', 'PII Masking', 'PII Detection', 'Context Compaction'],
+          image: '/images/data_ingestion_viz_1778830771518.png',
+          color: 'from-teal-600 to-cyan-600'
+        }
+      ]
+    },
+    {
+      id: 'pillar-4',
+      num: '04',
+      title: 'Workflow Automation',
+      intro: 'A visual drag-and-drop builder for non-technical teams. Wire complex audits or financial closes without writing a line of code.',
+      cards: [
+        {
+          title: 'Visual DAG Builder',
+          tagline: 'no-code orchestration.',
+          description: 'Drag-and-drop builder with nine node types (Input, Output, LLM, Tool, Condition). Build complex audits and closes on an XYFlow 12 canvas.',
+          stats: ['9 Node Types', 'XYFlow 12', 'Drag & Drop', 'Visual Logic'],
+          image: '/images/workflow_viz_1778829744428.png',
+          color: 'from-amber-500 to-orange-600'
+        },
+        {
+          title: 'Autonomous DAG Runtime',
+          tagline: 'traceable, scheduled execution.',
+          description: 'Cron scheduling with HMAC-signed webhooks. Per-node execution logs capture branching decisions and data flow for full SOX-grade auditability.',
+          stats: ['Cron Scheduling', 'HMAC Webhooks', 'Execution Logs', 'Version History'],
+          image: '/images/dag_runtime_viz_1778830787599.png',
+          color: 'from-orange-600 to-red-600'
+        }
+      ]
+    },
+    {
+      id: 'pillar-5',
+      num: '05',
+      title: 'Unified Data Layer',
+      intro: 'Treat your enterprise data as an AI data fabric. Access relational, document, and stream data exactly where they live.',
+      cards: [
+        {
+          title: 'The AI Data Fabric',
+          tagline: 'vectors are native data types.',
+          description: 'Access Relational, Document, Key-Value, Graph, and Vector data where they live. Governed by a single RBAC layer across all sources.',
+          stats: ['Unified RBAC', 'SQL & NoSQL', 'Graph Support', 'Vector Native'],
+          image: '/images/data_layer_viz_1778829762099.png',
+          color: 'from-cyan-500 to-blue-600'
+        },
+        {
+          title: 'Cross-Source Intelligence',
+          tagline: 'one workflow, any system.',
+          description: 'Query SAP HANA, Salesforce, and MongoDB in a single pipeline. Real-time reasoning across Kafka streams and SAP Event Mesh signals.',
+          stats: ['Cross-Source Joins', 'Kafka Streams', 'Event Mesh', 'Live Reasoning'],
+          image: '/images/cross_source_joins_viz_1778830805130.png',
+          color: 'from-blue-600 to-indigo-600'
+        }
+      ]
+    },
+    {
+      id: 'pillar-6',
+      num: '06',
+      title: 'Zero-Trust Governance',
+      intro: 'Governance is the foundation, not an afterthought. Multi-dimensional RBAC and real-time compliance tracking build absolute trust.',
+      cards: [
+        {
+          title: 'Regulated Governance',
+          tagline: 'built for compliance.',
+          description: 'Multi-dimensional RBAC (models, tools, data). Compliance dashboards track EU AI Act and SOC 2 readiness in real time.',
+          stats: ['EU AI Act', 'SOC 2 Ready', 'RBAC Matrix', 'Compliance View'],
+          image: '/images/governance_viz_1778829779963.png',
+          color: 'from-rose-600 to-red-700'
+        },
+        {
+          title: 'Immutable Audit Trail',
+          tagline: 'never trust, always verify.',
+          description: 'Append-only audit logs with timestamp, user, IP, and tool calls. Integrity checksums ensure log immutability for SOX compliance.',
+          stats: ['Append-Only', 'Checksums', 'SOX Ready', 'Integrity Logs'],
+          image: '/images/audit_log_viz_new_1778830822746.png',
+          color: 'from-red-700 to-rose-800'
+        }
+      ]
+    }
+  ]
+}
+

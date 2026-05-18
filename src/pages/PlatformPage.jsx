@@ -1,27 +1,105 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { 
-  Brain, 
-  GitBranch, 
-  Library, 
-  Bot, 
-  PlugZap, 
-  ShieldCheck, 
-  ArrowRight, 
-  CheckCircle2, 
-  Workflow, 
-  BarChart3, 
-  Zap, 
-  Search, 
-  FileText, 
   Database, 
+  Search, 
+  Cpu, 
+  Zap, 
+  ArrowRight, 
   Layers, 
-  ChevronRight,
-  Monitor,
-  Info,
-  ChevronLeft
+  Activity,
+  FileText,
+  Settings,
+  Sparkles,
+  ShieldCheck,
+  Globe,
+  ZapOff
 } from 'lucide-react'
+import CTA from '../components/CTA'
+
+const flowSteps = [
+  {
+    id: 1,
+    title: "Ingestion",
+    icon: Database,
+    description: "Multi-source signal acquisition from ERP, CRM, and unstructured silos. We connect the disconnected.",
+    status: "Live Stream",
+    color: "from-blue-600 to-cyan-500",
+    shadow: "shadow-blue-500/20",
+    telemetry: { latency: "12ms", throughput: "1.2GB/s", node: "Edge-01" }
+  },
+  {
+    id: 2,
+    title: "Normalization",
+    icon: Settings,
+    description: "Standardizing disparate schemas into a unified synaptic format for cross-silo reasoning.",
+    status: "Standardized",
+    color: "from-cyan-500 to-teal-500",
+    shadow: "shadow-cyan-500/20",
+    telemetry: { latency: "8ms", throughput: "980MB/s", node: "Logic-V" }
+  },
+  {
+    id: 3,
+    title: "Semantic Chunking",
+    icon: Layers,
+    description: "Context-aware partitioning that preserves document hierarchy and semantic meaning.",
+    status: "Fragmented",
+    color: "from-teal-500 to-emerald-500",
+    shadow: "shadow-teal-500/20",
+    telemetry: { latency: "45ms", throughput: "450MB/s", node: "Context-7" }
+  },
+  {
+    id: 4,
+    title: "Vector Embedding",
+    icon: Activity,
+    description: "High-dimensional mapping using zero-latency private models. Your data never leaves your VPC.",
+    status: "Embedded",
+    color: "from-emerald-500 to-green-500",
+    shadow: "shadow-green-500/20",
+    telemetry: { latency: "110ms", throughput: "12k Dim", node: "Vector-X" }
+  },
+  {
+    id: 5,
+    title: "Hybrid Retrieval",
+    icon: Search,
+    description: "Combining vector similarity with keyword precision to eliminate noise and hallucinations.",
+    status: "Retrieved",
+    color: "from-green-500 to-yellow-500",
+    shadow: "shadow-green-500/20",
+    telemetry: { latency: "32ms", throughput: "Top-K: 50", node: "Search-09" }
+  },
+  {
+    id: 6,
+    title: "Reranking",
+    icon: FileText,
+    description: "Cross-encoder filtering that re-evaluates retrieved chunks for absolute truth and relevance.",
+    status: "Validated",
+    color: "from-yellow-500 to-orange-500",
+    shadow: "shadow-yellow-500/20",
+    telemetry: { latency: "180ms", throughput: "Precision: 0.99", node: "Filter-3" }
+  },
+  {
+    id: 7,
+    title: "Reasoning",
+    icon: Cpu,
+    description: "Synaptic synthesis across all context windows. Multi-model consensus for enterprise-grade logic.",
+    status: "Synthesized",
+    color: "from-orange-500 to-red-500",
+    shadow: "shadow-orange-500/20",
+    telemetry: { latency: "1.2s", throughput: "40+ Models", node: "Synapse-Z" }
+  },
+  {
+    id: 8,
+    title: "Execution",
+    icon: Zap,
+    description: "Grounded action via secure tool calls. Transforming intelligence into measurable business outcomes.",
+    status: "Action Taken",
+    color: "from-red-500 to-purple-600",
+    shadow: "shadow-red-500/20",
+    telemetry: { latency: "50ms", throughput: "Success: 100%", node: "Action-01" }
+  }
+]
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 20 },
@@ -30,299 +108,243 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.5, delay }
 })
 
-const capabilities = [
-  {
-    id: "llm-hub",
-    title: "Universal LLM Hub",
-    icon: Brain,
-    description: "Switch between GPT-4.1, Claude Sonnet, Gemini 2.5 Pro, Grok-4, and 36+ other models mid-session. No lock-in — model selection follows the task, not the contract.",
-    stats: ["10 Providers", "40+ Models", "Custom Endpoints", "Fallback Logic"],
-    color: "from-blue-600 to-indigo-600"
-  },
-  {
-    id: "workflow",
-    title: "Visual Workflow Builder",
-    icon: GitBranch,
-    description: "Compose multi-step AI pipelines on a drag-and-drop canvas. 9 node types — LLM, Tool, Condition, HTTP, Agent — connected in a DAG with full version history and execution logs.",
-    stats: ["No-Code", "9 Node Types", "DAG Execution", "Version History"],
-    color: "from-indigo-600 to-purple-600"
-  },
-  {
-    id: "rag",
-    title: "Hybrid RAG Engine",
-    icon: Library,
-    description: "Ground every AI response in your organizational knowledge. Hybrid vector + full-text retrieval with optional Cohere reranking ensures precision — not hallucination.",
-    stats: ["pgvector", "Full-Text Search", "Cohere Rerank", "Per-Thread Scoping"],
-    color: "from-purple-600 to-pink-600"
-  },
-  {
-    id: "agents",
-    title: "Custom AI Agents",
-    icon: Bot,
-    description: "Package any LLM with a system prompt, tool set, and knowledge base. Publish to a shared marketplace. Invoke agents from workflows or as sub-tasks in multi-agent pipelines.",
-    stats: ["Marketplace", "Multi-Agent", "AI-Assisted Creation", "Import/Export"],
-    color: "from-pink-600 to-rose-600"
-  },
-  {
-    id: "mcp",
-    title: "MCP Ecosystem",
-    icon: PlugZap,
-    description: "NEOGEN is a first-class MCP host. Connect any MCP server via SSE, stdio, or WebSocket. OAuth support, health monitoring, and per-user access control included.",
-    stats: ["Any MCP Server", "OAuth", "Health Monitor", "Per-User ACL"],
-    color: "from-rose-600 to-orange-600"
-  },
-  {
-    id: "governance",
-    title: "Enterprise Governance",
-    icon: ShieldCheck,
-    description: "True multi-tenancy with RBAC (Admin/Editor/User), per-user model and tool access lists, token quotas, audit logs, compliance dashboard, and label-based policy groups.",
-    stats: ["RBAC", "Audit Logs", "Token Quotas", "Compliance Dashboard"],
-    color: "from-orange-600 to-amber-600"
-  }
-]
-
-const useCases = [
-  {
-    id: "ops",
-    title: "Operations Automation",
-    subtitle: "Automate complex operational workflows without writing code",
-    description: "Connect your ERP, ticketing system, and communication tools. AI-driven automation: classify incidents, route to teams, generate drafts.",
-    outcomes: ["90% reduction in manual triage", "Consistent decision quality"],
-    pipeline: ["Webhook", "Classification", "Routing"],
-    visual: "/images/ops_automation_visual_1778671866008.png"
-  },
-  {
-    id: "knowledge",
-    title: "Knowledge Intelligence",
-    subtitle: "Turn your document library into an intelligent Q&A system",
-    description: "Ingest PDFs, Wikis, and data exports. Deploy custom agents that answer questions with precise source citations.",
-    outcomes: ["Instant answers from 10k+ pages", "Eliminate hallucination risk"],
-    pipeline: ["Ingest", "Embed", "Retrieve"],
-    visual: "/images/knowledge_intelligence_visual_1778671879831.png"
-  },
-  {
-    id: "pipelines",
-    title: "Multi-Agent Pipelines",
-    subtitle: "Delegate complex research tasks to specialized agent teams",
-    description: "Compose pipelines where a coordinator agent breaks tasks and dispatches to specialists for structured output.",
-    outcomes: ["Complex research in seconds", "Parallel agent execution"],
-    pipeline: ["Orchestrator", "Research", "Synthesis"],
-    visual: "/images/multi_agent_pipeline_visual_1778671907205.png"
-  },
-  {
-    id: "analytics",
-    title: "Real-Time Analytics",
-    subtitle: "Surface insights from live data streams as they happen",
-    description: "Use cron-scheduled AI jobs and triggers to continuously analyze data. Built-in visualization tools generate charts.",
-    outcomes: ["Live anomaly detection", "AI-generated charts"],
-    pipeline: ["Stream", "Analysis", "Delivery"],
-    visual: "/images/real_time_analytics_visual_1778671924540.png"
-  }
-]
-
 export default function PlatformPage() {
-  const [activeUCIndex, setActiveUCIndex] = useState(0)
-  const [isPaused, setIsPaused] = useState(false)
-
-  const nextUseCase = () => setActiveUCIndex((prev) => (prev + 1) % useCases.length);
-  const prevUseCase = () => setActiveUCIndex((prev) => (prev - 1 + useCases.length) % useCases.length);
-
+  const [activeStep, setActiveStep] = useState(0)
+  
   useEffect(() => {
-    let interval;
-    if (!isPaused) {
-      interval = setInterval(nextUseCase, 3000);
-    }
-    return () => {
-      if (interval) clearInterval(interval);
-    };
-  }, [isPaused]);
+    const timer = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % flowSteps.length)
+    }, 5000)
+    return () => clearInterval(timer)
+  }, [])
 
   return (
     <div className="bg-white min-h-screen text-black font-sans selection:bg-[var(--boomi-blue)]/30">
       
       {/* Hero */}
-      <section className="relative pt-64 pb-32 overflow-hidden bg-[var(--color-navy)]">
+      <section className="relative min-h-[90vh] flex flex-col justify-center items-center pb-20 pt-32 overflow-hidden bg-[var(--color-navy)]">
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(var(--boomi-blue) 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1400px] h-[1400px] pointer-events-none opacity-20">
-          {[1, 2, 3, 4, 5].map((i) => (
-            <div 
-              key={i}
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border border-white/10 rounded-full"
-              style={{ width: i * 300, height: i * 300 }}
-            />
-          ))}
-        </div>
         
         <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-20 text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }}>
-            <span className="text-[11px] font-bold text-[var(--boomi-blue)] tracking-[0.4em] uppercase mb-10 block font-mono">NEOGEN PLATFORM</span>
+            <span className="text-[11px] font-bold text-[var(--boomi-blue)] tracking-[0.4em] uppercase mb-10 block font-mono">ARCHITECTURE & LOGIC</span>
             <h1 className="text-5xl md:text-8xl font-bold text-white tracking-tighter mb-12 leading-[0.85]">
-                Unified AI <br /> <span className="text-white/40">Enterprise Stack.</span>
+                How NXπ <br /> <span className="text-white/40">Actually Works.</span>
             </h1>
             <p className="text-xl text-white/50 font-medium max-w-3xl mx-auto leading-relaxed mb-16">
-              17 integrated feature modules built for production workloads. Each one enterprise-grade, each one interconnected.
+              A deep dive into the 8-step synaptic execution thread. From raw signal ingestion to grounded, auditable enterprise action.
             </p>
             <div className="flex justify-center gap-6">
-              <a href="#capabilities" className="btn-premium-blue">Explore Capabilities <ArrowRight size={18} /></a>
-              <Link to="/pricing" className="px-10 py-5 rounded-full border border-white/10 text-white font-bold text-xs tracking-widest uppercase hover:bg-white/5 transition-all">View Pricing</Link>
+              <a href="#synaptic-flow" className="btn-premium-blue">Watch Live Flow <ArrowRight size={18} /></a>
+              <Link to="/pillars" className="px-10 py-5 rounded-full border border-white/10 text-white font-bold text-xs tracking-widest uppercase hover:bg-white/5 transition-all">View Pillars</Link>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Sticky Capabilities Section */}
-      <section id="capabilities" className="py-40 bg-zinc-50 relative">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-20 mb-32 text-center">
-          <motion.div className="max-w-4xl mx-auto" {...fadeUp()}>
-            <span className="text-[11px] font-bold text-[var(--boomi-blue)] tracking-[0.4em] uppercase mb-8 block font-mono">CAPABILITIES</span>
-            <h2 className="text-5xl md:text-7xl font-bold text-black tracking-tighter leading-[0.9] mb-12">
-                Every tool your enterprise stack needs — unified.
-            </h2>
-          </motion.div>
+      {/* SYNAPTIC THREAD: THE HORIZONTAL EXPERIENCE */}
+      <section id="synaptic-flow" className="py-48 bg-white overflow-hidden relative">
+        <div className="absolute inset-0 opacity-[0.02] pointer-events-none" style={{ backgroundImage: 'url("https://www.transparenttextures.com/patterns/graphy.png")' }} />
+        
+        {/* Animated Synaptic Glows */}
+        <div className="absolute top-1/2 left-0 w-full h-[600px] -translate-y-1/2 opacity-20 pointer-events-none">
+           <motion.div 
+             animate={{ 
+               x: ['-50%', '150%'],
+               opacity: [0, 1, 0]
+             }}
+             transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+             className="absolute top-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-gradient-to-r from-blue-500/30 to-purple-500/30 blur-[120px] rounded-full"
+           />
         </div>
 
-        <div className="max-w-[1200px] mx-auto px-6 md:px-20">
-          <div className="relative">
-            {capabilities.map((item, i) => (
-              <motion.div 
-                key={item.id} 
-                className="sticky top-32 mb-10"
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
-                transition={{ duration: 0.6 }}
-              >
-                <div className="bg-white rounded-[4rem] p-12 lg:p-20 shadow-[0_40px_100px_rgba(0,0,0,0.08)] border border-black/5 min-h-[50vh] flex flex-col justify-center relative overflow-hidden group">
-                  <div className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/4 opacity-[0.02] group-hover:opacity-[0.05] group-hover:scale-110 transition-all duration-1000">
-                    <item.icon size={600} />
-                  </div>
-                  <div className="relative z-10 max-w-3xl">
-                    <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${item.color} text-white flex items-center justify-center mb-10 shadow-2xl`}>
-                      <item.icon size={30} />
-                    </div>
-                    <h3 className="text-3xl md:text-5xl font-bold text-black mb-6 tracking-tighter leading-none">{item.title}</h3>
-                    <p className="text-zinc-500 text-lg md:text-xl leading-relaxed font-medium mb-12">{item.description}</p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-4">
-                      {item.stats.map((stat, si) => (
-                        <div key={si} className="flex items-center gap-5">
-                          <div className={`w-2.5 h-2.5 rounded-full bg-gradient-to-r ${item.color} shrink-0`} />
-                          <span className="text-[11px] font-bold text-black/50 uppercase tracking-[0.2em] font-mono">{stat}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+        <div className="max-w-[1400px] mx-auto px-6 md:px-20 relative z-10">
+          
+          <div className="text-center mb-40">
+            <motion.div {...fadeUp()}>
+              <span className="text-[11px] font-bold text-[var(--boomi-blue)] tracking-[0.4em] uppercase mb-8 block font-mono">LIVE ARCHITECTURE</span>
+              <h2 className="text-5xl md:text-7xl font-bold text-black tracking-tighter leading-none mb-10">
+                The Synaptic <br /><span className="text-zinc-300">Execution Thread.</span>
+              </h2>
+            </motion.div>
           </div>
-        </div>
-      </section>
 
-      {/* Auto-Playing Use Case Carousel */}
-      <section id="use-cases" className="py-40 bg-white overflow-hidden">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-20 mb-32 text-center">
-          <motion.div {...fadeUp()}>
-            <span className="text-[11px] font-bold text-[var(--boomi-blue)] tracking-[0.4em] uppercase mb-8 block font-mono">USE CASES</span>
-            <h2 className="text-5xl md:text-7xl font-bold text-black tracking-tighter leading-[0.9] mb-8">
-                Real applications. <br /><span className="text-black/30">Measurable outcomes.</span>
-            </h2>
-          </motion.div>
-        </div>
+          {/* THE TRACK: Horizontal Line with Nodes */}
+          <div className="relative mb-32 hidden lg:block px-12">
+            
+            {/* The Base Line */}
+            <div className="absolute top-1/2 left-0 w-full h-[1px] bg-zinc-200 -translate-y-1/2" />
+            
+            {/* The Active Progress Line */}
+            <motion.div 
+              className="absolute top-1/2 left-0 h-[2px] bg-gradient-to-r from-blue-600 to-indigo-600 -translate-y-1/2 origin-left z-10"
+              animate={{ width: `${(activeStep / (flowSteps.length - 1)) * 100}%` }}
+              transition={{ duration: 1, ease: "circOut" }}
+            />
 
-        <div 
-          className="relative px-6"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-        >
+            {/* Moving Intelligence Pulse */}
+            <motion.div 
+              className="absolute top-1/2 -translate-y-1/2 w-10 h-10 bg-white border border-blue-500/50 rounded-full shadow-[0_0_40px_rgba(59,130,246,0.5)] z-30 flex items-center justify-center"
+              animate={{ left: `${(activeStep / (flowSteps.length - 1)) * 100}%` }}
+              transition={{ duration: 1, ease: "circOut" }}
+            >
+              <div className="w-2 h-2 bg-blue-500 rounded-full animate-ping" />
+            </motion.div>
+
+            {/* Step Nodes */}
+            <div className="flex justify-between relative z-20">
+              {flowSteps.map((step, idx) => {
+                const Icon = step.icon
+                const isActive = activeStep === idx
+                const isCompleted = activeStep > idx
+
+                return (
+                  <div key={step.id} className="flex flex-col items-center">
+                    <button
+                      onClick={() => setActiveStep(idx)}
+                      className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-700 relative group
+                        ${isActive 
+                          ? `bg-white border-2 border-blue-500 text-blue-600 scale-125 shadow-2xl z-40` 
+                          : isCompleted ? 'bg-blue-600 text-white border-transparent' : 'bg-white border border-zinc-200 text-zinc-400 hover:border-zinc-400'}`}
+                    >
+                      <Icon size={20} strokeWidth={isActive ? 2.5 : 2} />
+                      
+                      {/* Floating Indicator */}
+                      {isActive && (
+                        <motion.div 
+                          layoutId="node-glow"
+                          className="absolute inset-0 bg-blue-500/20 blur-xl rounded-2xl z-[-1]"
+                        />
+                      )}
+
+                      {/* Tooltip */}
+                      <div className={`absolute -bottom-10 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 bg-black text-white text-[9px] font-bold uppercase tracking-widest rounded transition-all
+                        ${isActive ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2 pointer-events-none'}`}>
+                        {step.title}
+                      </div>
+                    </button>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* REVEALING DETAIL CARD */}
           <div className="max-w-6xl mx-auto">
             <AnimatePresence mode="wait">
-              <motion.div 
-                key={activeUCIndex}
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -50 }}
+              <motion.div
+                key={activeStep}
+                initial={{ opacity: 0, scale: 0.98, filter: 'blur(10px)' }}
+                animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, scale: 0.98, filter: 'blur(10px)' }}
                 transition={{ duration: 0.6, ease: "circOut" }}
-                className="bg-zinc-50 rounded-[3rem] overflow-hidden border border-black/5 shadow-[0_40px_100px_rgba(0,0,0,0.05)]"
+                className="bg-white rounded-[4rem] p-12 lg:p-24 shadow-[0_40px_100px_rgba(0,0,0,0.06)] border border-black/5 relative overflow-hidden group"
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-                  {/* Visual Side (40%) */}
-                  <div className="lg:col-span-5 relative bg-zinc-900 overflow-hidden min-h-[350px]">
-                    <img 
-                      src={useCases[activeUCIndex].visual} 
-                      alt={useCases[activeUCIndex].title} 
-                      className="w-full h-full object-cover opacity-80"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-r from-zinc-900/40 to-transparent" />
+                {/* Background Decor */}
+                <div className={`absolute -top-20 -right-20 w-80 h-80 bg-gradient-to-br ${flowSteps[activeStep].color} opacity-[0.05] rounded-full blur-[80px] pointer-events-none`} />
+                
+                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-20 items-center">
+                  
+                  {/* Text Content */}
+                  <div className="lg:col-span-7">
+                    <div className="flex items-center gap-6 mb-10">
+                       <div className="flex flex-col">
+                          <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-1">Current State</span>
+                          <div className={`flex items-center gap-2 text-transparent bg-clip-text bg-gradient-to-r ${flowSteps[activeStep].color} font-black text-xs uppercase tracking-widest`}>
+                             <Activity size={14} className="animate-pulse" /> {flowSteps[activeStep].status}
+                          </div>
+                       </div>
+                       <div className="w-px h-8 bg-zinc-100" />
+                       <div className="flex flex-col">
+                          <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-1">Index</span>
+                          <span className="text-xs font-black text-black">STAGE 0{flowSteps[activeStep].id}</span>
+                       </div>
+                    </div>
+                    
+                    <h3 className="text-5xl md:text-7xl font-bold text-black mb-10 tracking-tighter leading-none">
+                      {flowSteps[activeStep].title}
+                    </h3>
+                    
+                    <p className="text-2xl text-zinc-500 font-medium leading-relaxed mb-16 max-w-2xl">
+                      {flowSteps[activeStep].description}
+                    </p>
+
+                    {/* Telemetry Grid */}
+                    <div className="grid grid-cols-3 gap-10">
+                       {Object.entries(flowSteps[activeStep].telemetry).map(([key, value]) => (
+                         <div key={key} className="flex flex-col">
+                            <span className="text-[10px] font-bold text-zinc-300 uppercase tracking-widest mb-2 font-mono">{key}</span>
+                            <span className="text-lg font-black text-black tracking-tight">{value}</span>
+                         </div>
+                       ))}
+                    </div>
                   </div>
 
-                  {/* Content Side (60%) */}
-                  <div className="lg:col-span-7 p-10 lg:p-14 flex flex-col justify-center">
-                    <div className="flex justify-between items-start mb-8">
-                      <div>
-                        <h3 className="text-3xl font-bold text-black mb-2 tracking-tighter">{useCases[activeUCIndex].title}</h3>
-                        <p className="text-[10px] font-bold text-[var(--boomi-blue)] uppercase tracking-[0.3em] font-mono">{useCases[activeUCIndex].subtitle}</p>
-                      </div>
-                      <div className="flex gap-2">
-                        {useCases.map((_, i) => (
-                          <div 
-                            key={i} 
-                            className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${i === activeUCIndex ? 'bg-[var(--boomi-blue)] w-6' : 'bg-black/10'}`} 
-                          />
-                        ))}
-                      </div>
-                    </div>
-                    
-                    <p className="text-zinc-500 text-lg leading-relaxed font-medium mb-10 max-w-xl">{useCases[activeUCIndex].description}</p>
-                    
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-                      <div>
-                        <div className="text-[9px] font-bold uppercase tracking-[0.3em] text-black/20 mb-5 font-mono">Outcomes</div>
-                        <div className="space-y-4">
-                          {useCases[activeUCIndex].outcomes.map((o, i) => (
-                            <div key={i} className="flex items-center gap-4">
-                              <CheckCircle2 size={14} className="text-[var(--boomi-blue)] shrink-0" />
-                              <span className="text-black/80 font-bold text-sm tracking-tight">{o}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                      <div>
-                        <div className="text-[9px] font-bold uppercase tracking-[0.3em] text-black/20 mb-5 font-mono">Pipeline</div>
-                        <div className="flex flex-wrap gap-2">
-                          {useCases[activeUCIndex].pipeline.map((p, i) => (
-                            <div key={i} className="px-3 py-1.5 rounded-lg bg-white border border-black/5 text-[9px] font-bold text-black/50 uppercase tracking-widest">{p}</div>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex gap-4">
-                      <button onClick={prevUseCase} className="p-4 rounded-full border border-black/5 text-black/40 hover:text-black hover:bg-white transition-all">
-                        <ChevronLeft size={20} />
-                      </button>
-                      <button onClick={nextUseCase} className="p-4 rounded-full border border-black/5 text-black/40 hover:text-black hover:bg-white transition-all">
-                        <ChevronRight size={20} />
-                      </button>
+                  {/* Visual Element */}
+                  <div className="lg:col-span-5 relative">
+                    <div className={`w-full aspect-square rounded-[3.5rem] bg-gradient-to-br ${flowSteps[activeStep].color} p-[1px] shadow-2xl relative`}>
+                       <div className="w-full h-full bg-white rounded-[3.5rem] flex items-center justify-center overflow-hidden">
+                          {/* Large Ghost Icon */}
+                          <div className="absolute inset-0 opacity-[0.03] scale-[4] flex items-center justify-center">
+                             {(() => {
+                               const Icon = flowSteps[activeStep].icon
+                               return <Icon size={120} strokeWidth={1} />
+                             })()}
+                          </div>
+                          
+                          {/* Animated Icon Container */}
+                          <motion.div 
+                            animate={{ 
+                              scale: [1, 1.05, 1],
+                              rotateY: [0, 10, 0]
+                            }}
+                            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                            className={`w-40 h-40 rounded-[2.5rem] bg-gradient-to-br ${flowSteps[activeStep].color} text-white flex items-center justify-center shadow-2xl z-10`}
+                          >
+                             {(() => {
+                               const Icon = flowSteps[activeStep].icon
+                               return <Icon size={64} strokeWidth={1.5} />
+                             })()}
+                          </motion.div>
+                          
+                          {/* Sparkle Overlay */}
+                          <div className="absolute inset-0 pointer-events-none">
+                            {[1, 2, 3, 4, 5].map((i) => (
+                              <motion.div
+                                key={i}
+                                className="absolute"
+                                animate={{ 
+                                  opacity: [0, 1, 0],
+                                  scale: [0.5, 1, 0.5],
+                                  y: [-20, 20],
+                                  x: [-20, 20]
+                                }}
+                                transition={{ duration: 3, delay: i * 0.4, repeat: Infinity }}
+                                style={{ top: `${Math.random() * 80}%`, left: `${Math.random() * 80}%` }}
+                              >
+                                <Sparkles size={20} className="text-zinc-200" />
+                              </motion.div>
+                            ))}
+                          </div>
+                       </div>
                     </div>
                   </div>
                 </div>
               </motion.div>
             </AnimatePresence>
           </div>
+
         </div>
       </section>
 
-      {/* Architecture Section - Constrained Size */}
-      <section id="how-it-works" className="py-40 bg-zinc-50 border-t border-black/5">
+      {/* TECHNICAL SCHEMA */}
+      <section className="py-40 bg-zinc-50 border-t border-black/5">
         <div className="max-w-[1400px] mx-auto px-6 md:px-20 text-center">
           <motion.div className="mb-24" {...fadeUp()}>
-            <span className="text-[11px] font-bold text-[var(--boomi-blue)] tracking-[0.4em] uppercase mb-8 block font-mono">ARCHITECTURE</span>
-            <h2 className="text-5xl md:text-7xl font-bold text-black tracking-tighter leading-[0.9] mb-8">
-                From raw document to <br /><span className="text-black/30">grounded answer.</span>
+            <span className="text-[11px] font-bold text-[var(--boomi-blue)] tracking-[0.4em] uppercase mb-8 block font-mono">TECHNICAL SCHEMA</span>
+            <h2 className="text-4xl md:text-6xl font-bold text-black tracking-tighter leading-[0.9] mb-8">
+                8-Step Synaptic Thread.
             </h2>
-            <p className="text-xl text-zinc-500 font-medium max-w-3xl mx-auto leading-relaxed">
-              Every step of the NEOGEN RAG pipeline is traceable, auditable, and configurable.
-            </p>
           </motion.div>
 
           <motion.div 
@@ -332,48 +354,16 @@ export default function PlatformPage() {
             <div className="relative aspect-[16/10]">
               <img 
                 src="/images/rag_pipeline_architecture_1778671846934.png" 
-                alt="8-Step RAG Pipeline Architecture" 
+                alt="Architecture" 
                 className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-all duration-1000"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
-              
-              <div className="absolute bottom-10 left-10 right-10 flex justify-between items-end">
-                <div className="text-left">
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-2 h-2 rounded-full bg-[var(--boomi-blue)] animate-pulse" />
-                    <span className="text-[9px] font-bold text-white/50 uppercase tracking-[0.3em] font-mono">Traceable Execution Protocol</span>
-                  </div>
-                  <h4 className="text-white font-bold text-xl tracking-tight">8-Step Synaptic Thread</h4>
-                </div>
-                <button className="bg-white/10 backdrop-blur-md border border-white/20 text-white p-4 rounded-full hover:bg-white hover:text-black transition-all">
-                  <ArrowRight size={20} />
-                </button>
-              </div>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Pricing CTA */}
-      <section className="py-40 bg-[var(--color-navy)] relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[var(--boomi-blue)] to-transparent opacity-30" />
-        <div className="max-w-[1400px] mx-auto px-6 text-center md:px-20 relative z-10">
-          <motion.div {...fadeUp()}>
-            <h2 className="text-4xl md:text-6xl font-bold text-white mb-12 tracking-tighter leading-tight">
-              Ready to modernize your <br /><span className="text-white/40">enterprise AI infrastructure?</span>
-            </h2>
-            <div className="flex flex-col sm:flex-row justify-center items-center gap-8">
-              <Link to="/pricing" className="btn-premium-blue text-[12px] px-16 py-6 shadow-2xl">
-                View Pricing & ROI Multiples <ArrowRight size={24} />
-              </Link>
-              <Link to="/contact" className="text-white/40 hover:text-white text-xs font-bold tracking-widest uppercase transition-colors flex items-center gap-3">
-                Talk to Sales <ChevronRight size={18} />
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
+      <CTA />
     </div>
   )
 }

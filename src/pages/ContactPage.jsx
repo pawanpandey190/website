@@ -21,7 +21,7 @@ export default function ContactPage() {
     <div className="bg-white min-h-screen text-black selection:bg-[var(--boomi-blue)] selection:text-white">
       
       {/* Hero Section - Premium Dark */}
-      <section className="relative pt-64 pb-48 overflow-hidden bg-[var(--color-navy)]">
+      <section className="relative min-h-[90vh] flex flex-col justify-center items-center pb-20 pt-32 overflow-hidden bg-[var(--color-navy)]">
         {/* Abstract Background */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1400px] h-[1400px] pointer-events-none opacity-20">
           {[1, 2, 3, 4, 5].map((i) => (

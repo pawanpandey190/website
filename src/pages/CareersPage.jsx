@@ -14,7 +14,7 @@ export default function CareersPage() {
   return (
     <div className="bg-white min-h-screen text-black pt-20">
       {/* Hero */}
-      <section className="relative pt-48 pb-32 overflow-hidden border-b border-black/5">
+      <section className="relative min-h-[90vh] flex flex-col justify-center items-center pb-20 pt-32 overflow-hidden border-b border-black/5">
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(rgba(0,0,0,0.1) 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
         <div className="relative z-10 max-w-[1400px] mx-auto px-6 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
